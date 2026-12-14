@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "stonecraft:block/compressed_blackstone/lv3",
+    "side": "stonecraft:block/compressed_blackstone/lv3",
+    "top": "stonecraft:block/compressed_blackstone/lv3"
+  }
+}

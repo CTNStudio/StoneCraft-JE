@@ -323,6 +323,39 @@ public class ScBlockTags extends BlockTagsProvider {
 				ScBlocks.COMPRESSED_OBSIDIAN.get(4),
 				ScBlocks.COMPRESSED_GLOWINGOBSIDIAN.get(4),
 				ScBlocks.COMPRESSED_CRYING_OBSIDIAN.get(4));
+		// 压缩方块建筑变种
+		addVariantTags(ScBlocks.COMPRESSED_COBBLESTONE_STAIRS, BlockTags.STAIRS);
+		addVariantTags(ScBlocks.COMPRESSED_COBBLESTONE_SLABS, BlockTags.SLABS);
+		addVariantTags(ScBlocks.COMPRESSED_COBBLESTONE_WALLS, BlockTags.WALLS);
+		addVariantTags(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_STAIRS, BlockTags.STAIRS);
+		addVariantTags(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_SLABS, BlockTags.SLABS);
+		addVariantTags(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_WALLS, BlockTags.WALLS);
+		addVariantTags(ScBlocks.COMPRESSED_STONE_STAIRS, BlockTags.STAIRS);
+		addVariantTags(ScBlocks.COMPRESSED_STONE_SLABS, BlockTags.SLABS);
+		addVariantTags(ScBlocks.COMPRESSED_GRANITE_STAIRS, BlockTags.STAIRS);
+		addVariantTags(ScBlocks.COMPRESSED_GRANITE_SLABS, BlockTags.SLABS);
+		addVariantTags(ScBlocks.COMPRESSED_GRANITE_WALLS, BlockTags.WALLS);
+		addVariantTags(ScBlocks.COMPRESSED_ANDESITE_STAIRS, BlockTags.STAIRS);
+		addVariantTags(ScBlocks.COMPRESSED_ANDESITE_SLABS, BlockTags.SLABS);
+		addVariantTags(ScBlocks.COMPRESSED_ANDESITE_WALLS, BlockTags.WALLS);
+		addVariantTags(ScBlocks.COMPRESSED_DIORITE_STAIRS, BlockTags.STAIRS);
+		addVariantTags(ScBlocks.COMPRESSED_DIORITE_SLABS, BlockTags.SLABS);
+		addVariantTags(ScBlocks.COMPRESSED_DIORITE_WALLS, BlockTags.WALLS);
+		addVariantTags(ScBlocks.COMPRESSED_PRISMARINE_STAIRS, BlockTags.STAIRS);
+		addVariantTags(ScBlocks.COMPRESSED_PRISMARINE_SLABS, BlockTags.SLABS);
+		addVariantTags(ScBlocks.COMPRESSED_PRISMARINE_WALLS, BlockTags.WALLS);
+		addVariantTags(ScBlocks.COMPRESSED_DARK_PRISMARINE_STAIRS, BlockTags.STAIRS);
+		addVariantTags(ScBlocks.COMPRESSED_DARK_PRISMARINE_SLABS, BlockTags.SLABS);
+		addVariantTags(ScBlocks.COMPRESSED_DARK_PRISMARINE_WALLS, BlockTags.WALLS);
+		addVariantTags(ScBlocks.COMPRESSED_BLACKSTONE_STAIRS, BlockTags.STAIRS);
+		addVariantTags(ScBlocks.COMPRESSED_BLACKSTONE_SLABS, BlockTags.SLABS);
+		addVariantTags(ScBlocks.COMPRESSED_BLACKSTONE_WALLS, BlockTags.WALLS);
+		addVariantTags(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_STAIRS, BlockTags.STAIRS);
+		addVariantTags(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_SLABS, BlockTags.SLABS);
+		addVariantTags(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_WALLS, BlockTags.WALLS);
+		addVariantTags(ScBlocks.COMPRESSED_TUFF_STAIRS, BlockTags.STAIRS);
+		addVariantTags(ScBlocks.COMPRESSED_TUFF_SLABS, BlockTags.SLABS);
+		addVariantTags(ScBlocks.COMPRESSED_TUFF_WALLS, BlockTags.WALLS);
 		tag(FALL_AWAY_STONE_NUGGET).add(
 				Blocks.STONE,
 				Blocks.COBBLESTONE,
@@ -366,6 +399,19 @@ public class ScBlockTags extends BlockTagsProvider {
 		for (DeferredBlock<Block> block : blocks) {
 			tag(tagKey).add(block.getKey());
 		}
+	}
+	
+	/**
+	 * 建筑变种通用标签：挖掘工具、工具等级、方块类型
+	 */
+	protected final void addVariantTags(List<DeferredBlock<Block>> blocks, TagKey<Block> typeTag) {
+		addTags(BlockTags.MINEABLE_WITH_PICKAXE, blocks);
+		addTags(typeTag, blocks);
+		addTags(Tags.Blocks.NEEDS_WOOD_TOOL, blocks.get(0));
+		addTags(BlockTags.NEEDS_STONE_TOOL, blocks.get(1));
+		addTags(BlockTags.NEEDS_IRON_TOOL, blocks.get(2));
+		addTags(BlockTags.NEEDS_DIAMOND_TOOL, blocks.get(3));
+		addTags(Tags.Blocks.NEEDS_NETHERITE_TOOL, blocks.get(4));
 	}
 	
 	@SafeVarargs

@@ -1,0 +1,33 @@
+{
+  "parent": "stonecraft:stone_adventure/compressed_lv1",
+  "criteria": {
+    "stone_adventure/compressed_building": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#stonecraft:compressed_variant/all"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonecraft.stone_adventure/compressed_building.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stonecraft:compressed_cobblestone_stairs_lv1"
+    },
+    "title": {
+      "translate": "advancements.stonecraft.stone_adventure/compressed_building.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/compressed_building"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "stonecraft:stone_adventure/compressed_lv1",
+  "criteria": {
+    "stone_adventure/stone_hammer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#stonecraft:compressed_tools/hammer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonecraft.stone_adventure/stone_hammer.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stonecraft:compressed_stone_hammer_lv0"
+    },
+    "title": {
+      "translate": "advancements.stonecraft.stone_adventure/stone_hammer.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/stone_hammer"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

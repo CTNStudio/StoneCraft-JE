@@ -286,6 +286,7 @@
     "description": {
       "translate": "advancements.stonecraft.stone_adventure/ten_stones_eaten.description"
     },
+    "frame": "goal",
     "icon": {
       "count": 1,
       "id": "stonecraft:stone_hodgepodge"

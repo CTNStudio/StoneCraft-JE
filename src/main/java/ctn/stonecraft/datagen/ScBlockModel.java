@@ -5,6 +5,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
@@ -47,6 +50,40 @@ public class ScBlockModel extends BlockStateProvider {
 		blockItems(ScBlocks.COMPRESSED_TUFF);
 		blockItems(ScBlocks.COMPRESSED_DRIPSTONE_BLOCK);
 
+		// 压缩方块建筑变种
+		stairsBlocks(ScBlocks.COMPRESSED_COBBLESTONE_STAIRS);
+		slabBlocks(ScBlocks.COMPRESSED_COBBLESTONE_SLABS);
+		wallBlocks(ScBlocks.COMPRESSED_COBBLESTONE_WALLS);
+		stairsBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_STAIRS);
+		slabBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_SLABS);
+		wallBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_WALLS);
+		stairsBlocks(ScBlocks.COMPRESSED_STONE_STAIRS);
+		slabBlocks(ScBlocks.COMPRESSED_STONE_SLABS);
+		stairsBlocks(ScBlocks.COMPRESSED_GRANITE_STAIRS);
+		slabBlocks(ScBlocks.COMPRESSED_GRANITE_SLABS);
+		wallBlocks(ScBlocks.COMPRESSED_GRANITE_WALLS);
+		stairsBlocks(ScBlocks.COMPRESSED_ANDESITE_STAIRS);
+		slabBlocks(ScBlocks.COMPRESSED_ANDESITE_SLABS);
+		wallBlocks(ScBlocks.COMPRESSED_ANDESITE_WALLS);
+		stairsBlocks(ScBlocks.COMPRESSED_DIORITE_STAIRS);
+		slabBlocks(ScBlocks.COMPRESSED_DIORITE_SLABS);
+		wallBlocks(ScBlocks.COMPRESSED_DIORITE_WALLS);
+		stairsBlocks(ScBlocks.COMPRESSED_PRISMARINE_STAIRS);
+		slabBlocks(ScBlocks.COMPRESSED_PRISMARINE_SLABS);
+		wallBlocks(ScBlocks.COMPRESSED_PRISMARINE_WALLS);
+		stairsBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE_STAIRS);
+		slabBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE_SLABS);
+		wallBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE_WALLS);
+		stairsBlocks(ScBlocks.COMPRESSED_BLACKSTONE_STAIRS);
+		slabBlocks(ScBlocks.COMPRESSED_BLACKSTONE_SLABS);
+		wallBlocks(ScBlocks.COMPRESSED_BLACKSTONE_WALLS);
+		stairsBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_STAIRS);
+		slabBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_SLABS);
+		wallBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_WALLS);
+		stairsBlocks(ScBlocks.COMPRESSED_TUFF_STAIRS);
+		slabBlocks(ScBlocks.COMPRESSED_TUFF_SLABS);
+		wallBlocks(ScBlocks.COMPRESSED_TUFF_WALLS);
+
 		// 石头转换台
 		stoneConvertTable();
 	}
@@ -69,6 +106,58 @@ public class ScBlockModel extends BlockStateProvider {
 	private void blockItems(DeferredBlock<Block> blockItem) {
 		Block block = blockItem.get();
 		simpleBlockWithItem(block, cubeAll(block));
+	}
+
+	/**
+	 * 楼梯：模型与方块状态
+	 */
+	private void stairsBlocks(List<DeferredBlock<Block>> blocks) {
+		for (DeferredBlock<Block> deferred : blocks) {
+			Block block = deferred.get();
+			String name = name(block);
+			stairsBlock((StairBlock) block, variantTexture(name));
+			itemModels().withExistingParent(name, modLoc("block/" + name));
+		}
+	}
+
+	/**
+	 * 台阶：模型与方块状态
+	 */
+	private void slabBlocks(List<DeferredBlock<Block>> blocks) {
+		for (DeferredBlock<Block> deferred : blocks) {
+			Block block = deferred.get();
+			String name = name(block);
+			ResourceLocation texture = variantTexture(name);
+			ModelFile bottom = models().slab(name, texture, texture, texture);
+			ModelFile top = models().slabTop(name + "_top", texture, texture, texture);
+			ModelFile doubleslab = models().cubeAll(name + "_double", texture);
+			slabBlock((SlabBlock) block, bottom, top, doubleslab);
+			itemModels().withExistingParent(name, modLoc("block/" + name));
+		}
+	}
+
+	/**
+	 * 墙：模型与方块状态
+	 */
+	private void wallBlocks(List<DeferredBlock<Block>> blocks) {
+		for (DeferredBlock<Block> deferred : blocks) {
+			Block block = deferred.get();
+			String name = name(block);
+			ResourceLocation texture = variantTexture(name);
+			wallBlock((WallBlock) block, texture);
+			itemModels().wallInventory(name, texture);
+		}
+	}
+
+	/**
+	 * 建筑变种复用所属压缩方块的贴图：compressed_x_stairs_lv1 -> block/compressed_x/lv1
+	 */
+	private ResourceLocation variantTexture(String path) {
+		int levelIndex = path.lastIndexOf("_lv");
+		String base = path.substring(0, levelIndex);
+		String level = path.substring(levelIndex + 3);
+		String family = base.substring(0, base.lastIndexOf('_'));
+		return modLoc("block/" + family + "/lv" + level);
 	}
 
 	private void blockItems(List<DeferredBlock<Block>> blockItems) {

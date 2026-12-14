@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "shield",
+  "key": {
+    "#": {
+      "item": "minecraft:cobblestone"
+    },
+    "O": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "#O#",
+    "###",
+    " # "
+  ],
+  "result": {
+    "count": 1,
+    "id": "stonecraft:stone_shield_lv0"
+  }
+}

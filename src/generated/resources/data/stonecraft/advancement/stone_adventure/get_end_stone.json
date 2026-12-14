@@ -1,5 +1,5 @@
 {
-  "parent": "stonecraft:stone_adventure/root",
+  "parent": "stonecraft:stone_adventure/get_obsidian",
   "criteria": {
     "stone_adventure/get_end_stone": {
       "conditions": {

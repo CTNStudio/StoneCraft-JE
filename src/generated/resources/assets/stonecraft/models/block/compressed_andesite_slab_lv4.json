@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "stonecraft:block/compressed_andesite/lv4",
+    "side": "stonecraft:block/compressed_andesite/lv4",
+    "top": "stonecraft:block/compressed_andesite/lv4"
+  }
+}

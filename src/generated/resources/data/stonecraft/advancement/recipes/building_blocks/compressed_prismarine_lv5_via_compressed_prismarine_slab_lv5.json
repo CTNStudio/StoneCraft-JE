@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "compressed_prismarine_slab_lv5": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stonecraft:compressed_prismarine_slab_lv5"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "stonecraft:compressed_prismarine_lv5_via_compressed_prismarine_slab_lv5"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "compressed_prismarine_slab_lv5"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stonecraft:compressed_prismarine_lv5_via_compressed_prismarine_slab_lv5"
+    ]
+  }
+}

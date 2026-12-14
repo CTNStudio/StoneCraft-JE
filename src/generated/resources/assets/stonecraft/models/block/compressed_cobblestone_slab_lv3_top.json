@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "stonecraft:block/compressed_cobblestone/lv3",
+    "side": "stonecraft:block/compressed_cobblestone/lv3",
+    "top": "stonecraft:block/compressed_cobblestone/lv3"
+  }
+}

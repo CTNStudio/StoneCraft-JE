@@ -6,6 +6,7 @@ import ctn.stonecraft.common.entity.projectile.stone_nugget.StoneNuggetProjectil
 import ctn.stonecraft.common.item.StoneArrowItem;
 import ctn.stonecraft.common.item.StoneBowItem;
 import ctn.stonecraft.common.item.StoneHammerItem;
+import ctn.stonecraft.common.item.StoneShieldItem;
 import ctn.stonecraft.common.item.VersatileTool;
 import ctn.stonecraft.common.item.slingshot.Slingshot;
 import ctn.stonecraft.common.item.slingshot.SlingshotBuilder;
@@ -62,6 +63,41 @@ public class ScItems {
 	public static final List<DeferredItem<BlockItem>> COMPRESSED_TUFF              = registerGradeBlockItem(ScBlocks.COMPRESSED_TUFF);
 	public static final List<DeferredItem<BlockItem>> COMPRESSED_DRIPSTONE_BLOCK   = registerGradeBlockItem(ScBlocks.COMPRESSED_DRIPSTONE_BLOCK);
 	public static final DeferredItem<BlockItem> STONE_CONVERT_TABLE                = registerBlockItem(ScBlocks.STONE_CONVERT_TABLE);
+	//endregion
+
+	//region 压缩方块建筑变种
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_COBBLESTONE_STAIRS       = registerGradeBlockItem(ScBlocks.COMPRESSED_COBBLESTONE_STAIRS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_COBBLESTONE_SLABS        = registerGradeBlockItem(ScBlocks.COMPRESSED_COBBLESTONE_SLABS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_COBBLESTONE_WALLS        = registerGradeBlockItem(ScBlocks.COMPRESSED_COBBLESTONE_WALLS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_MOSSY_COBBLESTONE_STAIRS = registerGradeBlockItem(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_STAIRS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_MOSSY_COBBLESTONE_SLABS  = registerGradeBlockItem(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_SLABS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_MOSSY_COBBLESTONE_WALLS  = registerGradeBlockItem(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_WALLS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_STONE_STAIRS             = registerGradeBlockItem(ScBlocks.COMPRESSED_STONE_STAIRS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_STONE_SLABS              = registerGradeBlockItem(ScBlocks.COMPRESSED_STONE_SLABS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_GRANITE_STAIRS           = registerGradeBlockItem(ScBlocks.COMPRESSED_GRANITE_STAIRS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_GRANITE_SLABS            = registerGradeBlockItem(ScBlocks.COMPRESSED_GRANITE_SLABS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_GRANITE_WALLS            = registerGradeBlockItem(ScBlocks.COMPRESSED_GRANITE_WALLS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_ANDESITE_STAIRS          = registerGradeBlockItem(ScBlocks.COMPRESSED_ANDESITE_STAIRS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_ANDESITE_SLABS           = registerGradeBlockItem(ScBlocks.COMPRESSED_ANDESITE_SLABS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_ANDESITE_WALLS           = registerGradeBlockItem(ScBlocks.COMPRESSED_ANDESITE_WALLS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_DIORITE_STAIRS           = registerGradeBlockItem(ScBlocks.COMPRESSED_DIORITE_STAIRS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_DIORITE_SLABS            = registerGradeBlockItem(ScBlocks.COMPRESSED_DIORITE_SLABS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_DIORITE_WALLS            = registerGradeBlockItem(ScBlocks.COMPRESSED_DIORITE_WALLS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_PRISMARINE_STAIRS        = registerGradeBlockItem(ScBlocks.COMPRESSED_PRISMARINE_STAIRS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_PRISMARINE_SLABS         = registerGradeBlockItem(ScBlocks.COMPRESSED_PRISMARINE_SLABS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_PRISMARINE_WALLS         = registerGradeBlockItem(ScBlocks.COMPRESSED_PRISMARINE_WALLS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_DARK_PRISMARINE_STAIRS   = registerGradeBlockItem(ScBlocks.COMPRESSED_DARK_PRISMARINE_STAIRS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_DARK_PRISMARINE_SLABS    = registerGradeBlockItem(ScBlocks.COMPRESSED_DARK_PRISMARINE_SLABS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_DARK_PRISMARINE_WALLS    = registerGradeBlockItem(ScBlocks.COMPRESSED_DARK_PRISMARINE_WALLS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_BLACKSTONE_STAIRS        = registerGradeBlockItem(ScBlocks.COMPRESSED_BLACKSTONE_STAIRS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_BLACKSTONE_SLABS         = registerGradeBlockItem(ScBlocks.COMPRESSED_BLACKSTONE_SLABS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_BLACKSTONE_WALLS         = registerGradeBlockItem(ScBlocks.COMPRESSED_BLACKSTONE_WALLS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_COBBLED_DEEPSLATE_STAIRS = registerGradeBlockItem(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_STAIRS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_COBBLED_DEEPSLATE_SLABS  = registerGradeBlockItem(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_SLABS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_COBBLED_DEEPSLATE_WALLS  = registerGradeBlockItem(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_WALLS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_TUFF_STAIRS              = registerGradeBlockItem(ScBlocks.COMPRESSED_TUFF_STAIRS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_TUFF_SLABS               = registerGradeBlockItem(ScBlocks.COMPRESSED_TUFF_SLABS);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_TUFF_WALLS               = registerGradeBlockItem(ScBlocks.COMPRESSED_TUFF_WALLS);
 	//endregion
 
 	//region 工具
@@ -123,6 +159,15 @@ public class ScItems {
 			() -> ScItems.COMPRESSED_COBBLESTONE.get(3).get());
 	public static final DeferredItem<Item> COMPRESSED_STONE_HAMMER_LV5 = registerHammer("compressed_stone_hammer_lv5", ScTiers.LV5, 0, 4, -3.2f, 6000,
 			() -> ScItems.COMPRESSED_COBBLESTONE.get(4).get());
+	//endregion
+
+	//region 盾牌
+	public static final DeferredItem<Item> STONE_SHIELD_LV0 = registerShield("stone_shield_lv0", 386, 0);
+	public static final DeferredItem<Item> STONE_SHIELD_LV1 = registerShield("stone_shield_lv1", 672, 1);
+	public static final DeferredItem<Item> STONE_SHIELD_LV2 = registerShield("stone_shield_lv2", 1344, 2);
+	public static final DeferredItem<Item> STONE_SHIELD_LV3 = registerShield("stone_shield_lv3", 2688, 3);
+	public static final DeferredItem<Item> STONE_SHIELD_LV4 = registerShield("stone_shield_lv4", 5376, 4);
+	public static final DeferredItem<Item> STONE_SHIELD_LV5 = registerShield("stone_shield_lv5", 10752, 5);
 	//endregion
 
 	//region 弹弓
@@ -294,6 +339,11 @@ public class ScItems {
 				new Item.Properties().durability(durability)
 						.attributes(PickaxeItem.createAttributes(tier, attackDamage, attackSpeed))));
 	}
+
+	private static DeferredItem<Item> registerShield(String name, int durability, int level) {
+		return ITEM_REGISTER.register(name, () -> new StoneShieldItem(new Item.Properties().durability(durability), level));
+	}
+
 	private static DeferredItem<Slingshot> registerSlingshot(String name, Function3<Tier, Item.Properties, SlingshotBuilder, Slingshot> supplier, Tier tier, Item.Properties properties, SlingshotBuilder builder) {
 		return ITEM_REGISTER.register(name, () -> supplier.apply(tier, properties, builder));
 	}

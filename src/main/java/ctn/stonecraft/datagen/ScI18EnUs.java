@@ -41,11 +41,28 @@ public class ScI18EnUs extends LanguageProvider {
 
 		//region 方块
 		addBlocks(ScBlocks.COMPRESSED_COBBLESTONE, "Compressed Cobblestone");
+		addBlocks(ScBlocks.COMPRESSED_COBBLESTONE_STAIRS, "Compressed Cobblestone Stairs");
+		addBlocks(ScBlocks.COMPRESSED_COBBLESTONE_SLABS, "Compressed Cobblestone Slab");
+		addBlocks(ScBlocks.COMPRESSED_COBBLESTONE_WALLS, "Compressed Cobblestone Wall");
 		addBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE, "Compressed Mossy Cobblestone");
+		addBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_STAIRS, "Compressed Mossy Cobblestone Stairs");
+		addBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_SLABS, "Compressed Mossy Cobblestone Slab");
+		addBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_WALLS, "Compressed Mossy Cobblestone Wall");
 		addBlocks(ScBlocks.COMPRESSED_STONE, "Compressed Stone");
+		addBlocks(ScBlocks.COMPRESSED_STONE_STAIRS, "Compressed Stone Stairs");
+		addBlocks(ScBlocks.COMPRESSED_STONE_SLABS, "Compressed Stone Slab");
 		addBlocks(ScBlocks.COMPRESSED_GRANITE, "Compressed Granite");
+		addBlocks(ScBlocks.COMPRESSED_GRANITE_STAIRS, "Compressed Granite Stairs");
+		addBlocks(ScBlocks.COMPRESSED_GRANITE_SLABS, "Compressed Granite Slab");
+		addBlocks(ScBlocks.COMPRESSED_GRANITE_WALLS, "Compressed Granite Wall");
 		addBlocks(ScBlocks.COMPRESSED_ANDESITE, "Compressed Andesite");
+		addBlocks(ScBlocks.COMPRESSED_ANDESITE_STAIRS, "Compressed Andesite Stairs");
+		addBlocks(ScBlocks.COMPRESSED_ANDESITE_SLABS, "Compressed Andesite Slab");
+		addBlocks(ScBlocks.COMPRESSED_ANDESITE_WALLS, "Compressed Andesite Wall");
 		addBlocks(ScBlocks.COMPRESSED_DIORITE, "Compressed Diorite");
+		addBlocks(ScBlocks.COMPRESSED_DIORITE_STAIRS, "Compressed Diorite Stairs");
+		addBlocks(ScBlocks.COMPRESSED_DIORITE_SLABS, "Compressed Diorite Slab");
+		addBlocks(ScBlocks.COMPRESSED_DIORITE_WALLS, "Compressed Diorite Wall");
 		addBlocks(ScBlocks.COMPRESSED_BEDROCK, "Compressed Bedrock");
 		addBlocks(ScBlocks.COMPRESSED_END_STONE, "Compressed End Stone");
 		addBlocks(ScBlocks.COMPRESSED_OBSIDIAN, "Compressed Obsidian");
@@ -53,15 +70,30 @@ public class ScI18EnUs extends LanguageProvider {
 		addBlocks(ScBlocks.COMPRESSED_GLOWINGOBSIDIAN, "Compressed Glowing Obsidian");
 		addBlocks(ScBlocks.COMPRESSED_CRYING_OBSIDIAN, "Compressed Crying Obsidian");
 		addBlocks(ScBlocks.COMPRESSED_PRISMARINE, "Compressed Prismarine");
+		addBlocks(ScBlocks.COMPRESSED_PRISMARINE_STAIRS, "Compressed Prismarine Stairs");
+		addBlocks(ScBlocks.COMPRESSED_PRISMARINE_SLABS, "Compressed Prismarine Slab");
+		addBlocks(ScBlocks.COMPRESSED_PRISMARINE_WALLS, "Compressed Prismarine Wall");
 		addBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE, "Compressed Dark Prismarine");
+		addBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE_STAIRS, "Compressed Dark Prismarine Stairs");
+		addBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE_SLABS, "Compressed Dark Prismarine Slab");
+		addBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE_WALLS, "Compressed Dark Prismarine Wall");
 		addBlocks(ScBlocks.COMPRESSED_NETHERRACK, "Compressed Netherrack");
 		addBlocks(ScBlocks.COMPRESSED_GLOWSTONE, "Compressed Glowstone");
 		addBlocks(ScBlocks.COMPRESSED_BLACKSTONE, "Compressed Blackstone");
+		addBlocks(ScBlocks.COMPRESSED_BLACKSTONE_STAIRS, "Compressed Blackstone Stairs");
+		addBlocks(ScBlocks.COMPRESSED_BLACKSTONE_SLABS, "Compressed Blackstone Slab");
+		addBlocks(ScBlocks.COMPRESSED_BLACKSTONE_WALLS, "Compressed Blackstone Wall");
 		addBlocks(ScBlocks.COMPRESSED_CALCITE, "Compressed Calcite");
 		addBlocks(ScBlocks.COMPRESSED_DEEPSLATE, "Compressed Deepslate");
 		addBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE, "Compressed Cobbled Deepslate");
+		addBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_STAIRS, "Compressed Cobbled Deepslate Stairs");
+		addBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_SLABS, "Compressed Cobbled Deepslate Slab");
+		addBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_WALLS, "Compressed Cobbled Deepslate Wall");
 		addBlocks(ScBlocks.COMPRESSED_BASALT, "Compressed Basalt");
 		addBlocks(ScBlocks.COMPRESSED_TUFF, "Compressed Tuff");
+		addBlocks(ScBlocks.COMPRESSED_TUFF_STAIRS, "Compressed Tuff Stairs");
+		addBlocks(ScBlocks.COMPRESSED_TUFF_SLABS, "Compressed Tuff Slab");
+		addBlocks(ScBlocks.COMPRESSED_TUFF_WALLS, "Compressed Tuff Wall");
 		addBlocks(ScBlocks.COMPRESSED_DRIPSTONE_BLOCK, "Compressed Dripstone Block");
 		add(ScBlocks.STONE_CONVERT_TABLE.get(), "Stone Convert Table");
 		add("container.stonecraft.stone_convert_table", "Convert");
@@ -116,6 +148,12 @@ public class ScI18EnUs extends LanguageProvider {
 		add(ScItems.COMPRESSED_STONE_HAMMER_LV3.get(), "Compressed Stone Hammer Tier 3");
 		add(ScItems.COMPRESSED_STONE_HAMMER_LV4.get(), "Compressed Stone Hammer Tier 4");
 		add(ScItems.COMPRESSED_STONE_HAMMER_LV5.get(), "Compressed Stone Hammer Tier 5");
+		add(ScItems.STONE_SHIELD_LV0.get(), "Stone Shield");
+		add(ScItems.STONE_SHIELD_LV1.get(), "Compressed Stone Shield Tier 1");
+		add(ScItems.STONE_SHIELD_LV2.get(), "Compressed Stone Shield Tier 2");
+		add(ScItems.STONE_SHIELD_LV3.get(), "Compressed Stone Shield Tier 3");
+		add(ScItems.STONE_SHIELD_LV4.get(), "Compressed Stone Shield Tier 4");
+		add(ScItems.STONE_SHIELD_LV5.get(), "Compressed Stone Shield Tier 5");
 		add(ScItems.STONE_APPLE.get(), "Stone Apple");
 		add(ScItems.STONE_BREAD.get(), "Stone Bread");
 		add(ScItems.STONE_CARROT.get(), "Stone Carrot");
@@ -202,6 +240,24 @@ public class ScI18EnUs extends LanguageProvider {
 		addAdvancement(saAdvancementId(EPIC_STONE_FEAST), "Stone Diet", "Consume all types of stone food");
 		addAdvancement(saAdvancementId("stone_convert"), "Stone Alchemy", "Use Stone Convert Table for the first time");
 		addAdvancement(saAdvancementId("get_redstone"), "Redstone", "Obtain Redstone");
+		addAdvancement(saAdvancementId(COMPRESSED_LV1), "Nine Stones, One Block", "Obtain any Tier 1 compressed block");
+		addAdvancement(saAdvancementId(COMPRESSED_LV2), "Eighty-One Stones, One Block", "Obtain any Tier 2 compressed block");
+		addAdvancement(saAdvancementId(COMPRESSED_LV3), "Can It Get Tighter?", "Obtain any Tier 3 compressed block");
+		addAdvancement(saAdvancementId(COMPRESSED_LV4), "Stone Is Crying", "Obtain any Tier 4 compressed block");
+		addAdvancement(saAdvancementId(COMPRESSED_LV5), "Pressed to the Limit", "Obtain any Tier 5 compressed block");
+		addAdvancement(saAdvancementId(COMPRESSED_BUILDING), "Stone Renovation Crew", "Craft compressed stairs, slabs or walls");
+		addAdvancement(saAdvancementId(COMPRESSED_ARCHITECT), "All-Stone Interior", "Own compressed stairs, slabs and walls at once");
+		addAdvancement(saAdvancementId(STONE_HAMMER), "One Strike, One Sound", "Obtain a Compressed Stone Hammer");
+		addAdvancement(saAdvancementId(STONE_HAMMER_LV5), "Mountain Breaker", "Obtain a Tier 5 Compressed Stone Hammer");
+		addAdvancement(saAdvancementId(STONE_SWORD), "Sword in the Stone", "Obtain a Compressed Stone Sword");
+		addAdvancement(saAdvancementId(STONE_SWORD_LV5), "Tier 5 Excalibur", "Obtain a Tier 5 Compressed Stone Sword");
+		addAdvancement(saAdvancementId(ULTIMATE_SWORD), "Ultimate Excalibur", "Obtain an Ultimate Compressed Stone Sword");
+		addAdvancement(saAdvancementId(STONE_AXE), "Stone Axe of the Quarry", "Obtain a Compressed Stone Axe");
+		addAdvancement(saAdvancementId(STONE_AXE_LV5), "Tier 5 Mountain Splitter", "Obtain a Tier 5 Compressed Stone Axe");
+		addAdvancement(saAdvancementId(STONE_SHIELD), "Stone Shield", "Obtain a Stone Shield");
+		addAdvancement(saAdvancementId(STONE_SHIELD_LV5), "Tier 5 Shell", "Obtain a Tier 5 Stone Shield");
+		addAdvancement(saAdvancementId(STONE_ARMOR), "Dressed in Stone", "Obtain any piece of Compressed Stone Armor");
+		addAdvancement(saAdvancementId(STONE_ARMOR_FULL), "Full Stone Kit", "Own a Compressed Stone Helmet, Chestplate, Leggings and Boots");
 		//endregion
 
 		//region 实体

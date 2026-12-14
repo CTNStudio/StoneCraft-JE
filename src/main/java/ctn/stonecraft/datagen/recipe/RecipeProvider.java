@@ -86,6 +86,31 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		unpackedPackedRecipes(output, Items.DRIPSTONE_BLOCK, ScItems.COMPRESSED_DRIPSTONE_BLOCK);
 		//endregion
 
+		//region 压缩方块建筑变种
+		compressedVariantRecipes(output, ScItems.COMPRESSED_COBBLESTONE,
+				ScItems.COMPRESSED_COBBLESTONE_STAIRS, ScItems.COMPRESSED_COBBLESTONE_SLABS, ScItems.COMPRESSED_COBBLESTONE_WALLS);
+		compressedVariantRecipes(output, ScItems.COMPRESSED_MOSSY_COBBLESTONE,
+				ScItems.COMPRESSED_MOSSY_COBBLESTONE_STAIRS, ScItems.COMPRESSED_MOSSY_COBBLESTONE_SLABS, ScItems.COMPRESSED_MOSSY_COBBLESTONE_WALLS);
+		compressedVariantRecipes(output, ScItems.COMPRESSED_STONE,
+				ScItems.COMPRESSED_STONE_STAIRS, ScItems.COMPRESSED_STONE_SLABS, List.of());
+		compressedVariantRecipes(output, ScItems.COMPRESSED_GRANITE,
+				ScItems.COMPRESSED_GRANITE_STAIRS, ScItems.COMPRESSED_GRANITE_SLABS, ScItems.COMPRESSED_GRANITE_WALLS);
+		compressedVariantRecipes(output, ScItems.COMPRESSED_ANDESITE,
+				ScItems.COMPRESSED_ANDESITE_STAIRS, ScItems.COMPRESSED_ANDESITE_SLABS, ScItems.COMPRESSED_ANDESITE_WALLS);
+		compressedVariantRecipes(output, ScItems.COMPRESSED_DIORITE,
+				ScItems.COMPRESSED_DIORITE_STAIRS, ScItems.COMPRESSED_DIORITE_SLABS, ScItems.COMPRESSED_DIORITE_WALLS);
+		compressedVariantRecipes(output, ScItems.COMPRESSED_PRISMARINE,
+				ScItems.COMPRESSED_PRISMARINE_STAIRS, ScItems.COMPRESSED_PRISMARINE_SLABS, ScItems.COMPRESSED_PRISMARINE_WALLS);
+		compressedVariantRecipes(output, ScItems.COMPRESSED_DARK_PRISMARINE,
+				ScItems.COMPRESSED_DARK_PRISMARINE_STAIRS, ScItems.COMPRESSED_DARK_PRISMARINE_SLABS, ScItems.COMPRESSED_DARK_PRISMARINE_WALLS);
+		compressedVariantRecipes(output, ScItems.COMPRESSED_BLACKSTONE,
+				ScItems.COMPRESSED_BLACKSTONE_STAIRS, ScItems.COMPRESSED_BLACKSTONE_SLABS, ScItems.COMPRESSED_BLACKSTONE_WALLS);
+		compressedVariantRecipes(output, ScItems.COMPRESSED_COBBLED_DEEPSLATE,
+				ScItems.COMPRESSED_COBBLED_DEEPSLATE_STAIRS, ScItems.COMPRESSED_COBBLED_DEEPSLATE_SLABS, ScItems.COMPRESSED_COBBLED_DEEPSLATE_WALLS);
+		compressedVariantRecipes(output, ScItems.COMPRESSED_TUFF,
+				ScItems.COMPRESSED_TUFF_STAIRS, ScItems.COMPRESSED_TUFF_SLABS, ScItems.COMPRESSED_TUFF_WALLS);
+		//endregion
+
 		//region 工具
 		//region 多功能工具
 		versatileTool(output, null,
@@ -375,6 +400,27 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 				getIngredient(ScItems.COMPRESSED_OBSIDIAN.get(3)));
 		//endregion
 
+		//region 盾牌
+		shieldRecipe(output, ScItems.STONE_SHIELD_LV0,
+				getIngredient(Items.COBBLESTONE),
+				getIngredient(Items.IRON_INGOT), "shield");
+		shieldRecipe(output, ScItems.STONE_SHIELD_LV1,
+				getIngredient(ScItems.COMPRESSED_STONE.get(0)),
+				getIngredient(Items.IRON_INGOT), "shield");
+		shieldRecipe(output, ScItems.STONE_SHIELD_LV2,
+				getIngredient(ScItems.COMPRESSED_STONE.get(1)),
+				getIngredient(Items.IRON_INGOT), "shield");
+		shieldRecipe(output, ScItems.STONE_SHIELD_LV3,
+				getIngredient(ScItems.COMPRESSED_STONE.get(2)),
+				getIngredient(Items.IRON_INGOT), "shield");
+		shieldRecipe(output, ScItems.STONE_SHIELD_LV4,
+				getIngredient(ScItems.COMPRESSED_STONE.get(3)),
+				getIngredient(Items.DIAMOND), "shield");
+		shieldRecipe(output, ScItems.STONE_SHIELD_LV5,
+				getIngredient(ScItems.COMPRESSED_STONE.get(4)),
+				getIngredient(Items.NETHERITE_INGOT), "shield");
+		//endregion
+
 		//region 方块
 		ShapedBuilder.basicBuilder(output, ScItems.GLOWINGOBSIDIAN, RecipeCategory.BUILDING_BLOCKS, shapedBuilder -> shapedBuilder
 				.define('*', Tags.Items.OBSIDIANS)
@@ -618,6 +664,56 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 			I packed = material.get(i);
 			I unpacked = material.get(i + 1);
 			unpackedPackedRecipes(output, category, unpacked, null, category, packed, null);
+		}
+	}
+
+	/**
+	 * 某一压缩方块家族的全部等级建筑变种配方
+	 */
+	protected void compressedVariantRecipes(RecipeOutput output, List<? extends ItemLike> material,
+	                                        List<? extends ItemLike> stairs, List<? extends ItemLike> slabs,
+	                                        List<? extends ItemLike> walls) {
+		for (int i = 0; i < material.size(); i++) {
+			stoneVariantRecipes(output, material.get(i), stairs.get(i), slabs.get(i),
+					walls.isEmpty() ? null : walls.get(i));
+		}
+	}
+
+	/**
+	 * 单个方块的楼梯/台阶/墙配方（工作台 + 切石机）
+	 */
+	protected void stoneVariantRecipes(RecipeOutput output, ItemLike material, ItemLike stairs, ItemLike slabs, ItemLike walls) {
+		ShapedBuilder.shaped(getLocation(getItemName(stairs)), RecipeCategory.BUILDING_BLOCKS, stairs)
+				.resultCount(4)
+				.define('#', material)
+				.pattern("#  ")
+				.pattern("## ")
+				.pattern("###")
+				.basicUnlockedBy()
+				.group("stairs")
+				.save(output);
+
+		ShapedBuilder.shaped(getLocation(getItemName(slabs)), RecipeCategory.BUILDING_BLOCKS, slabs)
+				.resultCount(6)
+				.define('#', material)
+				.pattern("###")
+				.basicUnlockedBy()
+				.group("slabs")
+				.save(output);
+
+		stonecutting(output, getIngredient(material), RecipeCategory.BUILDING_BLOCKS, stairs, 1);
+		stonecutting(output, getIngredient(material), RecipeCategory.BUILDING_BLOCKS, slabs, 2);
+
+		if (walls != null) {
+			ShapedBuilder.shaped(getLocation(getItemName(walls)), RecipeCategory.BUILDING_BLOCKS, walls)
+					.resultCount(6)
+					.define('#', material)
+					.pattern("###")
+					.pattern("###")
+					.basicUnlockedBy()
+					.group("walls")
+					.save(output);
+			stonecutting(output, getIngredient(material), RecipeCategory.BUILDING_BLOCKS, walls, 1);
 		}
 	}
 

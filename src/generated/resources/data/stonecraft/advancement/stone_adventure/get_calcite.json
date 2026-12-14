@@ -1,5 +1,5 @@
 {
-  "parent": "stonecraft:stone_adventure/root",
+  "parent": "stonecraft:stone_adventure/get_cobbled_deepslate",
   "criteria": {
     "stone_adventure/get_calcite": {
       "conditions": {

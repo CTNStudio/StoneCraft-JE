@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "stonecraft:block/compressed_cobbled_deepslate/lv1",
+    "side": "stonecraft:block/compressed_cobbled_deepslate/lv1",
+    "top": "stonecraft:block/compressed_cobbled_deepslate/lv1"
+  }
+}

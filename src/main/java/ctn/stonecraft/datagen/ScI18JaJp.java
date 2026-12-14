@@ -41,11 +41,28 @@ public class ScI18JaJp extends LanguageProvider {
 
         //region
         addBlocks(ScBlocks.COMPRESSED_COBBLESTONE, "圧縮丸石");
+        addBlocks(ScBlocks.COMPRESSED_COBBLESTONE_STAIRS, "圧縮丸石の階段");
+        addBlocks(ScBlocks.COMPRESSED_COBBLESTONE_SLABS, "圧縮丸石のハーフブロック");
+        addBlocks(ScBlocks.COMPRESSED_COBBLESTONE_WALLS, "圧縮丸石の壁");
         addBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE, "圧縮苔むした丸石");
+        addBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_STAIRS, "圧縮苔むした丸石の階段");
+        addBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_SLABS, "圧縮苔むした丸石のハーフブロック");
+        addBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_WALLS, "圧縮苔むした丸石の壁");
         addBlocks(ScBlocks.COMPRESSED_STONE, "圧縮石");
+        addBlocks(ScBlocks.COMPRESSED_STONE_STAIRS, "圧縮石の階段");
+        addBlocks(ScBlocks.COMPRESSED_STONE_SLABS, "圧縮石のハーフブロック");
         addBlocks(ScBlocks.COMPRESSED_GRANITE, "圧縮花崗岩");
+        addBlocks(ScBlocks.COMPRESSED_GRANITE_STAIRS, "圧縮花崗岩の階段");
+        addBlocks(ScBlocks.COMPRESSED_GRANITE_SLABS, "圧縮花崗岩のハーフブロック");
+        addBlocks(ScBlocks.COMPRESSED_GRANITE_WALLS, "圧縮花崗岩の壁");
         addBlocks(ScBlocks.COMPRESSED_ANDESITE, "圧縮安山岩");
+        addBlocks(ScBlocks.COMPRESSED_ANDESITE_STAIRS, "圧縮安山岩の階段");
+        addBlocks(ScBlocks.COMPRESSED_ANDESITE_SLABS, "圧縮安山岩のハーフブロック");
+        addBlocks(ScBlocks.COMPRESSED_ANDESITE_WALLS, "圧縮安山岩の壁");
         addBlocks(ScBlocks.COMPRESSED_DIORITE, "圧縮閃緑岩");
+        addBlocks(ScBlocks.COMPRESSED_DIORITE_STAIRS, "圧縮閃緑岩の階段");
+        addBlocks(ScBlocks.COMPRESSED_DIORITE_SLABS, "圧縮閃緑岩のハーフブロック");
+        addBlocks(ScBlocks.COMPRESSED_DIORITE_WALLS, "圧縮閃緑岩の壁");
         addBlocks(ScBlocks.COMPRESSED_BEDROCK, "圧縮岩盤");
         addBlocks(ScBlocks.COMPRESSED_END_STONE, "圧縮エンドストーン");
         addBlocks(ScBlocks.COMPRESSED_OBSIDIAN, "圧縮黒曜石");
@@ -53,15 +70,30 @@ public class ScI18JaJp extends LanguageProvider {
         addBlocks(ScBlocks.COMPRESSED_GLOWINGOBSIDIAN, "圧縮光る黒曜石");
         addBlocks(ScBlocks.COMPRESSED_CRYING_OBSIDIAN, "圧縮泣く黒曜石");
         addBlocks(ScBlocks.COMPRESSED_PRISMARINE, "圧縮プリズマリン");
+        addBlocks(ScBlocks.COMPRESSED_PRISMARINE_STAIRS, "圧縮プリズマリンの階段");
+        addBlocks(ScBlocks.COMPRESSED_PRISMARINE_SLABS, "圧縮プリズマリンのハーフブロック");
+        addBlocks(ScBlocks.COMPRESSED_PRISMARINE_WALLS, "圧縮プリズマリンの壁");
         addBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE, "圧縮ダークプリズマリン");
+        addBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE_STAIRS, "圧縮ダークプリズマリンの階段");
+        addBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE_SLABS, "圧縮ダークプリズマリンのハーフブロック");
+        addBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE_WALLS, "圧縮ダークプリズマリンの壁");
         addBlocks(ScBlocks.COMPRESSED_NETHERRACK, "圧縮ネザーラック");
         addBlocks(ScBlocks.COMPRESSED_GLOWSTONE, "圧縮グロウストーン");
         addBlocks(ScBlocks.COMPRESSED_BLACKSTONE, "圧縮ブラックストーン");
+        addBlocks(ScBlocks.COMPRESSED_BLACKSTONE_STAIRS, "圧縮ブラックストーンの階段");
+        addBlocks(ScBlocks.COMPRESSED_BLACKSTONE_SLABS, "圧縮ブラックストーンのハーフブロック");
+        addBlocks(ScBlocks.COMPRESSED_BLACKSTONE_WALLS, "圧縮ブラックストーンの壁");
         addBlocks(ScBlocks.COMPRESSED_CALCITE, "圧縮方解石");
         addBlocks(ScBlocks.COMPRESSED_DEEPSLATE, "圧縮深層岩");
         addBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE, "圧縮深層岩の丸石");
+        addBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_STAIRS, "圧縮深層岩の丸石の階段");
+        addBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_SLABS, "圧縮深層岩の丸石のハーフブロック");
+        addBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_WALLS, "圧縮深層岩の丸石の壁");
         addBlocks(ScBlocks.COMPRESSED_BASALT, "圧縮玄武岩");
         addBlocks(ScBlocks.COMPRESSED_TUFF, "圧縮凝灰岩");
+        addBlocks(ScBlocks.COMPRESSED_TUFF_STAIRS, "圧縮凝灰岩の階段");
+        addBlocks(ScBlocks.COMPRESSED_TUFF_SLABS, "圧縮凝灰岩のハーフブロック");
+        addBlocks(ScBlocks.COMPRESSED_TUFF_WALLS, "圧縮凝灰岩の壁");
         addBlocks(ScBlocks.COMPRESSED_DRIPSTONE_BLOCK, "圧縮鍾乳石ブロック");
         add(ScBlocks.STONE_CONVERT_TABLE.get(), "石の変換台");
         add("container.stonecraft.stone_convert_table", "変換");
@@ -116,6 +148,12 @@ public class ScI18JaJp extends LanguageProvider {
         add(ScItems.COMPRESSED_STONE_HAMMER_LV3.get(), "圧縮石のハンマー T3");
         add(ScItems.COMPRESSED_STONE_HAMMER_LV4.get(), "圧縮石のハンマー T4");
         add(ScItems.COMPRESSED_STONE_HAMMER_LV5.get(), "圧縮石のハンマー T5");
+        add(ScItems.STONE_SHIELD_LV0.get(), "ストーンシールド");
+        add(ScItems.STONE_SHIELD_LV1.get(), "圧縮ストーンシールド T1");
+        add(ScItems.STONE_SHIELD_LV2.get(), "圧縮ストーンシールド T2");
+        add(ScItems.STONE_SHIELD_LV3.get(), "圧縮ストーンシールド T3");
+        add(ScItems.STONE_SHIELD_LV4.get(), "圧縮ストーンシールド T4");
+        add(ScItems.STONE_SHIELD_LV5.get(), "圧縮ストーンシールド T5");
         add(ScItems.STONE_APPLE.get(), "石のリンゴ");
         add(ScItems.STONE_BREAD.get(), "石のパン");
         add(ScItems.STONE_CARROT.get(), "石のニンジン");
@@ -202,6 +240,24 @@ public class ScI18JaJp extends LanguageProvider {
         addAdvancement(saAdvancementId(EPIC_STONE_FEAST), "石のフルコース", "全ての種類の石の食べ物を食べる");
         addAdvancement(saAdvancementId("stone_convert"), "石の錬金術", "初めて石の変換台を使用する");
         addAdvancement(saAdvancementId("get_redstone"), "赤石", "レッドストーンを入手する");
+		addAdvancement(saAdvancementId(COMPRESSED_LV1), "九つの石を一つに", "第1級の圧縮ブロックを入手する");
+		addAdvancement(saAdvancementId(COMPRESSED_LV2), "八十一の石を一つに", "第2級の圧縮ブロックを入手する");
+		addAdvancement(saAdvancementId(COMPRESSED_LV3), "まだ押せる？", "第3級の圧縮ブロックを入手する");
+		addAdvancement(saAdvancementId(COMPRESSED_LV4), "石も泣いている", "第4級の圧縮ブロックを入手する");
+		addAdvancement(saAdvancementId(COMPRESSED_LV5), "限界まで圧縮", "第5級の圧縮ブロックを入手する");
+		addAdvancement(saAdvancementId(COMPRESSED_BUILDING), "石のリフォーム隊", "圧縮ブロックで階段・ハーフブロック・塀を作る");
+		addAdvancement(saAdvancementId(COMPRESSED_ARCHITECT), "石造りの内装", "圧縮の階段・ハーフブロック・塀を同時に所持する");
+		addAdvancement(saAdvancementId(STONE_HAMMER), "一撃入魂", "圧縮石のハンマーを入手する");
+		addAdvancement(saAdvancementId(STONE_HAMMER_LV5), "山砕き", "第5級圧縮石のハンマーを入手する");
+		addAdvancement(saAdvancementId(STONE_SWORD), "石中剣", "圧縮石の剣を入手する");
+		addAdvancement(saAdvancementId(STONE_SWORD_LV5), "第5級エクスカリバー", "第5級圧縮石の剣を入手する");
+		addAdvancement(saAdvancementId(ULTIMATE_SWORD), "究極のエクスカリバー", "究極の圧縮石の剣を入手する");
+		addAdvancement(saAdvancementId(STONE_AXE), "石斧開山", "圧縮石の斧を入手する");
+		addAdvancement(saAdvancementId(STONE_AXE_LV5), "第5級山割り斧", "第5級圧縮石の斧を入手する");
+		addAdvancement(saAdvancementId(STONE_SHIELD), "石の盾", "石の盾を入手する");
+		addAdvancement(saAdvancementId(STONE_SHIELD_LV5), "第5級の甲羅", "第5級の石の盾を入手する");
+		addAdvancement(saAdvancementId(STONE_ARMOR), "石を纏う", "圧縮石の防具をいずれか1つ入手する");
+		addAdvancement(saAdvancementId(STONE_ARMOR_FULL), "全身石装備", "圧縮石の兜・胴鎧・脚甲・ブーツを同時に所持する");
         //endregion
 
         //region エンティティ (实体)

@@ -1,5 +1,5 @@
 {
-  "parent": "stonecraft:stone_adventure/root",
+  "parent": "stonecraft:stone_adventure/get_cobblestone",
   "criteria": {
     "get_andesite": {
       "conditions": {
@@ -36,9 +36,10 @@
     "description": {
       "translate": "advancements.stonecraft.stone_adventure/our_trio.description"
     },
+    "frame": "goal",
     "icon": {
       "count": 1,
-      "id": "minecraft:cobblestone"
+      "id": "minecraft:granite"
     },
     "title": {
       "translate": "advancements.stonecraft.stone_adventure/our_trio.title"

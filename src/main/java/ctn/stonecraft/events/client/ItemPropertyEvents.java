@@ -6,6 +6,7 @@ import ctn.stonecraft.init.ScItems;
 import net.minecraft.client.renderer.item.ClampedItemPropertyFunction;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
@@ -27,6 +28,7 @@ public class ItemPropertyEvents {
 	public static final ResourceLocation STACKING = path("stacking");
 	public static final ResourceLocation PULL = ResourceLocation.withDefaultNamespace("pull");
 	public static final ResourceLocation PULLING = ResourceLocation.withDefaultNamespace("pulling");
+	public static final ResourceLocation BLOCKING = ResourceLocation.withDefaultNamespace("blocking");
 	
 	public static final ClampedItemPropertyFunction STACKING_PRICE = (itemStack, clientLevel, livingEntity, seed) -> {
 		float correctValue = 1.0f;
@@ -56,6 +58,9 @@ public class ItemPropertyEvents {
 	public static final ClampedItemPropertyFunction PULLING_FUNCTION = (itemStack, clientLevel, livingEntity, seed) ->
 			livingEntity != null && livingEntity.isUsingItem() && livingEntity.getUseItem() == itemStack ? 1.0F : 0.0F;
 	
+	public static final ClampedItemPropertyFunction BLOCKING_FUNCTION = (itemStack, clientLevel, livingEntity, seed) ->
+			livingEntity != null && livingEntity.isUsingItem() && livingEntity.getUseItem() == itemStack ? 1.0F : 0.0F;
+	
 	
 	
 	/**
@@ -70,11 +75,21 @@ public class ItemPropertyEvents {
 		slingshot(event, ScItems.GOLD_SLINGSHOT);
 		slingshot(event, ScItems.DIAMOND_SLINGSHOT);
 		slingshot(event, ScItems.NETHERITE_SLINGSHOT);
+		shield(event, ScItems.STONE_SHIELD_LV0);
+		shield(event, ScItems.STONE_SHIELD_LV1);
+		shield(event, ScItems.STONE_SHIELD_LV2);
+		shield(event, ScItems.STONE_SHIELD_LV3);
+		shield(event, ScItems.STONE_SHIELD_LV4);
+		shield(event, ScItems.STONE_SHIELD_LV5);
 	}
 	
 	private static void slingshot(FMLClientSetupEvent event, DeferredItem<Slingshot> woodSlingshot) {
 		register(event, woodSlingshot, PULL, PULL_FUNCTION);
 		register(event, woodSlingshot, PULLING, PULLING_FUNCTION);
+	}
+	
+	private static void shield(FMLClientSetupEvent event, DeferredItem<Item> shield) {
+		register(event, shield, BLOCKING, BLOCKING_FUNCTION);
 	}
 	
 	private static void register(FMLClientSetupEvent event, ItemLike item, ResourceLocation name, ClampedItemPropertyFunction property) {

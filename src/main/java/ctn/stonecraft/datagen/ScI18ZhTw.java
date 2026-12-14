@@ -41,11 +41,28 @@ public class ScI18ZhTw extends LanguageProvider {
 
         //region 方塊
         addBlocks(ScBlocks.COMPRESSED_COBBLESTONE, "鵝卵石");
+        addBlocks(ScBlocks.COMPRESSED_COBBLESTONE_STAIRS, "鵝卵石階梯");
+        addBlocks(ScBlocks.COMPRESSED_COBBLESTONE_SLABS, "鵝卵石半磚");
+        addBlocks(ScBlocks.COMPRESSED_COBBLESTONE_WALLS, "鵝卵石牆");
         addBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE, "青苔鵝卵石");
+        addBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_STAIRS, "青苔鵝卵石階梯");
+        addBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_SLABS, "青苔鵝卵石半磚");
+        addBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_WALLS, "青苔鵝卵石牆");
         addBlocks(ScBlocks.COMPRESSED_STONE, "石頭");
+        addBlocks(ScBlocks.COMPRESSED_STONE_STAIRS, "石頭階梯");
+        addBlocks(ScBlocks.COMPRESSED_STONE_SLABS, "石頭半磚");
         addBlocks(ScBlocks.COMPRESSED_GRANITE, "花崗岩");
+        addBlocks(ScBlocks.COMPRESSED_GRANITE_STAIRS, "花崗岩階梯");
+        addBlocks(ScBlocks.COMPRESSED_GRANITE_SLABS, "花崗岩半磚");
+        addBlocks(ScBlocks.COMPRESSED_GRANITE_WALLS, "花崗岩牆");
         addBlocks(ScBlocks.COMPRESSED_ANDESITE, "安山岩");
+        addBlocks(ScBlocks.COMPRESSED_ANDESITE_STAIRS, "安山岩階梯");
+        addBlocks(ScBlocks.COMPRESSED_ANDESITE_SLABS, "安山岩半磚");
+        addBlocks(ScBlocks.COMPRESSED_ANDESITE_WALLS, "安山岩牆");
         addBlocks(ScBlocks.COMPRESSED_DIORITE, "閃長岩");
+        addBlocks(ScBlocks.COMPRESSED_DIORITE_STAIRS, "閃長岩階梯");
+        addBlocks(ScBlocks.COMPRESSED_DIORITE_SLABS, "閃長岩半磚");
+        addBlocks(ScBlocks.COMPRESSED_DIORITE_WALLS, "閃長岩牆");
         addBlocks(ScBlocks.COMPRESSED_BEDROCK, "基岩");
         addBlocks(ScBlocks.COMPRESSED_END_STONE, "終界石");
         addBlocks(ScBlocks.COMPRESSED_OBSIDIAN, "黑曜石");
@@ -53,15 +70,30 @@ public class ScI18ZhTw extends LanguageProvider {
         addBlocks(ScBlocks.COMPRESSED_GLOWINGOBSIDIAN, "發光的黑曜石");
         addBlocks(ScBlocks.COMPRESSED_CRYING_OBSIDIAN, "哭泣的黑曜石");
         addBlocks(ScBlocks.COMPRESSED_PRISMARINE, "海磷石");
+        addBlocks(ScBlocks.COMPRESSED_PRISMARINE_STAIRS, "海磷石階梯");
+        addBlocks(ScBlocks.COMPRESSED_PRISMARINE_SLABS, "海磷石半磚");
+        addBlocks(ScBlocks.COMPRESSED_PRISMARINE_WALLS, "海磷石牆");
         addBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE, "暗海磷石");
+        addBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE_STAIRS, "暗海磷石階梯");
+        addBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE_SLABS, "暗海磷石半磚");
+        addBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE_WALLS, "暗海磷石牆");
         addBlocks(ScBlocks.COMPRESSED_NETHERRACK, "地獄岩");
         addBlocks(ScBlocks.COMPRESSED_GLOWSTONE, "熒石");
         addBlocks(ScBlocks.COMPRESSED_BLACKSTONE, "黑石");
+        addBlocks(ScBlocks.COMPRESSED_BLACKSTONE_STAIRS, "黑石階梯");
+        addBlocks(ScBlocks.COMPRESSED_BLACKSTONE_SLABS, "黑石半磚");
+        addBlocks(ScBlocks.COMPRESSED_BLACKSTONE_WALLS, "黑石牆");
         addBlocks(ScBlocks.COMPRESSED_CALCITE, "方解石");
         addBlocks(ScBlocks.COMPRESSED_DEEPSLATE, "深板岩");
         addBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE, "深板岩碎石");
+        addBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_STAIRS, "深板岩碎石階梯");
+        addBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_SLABS, "深板岩碎石半磚");
+        addBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_WALLS, "深板岩碎石牆");
         addBlocks(ScBlocks.COMPRESSED_BASALT, "玄武岩");
         addBlocks(ScBlocks.COMPRESSED_TUFF, "凝灰岩");
+        addBlocks(ScBlocks.COMPRESSED_TUFF_STAIRS, "凝灰岩階梯");
+        addBlocks(ScBlocks.COMPRESSED_TUFF_SLABS, "凝灰岩半磚");
+        addBlocks(ScBlocks.COMPRESSED_TUFF_WALLS, "凝灰岩牆");
         addBlocks(ScBlocks.COMPRESSED_DRIPSTONE_BLOCK, "鐘乳石");
         add(ScBlocks.STONE_CONVERT_TABLE.get(), "石頭轉換台");
         add("container.stonecraft.stone_convert_table", "轉換");
@@ -116,6 +148,12 @@ public class ScI18ZhTw extends LanguageProvider {
         add(ScItems.COMPRESSED_STONE_HAMMER_LV3.get(), "三級壓縮石錘");
         add(ScItems.COMPRESSED_STONE_HAMMER_LV4.get(), "四級壓縮石錘");
         add(ScItems.COMPRESSED_STONE_HAMMER_LV5.get(), "五級壓縮石錘");
+        add(ScItems.STONE_SHIELD_LV0.get(), "石盾");
+        add(ScItems.STONE_SHIELD_LV1.get(), "一級壓縮石盾");
+        add(ScItems.STONE_SHIELD_LV2.get(), "二級壓縮石盾");
+        add(ScItems.STONE_SHIELD_LV3.get(), "三級壓縮石盾");
+        add(ScItems.STONE_SHIELD_LV4.get(), "四級壓縮石盾");
+        add(ScItems.STONE_SHIELD_LV5.get(), "五級壓縮石盾");
         add(ScItems.STONE_APPLE.get(), "石頭蘋果");
         add(ScItems.STONE_BREAD.get(), "石頭麵包");
         add(ScItems.STONE_CARROT.get(), "石頭胡蘿卜");
@@ -202,6 +240,24 @@ public class ScI18ZhTw extends LanguageProvider {
         addAdvancement(saAdvancementId(EPIC_STONE_FEAST), "掂掂呷三碗公", "吃掉所有種類的石頭食物，真有實力！");
         addAdvancement(saAdvancementId("stone_convert"), "煉石學", "初次使用石頭轉換台");
         addAdvancement(saAdvancementId("get_redstone"), "赤石", "獲得紅石");
+		addAdvancement(saAdvancementId(COMPRESSED_LV1), "九顆石頭壓成一顆", "獲得任意一種一級壓縮方塊");
+		addAdvancement(saAdvancementId(COMPRESSED_LV2), "八十一顆壓成一顆", "獲得任意一種二級壓縮方塊");
+		addAdvancement(saAdvancementId(COMPRESSED_LV3), "還能再壓？", "獲得任意一種三級壓縮方塊");
+		addAdvancement(saAdvancementId(COMPRESSED_LV4), "石頭都被壓哭了", "獲得任意一種四級壓縮方塊");
+		addAdvancement(saAdvancementId(COMPRESSED_LV5), "壓到不能再壓", "獲得任意一種五級壓縮方塊");
+		addAdvancement(saAdvancementId(COMPRESSED_BUILDING), "石頭裝修隊", "把壓縮方塊做成樓梯、半磚或牆");
+		addAdvancement(saAdvancementId(COMPRESSED_ARCHITECT), "全屋石材", "同時擁有壓縮樓梯、壓縮半磚與壓縮牆");
+		addAdvancement(saAdvancementId(STONE_HAMMER), "一錘定音", "獲得壓縮石錘");
+		addAdvancement(saAdvancementId(STONE_HAMMER_LV5), "錘爆山頭", "獲得五級壓縮石錘");
+		addAdvancement(saAdvancementId(STONE_SWORD), "石中劍", "獲得壓縮石劍");
+		addAdvancement(saAdvancementId(STONE_SWORD_LV5), "五級石中劍", "獲得五級壓縮石劍");
+		addAdvancement(saAdvancementId(ULTIMATE_SWORD), "究極石中劍", "獲得終極壓縮石劍");
+		addAdvancement(saAdvancementId(STONE_AXE), "石斧開山", "獲得壓縮石斧");
+		addAdvancement(saAdvancementId(STONE_AXE_LV5), "五級開山斧", "獲得五級壓縮石斧");
+		addAdvancement(saAdvancementId(STONE_SHIELD), "石頭也能當盾", "獲得石盾");
+		addAdvancement(saAdvancementId(STONE_SHIELD_LV5), "五級龜甲", "獲得五級石盾");
+		addAdvancement(saAdvancementId(STONE_ARMOR), "把石頭穿身上", "獲得任意一件壓縮石護甲");
+		addAdvancement(saAdvancementId(STONE_ARMOR_FULL), "全副石裝", "同時擁有壓縮石頭盔、胸甲、護腿與靴子");
         //endregion
 
         //region 實體

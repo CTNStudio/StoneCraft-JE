@@ -1,0 +1,33 @@
+{
+  "parent": "stonecraft:stone_adventure/compressed_lv1",
+  "criteria": {
+    "stone_adventure/stone_sword": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stonecraft:compressed_stone_sword_lv1"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonecraft.stone_adventure/stone_sword.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stonecraft:compressed_stone_sword_lv1"
+    },
+    "title": {
+      "translate": "advancements.stonecraft.stone_adventure/stone_sword.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/stone_sword"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

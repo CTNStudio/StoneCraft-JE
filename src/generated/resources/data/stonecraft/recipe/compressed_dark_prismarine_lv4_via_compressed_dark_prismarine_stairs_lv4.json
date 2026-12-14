@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "stonecraft:compressed_dark_prismarine_lv4"
+  },
+  "result": {
+    "count": 1,
+    "id": "stonecraft:compressed_dark_prismarine_stairs_lv4"
+  }
+}

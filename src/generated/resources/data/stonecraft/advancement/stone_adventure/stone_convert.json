@@ -1,5 +1,5 @@
 {
-  "parent": "stonecraft:stone_adventure/root",
+  "parent": "stonecraft:stone_adventure/get_cobblestone",
   "criteria": {
     "use_stone_convert_table": {
       "trigger": "minecraft:impossible"

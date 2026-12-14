@@ -41,11 +41,28 @@ public class ScI18RuRu extends LanguageProvider {
 
         //region Блоки (方块)
         addBlocks(ScBlocks.COMPRESSED_COBBLESTONE, "Прессованный булыжник");
+        addBlocks(ScBlocks.COMPRESSED_COBBLESTONE_STAIRS, "Прессованный булыжник, ступени");
+        addBlocks(ScBlocks.COMPRESSED_COBBLESTONE_SLABS, "Прессованный булыжник, плита");
+        addBlocks(ScBlocks.COMPRESSED_COBBLESTONE_WALLS, "Прессованный булыжник, ограда");
         addBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE, "Прессованный замшелый булыжник");
+        addBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_STAIRS, "Прессованный замшелый булыжник, ступени");
+        addBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_SLABS, "Прессованный замшелый булыжник, плита");
+        addBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_WALLS, "Прессованный замшелый булыжник, ограда");
         addBlocks(ScBlocks.COMPRESSED_STONE, "Прессованный камень");
+        addBlocks(ScBlocks.COMPRESSED_STONE_STAIRS, "Прессованный камень, ступени");
+        addBlocks(ScBlocks.COMPRESSED_STONE_SLABS, "Прессованный камень, плита");
         addBlocks(ScBlocks.COMPRESSED_GRANITE, "Прессованный гранит");
+        addBlocks(ScBlocks.COMPRESSED_GRANITE_STAIRS, "Прессованный гранит, ступени");
+        addBlocks(ScBlocks.COMPRESSED_GRANITE_SLABS, "Прессованный гранит, плита");
+        addBlocks(ScBlocks.COMPRESSED_GRANITE_WALLS, "Прессованный гранит, ограда");
         addBlocks(ScBlocks.COMPRESSED_ANDESITE, "Прессованный андезит");
+        addBlocks(ScBlocks.COMPRESSED_ANDESITE_STAIRS, "Прессованный андезит, ступени");
+        addBlocks(ScBlocks.COMPRESSED_ANDESITE_SLABS, "Прессованный андезит, плита");
+        addBlocks(ScBlocks.COMPRESSED_ANDESITE_WALLS, "Прессованный андезит, ограда");
         addBlocks(ScBlocks.COMPRESSED_DIORITE, "Прессованный диорит");
+        addBlocks(ScBlocks.COMPRESSED_DIORITE_STAIRS, "Прессованный диорит, ступени");
+        addBlocks(ScBlocks.COMPRESSED_DIORITE_SLABS, "Прессованный диорит, плита");
+        addBlocks(ScBlocks.COMPRESSED_DIORITE_WALLS, "Прессованный диорит, ограда");
         addBlocks(ScBlocks.COMPRESSED_BEDROCK, "Прессованный бедрок");
         addBlocks(ScBlocks.COMPRESSED_END_STONE, "Прессованный эндерняк");
         addBlocks(ScBlocks.COMPRESSED_OBSIDIAN, "Прессованный обсидиан");
@@ -53,15 +70,30 @@ public class ScI18RuRu extends LanguageProvider {
         addBlocks(ScBlocks.COMPRESSED_GLOWINGOBSIDIAN, "Прессованный светящийся обсидиан");
         addBlocks(ScBlocks.COMPRESSED_CRYING_OBSIDIAN, "Прессованный плачущий обсидиан");
         addBlocks(ScBlocks.COMPRESSED_PRISMARINE, "Прессованный призмарин");
+        addBlocks(ScBlocks.COMPRESSED_PRISMARINE_STAIRS, "Прессованный призмарин, ступени");
+        addBlocks(ScBlocks.COMPRESSED_PRISMARINE_SLABS, "Прессованный призмарин, плита");
+        addBlocks(ScBlocks.COMPRESSED_PRISMARINE_WALLS, "Прессованный призмарин, ограда");
         addBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE, "Прессованный тёмный призмарин");
+        addBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE_STAIRS, "Прессованный тёмный призмарин, ступени");
+        addBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE_SLABS, "Прессованный тёмный призмарин, плита");
+        addBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE_WALLS, "Прессованный тёмный призмарин, ограда");
         addBlocks(ScBlocks.COMPRESSED_NETHERRACK, "Прессованный незерак");
         addBlocks(ScBlocks.COMPRESSED_GLOWSTONE, "Прессованный светокамень");
         addBlocks(ScBlocks.COMPRESSED_BLACKSTONE, "Прессованный чернит");
+        addBlocks(ScBlocks.COMPRESSED_BLACKSTONE_STAIRS, "Прессованный чернит, ступени");
+        addBlocks(ScBlocks.COMPRESSED_BLACKSTONE_SLABS, "Прессованный чернит, плита");
+        addBlocks(ScBlocks.COMPRESSED_BLACKSTONE_WALLS, "Прессованный чернит, ограда");
         addBlocks(ScBlocks.COMPRESSED_CALCITE, "Прессованный кальцит");
         addBlocks(ScBlocks.COMPRESSED_DEEPSLATE, "Прессованный сланец");
         addBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE, "Прессованный колотый сланец");
+        addBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_STAIRS, "Прессованный колотый сланец, ступени");
+        addBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_SLABS, "Прессованный колотый сланец, плита");
+        addBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_WALLS, "Прессованный колотый сланец, ограда");
         addBlocks(ScBlocks.COMPRESSED_BASALT, "Прессованный базальт");
         addBlocks(ScBlocks.COMPRESSED_TUFF, "Прессованный туф");
+        addBlocks(ScBlocks.COMPRESSED_TUFF_STAIRS, "Прессованный туф, ступени");
+        addBlocks(ScBlocks.COMPRESSED_TUFF_SLABS, "Прессованный туф, плита");
+        addBlocks(ScBlocks.COMPRESSED_TUFF_WALLS, "Прессованный туф, ограда");
         addBlocks(ScBlocks.COMPRESSED_DRIPSTONE_BLOCK, "Прессованный натёчный камень");
         add(ScBlocks.STONE_CONVERT_TABLE.get(), "Каменный преобразовательный стол");
         add("container.stonecraft.stone_convert_table", "Камень-преобразователь");
@@ -116,6 +148,12 @@ public class ScI18RuRu extends LanguageProvider {
         add(ScItems.COMPRESSED_STONE_HAMMER_LV3.get(), "Прессованный каменный молот, уровень 3");
         add(ScItems.COMPRESSED_STONE_HAMMER_LV4.get(), "Прессованный каменный молот, уровень 4");
         add(ScItems.COMPRESSED_STONE_HAMMER_LV5.get(), "Прессованный каменный молот, уровень 5");
+        add(ScItems.STONE_SHIELD_LV0.get(), "Каменный щит");
+        add(ScItems.STONE_SHIELD_LV1.get(), "Сжатый каменный щит, уровень 1");
+        add(ScItems.STONE_SHIELD_LV2.get(), "Сжатый каменный щит, уровень 2");
+        add(ScItems.STONE_SHIELD_LV3.get(), "Сжатый каменный щит, уровень 3");
+        add(ScItems.STONE_SHIELD_LV4.get(), "Сжатый каменный щит, уровень 4");
+        add(ScItems.STONE_SHIELD_LV5.get(), "Сжатый каменный щит, уровень 5");
         add(ScItems.STONE_APPLE.get(), "Каменное яблоко");
         add(ScItems.STONE_BREAD.get(), "Каменный хлеб");
         add(ScItems.STONE_CARROT.get(), "Каменная морковь");
@@ -202,6 +240,24 @@ public class ScI18RuRu extends LanguageProvider {
         addAdvancement(saAdvancementId(EPIC_STONE_FEAST), "Каменная диета", "Попробуйте все виды каменной еды");
         addAdvancement(saAdvancementId("stone_convert"), "Каменная алхимия", "Впервые используйте Каменный преобразовательный стол");
         addAdvancement(saAdvancementId("get_redstone"), "Красный камень", "Получите редстоун");
+		addAdvancement(saAdvancementId(COMPRESSED_LV1), "Девять камней в одном", "Получите сжатый блок 1 уровня");
+		addAdvancement(saAdvancementId(COMPRESSED_LV2), "Восемьдесят один в одном", "Получите сжатый блок 2 уровня");
+		addAdvancement(saAdvancementId(COMPRESSED_LV3), "Можно ещё плотнее?", "Получите сжатый блок 3 уровня");
+		addAdvancement(saAdvancementId(COMPRESSED_LV4), "Камень уже плачет", "Получите сжатый блок 4 уровня");
+		addAdvancement(saAdvancementId(COMPRESSED_LV5), "Сжато до предела", "Получите сжатый блок 5 уровня");
+		addAdvancement(saAdvancementId(COMPRESSED_BUILDING), "Каменная бригада", "Создайте сжатые ступени, плиту или стену");
+		addAdvancement(saAdvancementId(COMPRESSED_ARCHITECT), "Каменный интерьер", "Имейте сжатые ступени, плиты и стены одновременно");
+		addAdvancement(saAdvancementId(STONE_HAMMER), "Один удар", "Получите сжатый каменный молот");
+		addAdvancement(saAdvancementId(STONE_HAMMER_LV5), "Крушитель гор", "Получите сжатый каменный молот 5 уровня");
+		addAdvancement(saAdvancementId(STONE_SWORD), "Меч в камне", "Получите сжатый каменный меч");
+		addAdvancement(saAdvancementId(STONE_SWORD_LV5), "Экскалибур 5 уровня", "Получите сжатый каменный меч 5 уровня");
+		addAdvancement(saAdvancementId(ULTIMATE_SWORD), "Абсолютный Экскалибур", "Получите абсолютный сжатый каменный меч");
+		addAdvancement(saAdvancementId(STONE_AXE), "Каменный топор", "Получите сжатый каменный топор");
+		addAdvancement(saAdvancementId(STONE_AXE_LV5), "Расколотые горы", "Получите сжатый каменный топор 5 уровня");
+		addAdvancement(saAdvancementId(STONE_SHIELD), "Каменный щит", "Получите каменный щит");
+		addAdvancement(saAdvancementId(STONE_SHIELD_LV5), "Панцирь 5 уровня", "Получите каменный щит 5 уровня");
+		addAdvancement(saAdvancementId(STONE_ARMOR), "Одет в камень", "Получите любой элемент сжатой каменной брони");
+		addAdvancement(saAdvancementId(STONE_ARMOR_FULL), "Полный каменный комплект", "Имейте шлем, нагрудник, поножи и ботинки из сжатого камня");
         //endregion
 
         //region Сущности (实体)

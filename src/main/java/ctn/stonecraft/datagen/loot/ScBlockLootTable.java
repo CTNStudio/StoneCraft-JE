@@ -41,6 +41,38 @@ public class ScBlockLootTable extends BlockLootSubProvider {
 		dropSelf(ScBlocks.COMPRESSED_BASALT);
 		dropSelf(ScBlocks.COMPRESSED_TUFF);
 		dropSelf(ScBlocks.COMPRESSED_DRIPSTONE_BLOCK);
+		dropSelf(ScBlocks.COMPRESSED_COBBLESTONE_STAIRS);
+		dropSlab(ScBlocks.COMPRESSED_COBBLESTONE_SLABS);
+		dropSelf(ScBlocks.COMPRESSED_COBBLESTONE_WALLS);
+		dropSelf(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_STAIRS);
+		dropSlab(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_SLABS);
+		dropSelf(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_WALLS);
+		dropSelf(ScBlocks.COMPRESSED_STONE_STAIRS);
+		dropSlab(ScBlocks.COMPRESSED_STONE_SLABS);
+		dropSelf(ScBlocks.COMPRESSED_GRANITE_STAIRS);
+		dropSlab(ScBlocks.COMPRESSED_GRANITE_SLABS);
+		dropSelf(ScBlocks.COMPRESSED_GRANITE_WALLS);
+		dropSelf(ScBlocks.COMPRESSED_ANDESITE_STAIRS);
+		dropSlab(ScBlocks.COMPRESSED_ANDESITE_SLABS);
+		dropSelf(ScBlocks.COMPRESSED_ANDESITE_WALLS);
+		dropSelf(ScBlocks.COMPRESSED_DIORITE_STAIRS);
+		dropSlab(ScBlocks.COMPRESSED_DIORITE_SLABS);
+		dropSelf(ScBlocks.COMPRESSED_DIORITE_WALLS);
+		dropSelf(ScBlocks.COMPRESSED_PRISMARINE_STAIRS);
+		dropSlab(ScBlocks.COMPRESSED_PRISMARINE_SLABS);
+		dropSelf(ScBlocks.COMPRESSED_PRISMARINE_WALLS);
+		dropSelf(ScBlocks.COMPRESSED_DARK_PRISMARINE_STAIRS);
+		dropSlab(ScBlocks.COMPRESSED_DARK_PRISMARINE_SLABS);
+		dropSelf(ScBlocks.COMPRESSED_DARK_PRISMARINE_WALLS);
+		dropSelf(ScBlocks.COMPRESSED_BLACKSTONE_STAIRS);
+		dropSlab(ScBlocks.COMPRESSED_BLACKSTONE_SLABS);
+		dropSelf(ScBlocks.COMPRESSED_BLACKSTONE_WALLS);
+		dropSelf(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_STAIRS);
+		dropSlab(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_SLABS);
+		dropSelf(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_WALLS);
+		dropSelf(ScBlocks.COMPRESSED_TUFF_STAIRS);
+		dropSlab(ScBlocks.COMPRESSED_TUFF_SLABS);
+		dropSelf(ScBlocks.COMPRESSED_TUFF_WALLS);
 		dropSelf(ScBlocks.STONE_CONVERT_TABLE.get());
 	}
 	
@@ -54,6 +86,15 @@ public class ScBlockLootTable extends BlockLootSubProvider {
 		return blocks;
 	}
 	
+	/**
+	 * 台阶：双层时掉落两个
+	 */
+	protected void dropSlab(List<DeferredBlock<Block>> blocks) {
+		for (DeferredBlock<Block> block : blocks) {
+			add(block.get(), createSlabItemTable(block.get()));
+		}
+	}
+
 	protected void dropSelf(List<DeferredBlock<Block>> blocks) {
 		for (DeferredBlock<Block> block : blocks) {
 			dropSelf(block.get());

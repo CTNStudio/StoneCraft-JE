@@ -1,0 +1,33 @@
+{
+  "parent": "stonecraft:stone_adventure/compressed_lv1",
+  "criteria": {
+    "stone_adventure/stone_shield": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#stonecraft:stone_shield"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonecraft.stone_adventure/stone_shield.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stonecraft:stone_shield_lv0"
+    },
+    "title": {
+      "translate": "advancements.stonecraft.stone_adventure/stone_shield.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/stone_shield"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

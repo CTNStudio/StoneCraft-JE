@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "stonecraft:block/compressed_prismarine_slab_lv3"
+    },
+    "type=double": {
+      "model": "stonecraft:block/compressed_prismarine_slab_lv3_double"
+    },
+    "type=top": {
+      "model": "stonecraft:block/compressed_prismarine_slab_lv3_top"
+    }
+  }
+}

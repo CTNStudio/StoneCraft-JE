@@ -7,12 +7,17 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.registries.DeferredItem;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.CheckForNull;
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 import static ctn.stonecraft.StoneCraft.SC_ID;
@@ -54,7 +59,7 @@ public class ScItemTags extends ItemTagsProvider {
 				COMPRESSED_STONE_CHESTPLATE_LV5);
 		tag(STONE_CHESTPLATE).addTag(COMPRESSED_STONE_CHESTPLATE).add(ScItems.STONE_CHESTPLATE.get());
 
-		tag(ItemTags.PICKAXES).add(
+		tag(COMPRESSED_HAMMER_TOOL).add(
 				ScItems.COMPRESSED_STONE_HAMMER_LV0.get(),
 				ScItems.COMPRESSED_STONE_HAMMER_LV1.get(),
 				ScItems.COMPRESSED_STONE_HAMMER_LV2.get(),
@@ -62,6 +67,7 @@ public class ScItemTags extends ItemTagsProvider {
 				ScItems.COMPRESSED_STONE_HAMMER_LV4.get(),
 				ScItems.COMPRESSED_STONE_HAMMER_LV5.get()
 		);
+		tag(ItemTags.PICKAXES).addTag(COMPRESSED_HAMMER_TOOL);
 
 		tag(COMPRESSED_STONE_LEGGINGS_LV1).add(ScItems.COMPRESSED_STONE_LEGGINGS_LV1.get());
 		tag(COMPRESSED_STONE_LEGGINGS_LV2).add(ScItems.COMPRESSED_STONE_LEGGINGS_LV2.get());
@@ -272,6 +278,50 @@ public class ScItemTags extends ItemTagsProvider {
 		copy(ScTags.ScBlocks.COMPRESSED_BLOCK_LV4, COMPRESSED_BLOCK_LV4);
 		copy(ScTags.ScBlocks.COMPRESSED_BLOCK_LV5, COMPRESSED_BLOCK_LV5);
 		copy(ScTags.ScBlocks.COMPRESSED_BLOCK, COMPRESSED_BLOCK);
+		
+		variantTag(COMPRESSED_VARIANT_STAIRS, List.of(
+				ScItems.COMPRESSED_COBBLESTONE_STAIRS,
+				ScItems.COMPRESSED_MOSSY_COBBLESTONE_STAIRS,
+				ScItems.COMPRESSED_STONE_STAIRS,
+				ScItems.COMPRESSED_GRANITE_STAIRS,
+				ScItems.COMPRESSED_ANDESITE_STAIRS,
+				ScItems.COMPRESSED_DIORITE_STAIRS,
+				ScItems.COMPRESSED_PRISMARINE_STAIRS,
+				ScItems.COMPRESSED_DARK_PRISMARINE_STAIRS,
+				ScItems.COMPRESSED_BLACKSTONE_STAIRS,
+				ScItems.COMPRESSED_COBBLED_DEEPSLATE_STAIRS,
+				ScItems.COMPRESSED_TUFF_STAIRS
+		));
+		variantTag(COMPRESSED_VARIANT_SLABS, List.of(
+				ScItems.COMPRESSED_COBBLESTONE_SLABS,
+				ScItems.COMPRESSED_MOSSY_COBBLESTONE_SLABS,
+				ScItems.COMPRESSED_STONE_SLABS,
+				ScItems.COMPRESSED_GRANITE_SLABS,
+				ScItems.COMPRESSED_ANDESITE_SLABS,
+				ScItems.COMPRESSED_DIORITE_SLABS,
+				ScItems.COMPRESSED_PRISMARINE_SLABS,
+				ScItems.COMPRESSED_DARK_PRISMARINE_SLABS,
+				ScItems.COMPRESSED_BLACKSTONE_SLABS,
+				ScItems.COMPRESSED_COBBLED_DEEPSLATE_SLABS,
+				ScItems.COMPRESSED_TUFF_SLABS
+		));
+		variantTag(COMPRESSED_VARIANT_WALLS, List.of(
+				ScItems.COMPRESSED_COBBLESTONE_WALLS,
+				ScItems.COMPRESSED_MOSSY_COBBLESTONE_WALLS,
+				ScItems.COMPRESSED_GRANITE_WALLS,
+				ScItems.COMPRESSED_ANDESITE_WALLS,
+				ScItems.COMPRESSED_DIORITE_WALLS,
+				ScItems.COMPRESSED_PRISMARINE_WALLS,
+				ScItems.COMPRESSED_DARK_PRISMARINE_WALLS,
+				ScItems.COMPRESSED_BLACKSTONE_WALLS,
+				ScItems.COMPRESSED_COBBLED_DEEPSLATE_WALLS,
+				ScItems.COMPRESSED_TUFF_WALLS
+		));
+		tag(COMPRESSED_VARIANT).addTags(
+				COMPRESSED_VARIANT_STAIRS,
+				COMPRESSED_VARIANT_SLABS,
+				COMPRESSED_VARIANT_WALLS
+		);
 		copy(ScTags.ScBlocks.COMPRESSED_COBBLESTONE, COMPRESSED_COBBLESTONE);
 		copy(ScTags.ScBlocks.COMPRESSED_MOSSY_COBBLESTONE, COMPRESSED_MOSSY_COBBLESTONE);
 		copy(ScTags.ScBlocks.COMPRESSED_STONE, COMPRESSED_STONE);
@@ -450,5 +500,26 @@ public class ScItemTags extends ItemTagsProvider {
 		tag(ItemTags.DURABILITY_ENCHANTABLE).addTag(SLINGSHOT);
 		tag(ARROWS).add(ScItems.STONE_ARROW.get());
 		tag(BOW_ENCHANTABLE).add(ScItems.STONE_BOW.get());
+
+		tag(STONE_SHIELD).add(
+				ScItems.STONE_SHIELD_LV0.get(),
+				ScItems.STONE_SHIELD_LV1.get(),
+				ScItems.STONE_SHIELD_LV2.get(),
+				ScItems.STONE_SHIELD_LV3.get(),
+				ScItems.STONE_SHIELD_LV4.get(),
+				ScItems.STONE_SHIELD_LV5.get()
+		);
+
+		tag(ItemTags.DURABILITY_ENCHANTABLE).addTag(STONE_SHIELD);
+		tag(ItemTags.VANISHING_ENCHANTABLE).addTag(STONE_SHIELD);
+	}
+	
+	/// 把多个等级方块列表（每个列表 5 个等级）合并写入同一个物品标签
+	private void variantTag(TagKey<Item> key, List<List<DeferredItem<BlockItem>>> families) {
+		Item[] items = families.stream()
+				.flatMap(List::stream)
+				.map(DeferredItem::get)
+				.toArray(Item[]::new);
+		tag(key).add(items);
 	}
 }

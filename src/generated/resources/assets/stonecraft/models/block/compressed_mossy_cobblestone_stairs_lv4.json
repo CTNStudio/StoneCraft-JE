@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "stonecraft:block/compressed_mossy_cobblestone/lv4",
+    "side": "stonecraft:block/compressed_mossy_cobblestone/lv4",
+    "top": "stonecraft:block/compressed_mossy_cobblestone/lv4"
+  }
+}

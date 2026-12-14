@@ -42,11 +42,28 @@ public class ScI18ZhCn extends LanguageProvider {
 		
 		//region 方块
 		addBlocks(ScBlocks.COMPRESSED_COBBLESTONE, "圆石");
+		addBlocks(ScBlocks.COMPRESSED_COBBLESTONE_STAIRS, "圆石楼梯");
+		addBlocks(ScBlocks.COMPRESSED_COBBLESTONE_SLABS, "圆石台阶");
+		addBlocks(ScBlocks.COMPRESSED_COBBLESTONE_WALLS, "圆石墙");
 		addBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE, "苔石");
+		addBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_STAIRS, "苔石楼梯");
+		addBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_SLABS, "苔石台阶");
+		addBlocks(ScBlocks.COMPRESSED_MOSSY_COBBLESTONE_WALLS, "苔石墙");
 		addBlocks(ScBlocks.COMPRESSED_STONE, "石头");
+		addBlocks(ScBlocks.COMPRESSED_STONE_STAIRS, "石头楼梯");
+		addBlocks(ScBlocks.COMPRESSED_STONE_SLABS, "石头台阶");
 		addBlocks(ScBlocks.COMPRESSED_GRANITE, "花岗岩");
+		addBlocks(ScBlocks.COMPRESSED_GRANITE_STAIRS, "花岗岩楼梯");
+		addBlocks(ScBlocks.COMPRESSED_GRANITE_SLABS, "花岗岩台阶");
+		addBlocks(ScBlocks.COMPRESSED_GRANITE_WALLS, "花岗岩墙");
 		addBlocks(ScBlocks.COMPRESSED_ANDESITE, "安山岩");
+		addBlocks(ScBlocks.COMPRESSED_ANDESITE_STAIRS, "安山岩楼梯");
+		addBlocks(ScBlocks.COMPRESSED_ANDESITE_SLABS, "安山岩台阶");
+		addBlocks(ScBlocks.COMPRESSED_ANDESITE_WALLS, "安山岩墙");
 		addBlocks(ScBlocks.COMPRESSED_DIORITE, "闪长岩");
+		addBlocks(ScBlocks.COMPRESSED_DIORITE_STAIRS, "闪长岩楼梯");
+		addBlocks(ScBlocks.COMPRESSED_DIORITE_SLABS, "闪长岩台阶");
+		addBlocks(ScBlocks.COMPRESSED_DIORITE_WALLS, "闪长岩墙");
 		addBlocks(ScBlocks.COMPRESSED_BEDROCK, "基岩");
 		addBlocks(ScBlocks.COMPRESSED_END_STONE, "末地石");
 		addBlocks(ScBlocks.COMPRESSED_OBSIDIAN, "黑耀石");
@@ -54,15 +71,30 @@ public class ScI18ZhCn extends LanguageProvider {
 		addBlocks(ScBlocks.COMPRESSED_GLOWINGOBSIDIAN, "发光的黑耀石");
 		addBlocks(ScBlocks.COMPRESSED_CRYING_OBSIDIAN, "哭泣的黑耀石");
 		addBlocks(ScBlocks.COMPRESSED_PRISMARINE, "海晶石");
+		addBlocks(ScBlocks.COMPRESSED_PRISMARINE_STAIRS, "海晶石楼梯");
+		addBlocks(ScBlocks.COMPRESSED_PRISMARINE_SLABS, "海晶石台阶");
+		addBlocks(ScBlocks.COMPRESSED_PRISMARINE_WALLS, "海晶石墙");
 		addBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE, "暗海晶石");
+		addBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE_STAIRS, "暗海晶石楼梯");
+		addBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE_SLABS, "暗海晶石台阶");
+		addBlocks(ScBlocks.COMPRESSED_DARK_PRISMARINE_WALLS, "暗海晶石墙");
 		addBlocks(ScBlocks.COMPRESSED_NETHERRACK, "下界岩");
 		addBlocks(ScBlocks.COMPRESSED_GLOWSTONE, "荧石");
 		addBlocks(ScBlocks.COMPRESSED_BLACKSTONE, "黑石");
+		addBlocks(ScBlocks.COMPRESSED_BLACKSTONE_STAIRS, "黑石楼梯");
+		addBlocks(ScBlocks.COMPRESSED_BLACKSTONE_SLABS, "黑石台阶");
+		addBlocks(ScBlocks.COMPRESSED_BLACKSTONE_WALLS, "黑石墙");
 		addBlocks(ScBlocks.COMPRESSED_CALCITE, "方解石");
 		addBlocks(ScBlocks.COMPRESSED_DEEPSLATE, "深板岩");
 		addBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE, "深板岩圆石");
+		addBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_STAIRS, "深板岩圆石楼梯");
+		addBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_SLABS, "深板岩圆石台阶");
+		addBlocks(ScBlocks.COMPRESSED_COBBLED_DEEPSLATE_WALLS, "深板岩圆石墙");
 		addBlocks(ScBlocks.COMPRESSED_BASALT, "玄武岩");
 		addBlocks(ScBlocks.COMPRESSED_TUFF, "凝灰岩");
+		addBlocks(ScBlocks.COMPRESSED_TUFF_STAIRS, "凝灰岩楼梯");
+		addBlocks(ScBlocks.COMPRESSED_TUFF_SLABS, "凝灰岩台阶");
+		addBlocks(ScBlocks.COMPRESSED_TUFF_WALLS, "凝灰岩墙");
 		addBlocks(ScBlocks.COMPRESSED_DRIPSTONE_BLOCK, "滴水石");
 		add(ScBlocks.STONE_CONVERT_TABLE.get(), "石头转换台");
 		add("container.stonecraft.stone_convert_table", "石头转化台");
@@ -117,6 +149,12 @@ public class ScI18ZhCn extends LanguageProvider {
 		add(ScItems.COMPRESSED_STONE_HAMMER_LV3.get(), "三级压缩石锤");
 		add(ScItems.COMPRESSED_STONE_HAMMER_LV4.get(), "四级压缩石锤");
 		add(ScItems.COMPRESSED_STONE_HAMMER_LV5.get(), "五级压缩石锤");
+		add(ScItems.STONE_SHIELD_LV0.get(), "石盾");
+		add(ScItems.STONE_SHIELD_LV1.get(), "一级压缩石盾");
+		add(ScItems.STONE_SHIELD_LV2.get(), "二级压缩石盾");
+		add(ScItems.STONE_SHIELD_LV3.get(), "三级压缩石盾");
+		add(ScItems.STONE_SHIELD_LV4.get(), "四级压缩石盾");
+		add(ScItems.STONE_SHIELD_LV5.get(), "五级压缩石盾");
 		add(ScItems.STONE_APPLE.get(), "石头苹果");
 		add(ScItems.STONE_BREAD.get(), "石头面包");
 		add(ScItems.STONE_CARROT.get(), "石头胡萝卜");
@@ -203,6 +241,24 @@ public class ScI18ZhCn extends LanguageProvider {
 		addAdvancement(saAdvancementId(EPIC_STONE_FEAST), "史诗食世石", "吃掉所有种类的石头食物");
 		addAdvancement(saAdvancementId("stone_convert"), "炼石学", "初次使用石头转化台");
 		addAdvancement(saAdvancementId("get_redstone"), "赤石", "获得红石");
+		addAdvancement(saAdvancementId(COMPRESSED_LV1), "九块石头压一块", "获得任意一种一级压缩方块");
+		addAdvancement(saAdvancementId(COMPRESSED_LV2), "八十一块压一块", "获得任意一种二级压缩方块");
+		addAdvancement(saAdvancementId(COMPRESSED_LV3), "还能再压？", "获得任意一种三级压缩方块");
+		addAdvancement(saAdvancementId(COMPRESSED_LV4), "石头都被压哭了", "获得任意一种四级压缩方块");
+		addAdvancement(saAdvancementId(COMPRESSED_LV5), "压到不能再压", "获得任意一种五级压缩方块");
+		addAdvancement(saAdvancementId(COMPRESSED_BUILDING), "石头装修队", "把压缩方块做成楼梯、台阶或墙");
+		addAdvancement(saAdvancementId(COMPRESSED_ARCHITECT), "全屋石材定制", "同时拥有压缩楼梯、压缩台阶与压缩墙");
+		addAdvancement(saAdvancementId(STONE_HAMMER), "一锤定音", "获得压缩石锤");
+		addAdvancement(saAdvancementId(STONE_HAMMER_LV5), "锤尽山河", "获得五级压缩石锤");
+		addAdvancement(saAdvancementId(STONE_SWORD), "石中剑", "获得压缩石剑");
+		addAdvancement(saAdvancementId(STONE_SWORD_LV5), "五级石中剑", "获得五级压缩石剑");
+		addAdvancement(saAdvancementId(ULTIMATE_SWORD), "究极石中剑", "获得终极压缩石剑");
+		addAdvancement(saAdvancementId(STONE_AXE), "石斧开山", "获得压缩石斧");
+		addAdvancement(saAdvancementId(STONE_AXE_LV5), "五级开山斧", "获得五级压缩石斧");
+		addAdvancement(saAdvancementId(STONE_SHIELD), "石头也能当盾", "获得石盾");
+		addAdvancement(saAdvancementId(STONE_SHIELD_LV5), "五级龟壳", "获得五级石盾");
+		addAdvancement(saAdvancementId(STONE_ARMOR), "把石头穿上身", "获得任意一件压缩石护甲");
+		addAdvancement(saAdvancementId(STONE_ARMOR_FULL), "全副石装", "同时拥有压缩石头盔、胸甲、护腿与靴子");
 		//endregion
 		
 		//region 实体

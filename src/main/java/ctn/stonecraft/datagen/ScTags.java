@@ -32,6 +32,7 @@ public class ScTags {
 		public static final TagKey<Item> COMPRESSED_SWORD_TOOL          = createTag("compressed_tools/sword");
 		public static final TagKey<Item> ULTIMATE_COMPRESSED_SWORD_TOOL = createTag("compressed_tools/ultimate_sword");
 		public static final TagKey<Item> COMPRESSED_AXE_TOOL            = createTag("compressed_tools/axe");
+		public static final TagKey<Item> COMPRESSED_HAMMER_TOOL         = createTag("compressed_tools/hammer");
 		public static final TagKey<Item> COMPRESSED_PICKAXE_TOOL        = createTag("compressed_tools/pickaxe");
 		public static final TagKey<Item> COMPRESSED_SHOVEL_TOOL         = createTag("compressed_tools/shovel");
 		public static final TagKey<Item> COMPRESSED_HOE_TOOL            = createTag("compressed_tools/hoe");
@@ -42,6 +43,12 @@ public class ScTags {
 		public static final TagKey<Item> COMPRESSED_BLOCK_LV3 = createTag("compressed_lv/lv3");
 		public static final TagKey<Item> COMPRESSED_BLOCK_LV4 = createTag("compressed_lv/lv4");
 		public static final TagKey<Item> COMPRESSED_BLOCK_LV5 = createTag("compressed_lv/lv5");
+		
+		// 压缩方块的建筑变种（楼梯/台阶/墙）
+		public static final TagKey<Item> COMPRESSED_VARIANT        = createTag("compressed_variant/all");
+		public static final TagKey<Item> COMPRESSED_VARIANT_STAIRS = createTag("compressed_variant/stairs");
+		public static final TagKey<Item> COMPRESSED_VARIANT_SLABS  = createTag("compressed_variant/slabs");
+		public static final TagKey<Item> COMPRESSED_VARIANT_WALLS  = createTag("compressed_variant/walls");
 		
 		// 压缩石材料
 		public static final TagKey<Item> COMPRESSED_STONE_MATERIAL     = createTag("material/compressed_stone");
@@ -139,6 +146,8 @@ public class ScTags {
 		public static final TagKey<Item> STONE_NUGGET = createCTag("stone_nugget");
 		
 		public static final TagKey<Item> SLINGSHOT = createTag("slingshot");
+		
+		public static final TagKey<Item> STONE_SHIELD = createTag("stone_shield");
 		
 		protected static TagKey<Item> createTag(String name) {
 			return ItemTags.create(path(name));

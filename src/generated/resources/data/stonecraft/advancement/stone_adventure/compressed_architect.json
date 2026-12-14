@@ -1,0 +1,60 @@
+{
+  "parent": "stonecraft:stone_adventure/compressed_building",
+  "criteria": {
+    "slabs": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#stonecraft:compressed_variant/slabs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "stairs": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#stonecraft:compressed_variant/stairs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "walls": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#stonecraft:compressed_variant/walls"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonecraft.stone_adventure/compressed_architect.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "stonecraft:compressed_cobblestone_wall_lv1"
+    },
+    "title": {
+      "translate": "advancements.stonecraft.stone_adventure/compressed_architect.title"
+    }
+  },
+  "requirements": [
+    [
+      "stairs"
+    ],
+    [
+      "slabs"
+    ],
+    [
+      "walls"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

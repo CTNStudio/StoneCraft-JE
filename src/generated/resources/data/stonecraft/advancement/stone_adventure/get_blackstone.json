@@ -1,5 +1,5 @@
 {
-  "parent": "stonecraft:stone_adventure/get_cobblestone",
+  "parent": "stonecraft:stone_adventure/get_netherrack",
   "criteria": {
     "stone_adventure/get_blackstone": {
       "conditions": {

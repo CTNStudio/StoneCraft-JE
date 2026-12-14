@@ -1,0 +1,33 @@
+{
+  "parent": "stonecraft:stone_adventure/get_cobblestone",
+  "criteria": {
+    "stone_adventure/compressed_lv1": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#stonecraft:compressed_lv/lv1"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonecraft.stone_adventure/compressed_lv1.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stonecraft:compressed_cobblestone_lv1"
+    },
+    "title": {
+      "translate": "advancements.stonecraft.stone_adventure/compressed_lv1.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/compressed_lv1"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

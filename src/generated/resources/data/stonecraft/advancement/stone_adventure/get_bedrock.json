@@ -16,6 +16,7 @@
     "description": {
       "translate": "advancements.stonecraft.stone_adventure/get_bedrock.description"
     },
+    "frame": "challenge",
     "icon": {
       "count": 1,
       "id": "minecraft:bedrock"

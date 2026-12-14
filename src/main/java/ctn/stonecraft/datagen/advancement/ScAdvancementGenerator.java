@@ -1,6 +1,7 @@
 package ctn.stonecraft.datagen.advancement;
 
 import ctn.stonecraft.common.trigger.CountCriterionTrigger;
+import ctn.stonecraft.datagen.ScTags;
 import ctn.stonecraft.datagen.tool.AdvancementProviderTool;
 import ctn.stonecraft.init.ScItems;
 import net.minecraft.advancements.*;
@@ -18,6 +19,22 @@ import java.util.function.Consumer;
 
 import static ctn.stonecraft.StoneCraft.path;
 import static ctn.stonecraft.datagen.ScTags.ScItems.ADVANCEMENT_ROOT_ITEM;
+import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_BLOCK_LV1;
+import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_BLOCK_LV2;
+import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_BLOCK_LV3;
+import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_BLOCK_LV4;
+import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_BLOCK_LV5;
+import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_HAMMER_TOOL;
+import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_STONE_ARMOR;
+import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_STONE_BOOTS;
+import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_STONE_CHESTPLATE;
+import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_STONE_HELMET;
+import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_STONE_LEGGINGS;
+import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_VARIANT;
+import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_VARIANT_SLABS;
+import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_VARIANT_STAIRS;
+import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_VARIANT_WALLS;
+import static ctn.stonecraft.datagen.ScTags.ScItems.ULTIMATE_COMPRESSED_SWORD_TOOL;
 import static ctn.stonecraft.datagen.tool.AdvancementProviderTool.*;
 import static net.neoforged.neoforge.common.data.AdvancementProvider.AdvancementGenerator;
 
@@ -59,15 +76,39 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 	public static final String GET_MOSSY_COBBLESTONE    = "get_mossy_cobblestone";
 	public static final String GET_GRANITE              = "get_granite";
 	public static final String GET_FLINT                = "get_flint";
+	public static final String GET_REDSTONE             = "get_redstone";
 	public static final String OUR_TRIO                 = "our_trio";
 	public static final String STONE_EATER              = "stone_eater";
 	public static final String EPIC_STONE_FEAST         = "epic_stone_feast";
+	public static final String STONE_CONVERT            = "stone_convert";
 	public static final String VILLAGER_MASON_ON_TRADES = "villager_mason_on_trades";
+	
+	public static final String COMPRESSED_LV1       = "compressed_lv1";
+	public static final String COMPRESSED_LV2       = "compressed_lv2";
+	public static final String COMPRESSED_LV3       = "compressed_lv3";
+	public static final String COMPRESSED_LV4       = "compressed_lv4";
+	public static final String COMPRESSED_LV5       = "compressed_lv5";
+	public static final String COMPRESSED_BUILDING  = "compressed_building";
+	public static final String COMPRESSED_ARCHITECT = "compressed_architect";
+	
+	public static final String STONE_HAMMER     = "stone_hammer";
+	public static final String STONE_HAMMER_LV5 = "stone_hammer_lv5";
+	public static final String STONE_SWORD      = "stone_sword";
+	public static final String STONE_SWORD_LV5  = "stone_sword_lv5";
+	public static final String ULTIMATE_SWORD   = "ultimate_sword";
+	public static final String STONE_AXE        = "stone_axe";
+	public static final String STONE_AXE_LV5    = "stone_axe_lv5";
+	/// 与标签常量 ScTags.ScItems.STONE_SHIELD 同名，标签处使用全限定名
+	public static final String STONE_SHIELD     = "stone_shield";
+	public static final String STONE_SHIELD_LV5 = "stone_shield_lv5";
+	public static final String STONE_ARMOR      = "stone_armor";
+	public static final String STONE_ARMOR_FULL = "stone_armor_full";
 	
 	@Override
 	public void generate(HolderLookup.@NotNull Provider provider,
 			@NotNull Consumer<AdvancementHolder> saver,
 			@NotNull ExistingFileHelper helper) {
+		/// 根
 		AdvancementHolder root = save(Advancement.Builder.advancement().display(
 								Items.COBBLESTONE,
 								titleText(STONE_ADVENTURE_ID),
@@ -80,33 +121,43 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 						.requirements(AdvancementRequirements.Strategy.OR)
 						.addCriterion("get_stone", obtainItem(matchItems(ADVANCEMENT_ROOT_ITEM))),
 				saver, saAdvancementId("root"));
+		
+		/// 采石
 		AdvancementHolder getCobblestone = createObtainAdv(
 				root, saver, saAdvancementId(GET_COBBLESTONE),
 				Items.COBBLESTONE, AdvancementType.TASK,
 				false);
-		AdvancementHolder getBlackstone = createObtainAdv(
-				getCobblestone, saver, saAdvancementId(GET_BLACKSTONE),
-				Items.BLACKSTONE, AdvancementType.TASK,
+		AdvancementHolder getMossyCobblestone = createObtainAdv(
+				getCobblestone, saver, saAdvancementId(GET_MOSSY_COBBLESTONE),
+				Items.MOSSY_COBBLESTONE, AdvancementType.TASK,
+				false);
+		AdvancementHolder getFlint = createObtainAdv(
+				getCobblestone, saver, saAdvancementId(GET_FLINT),
+				Items.FLINT, AdvancementType.TASK,
+				false);
+		AdvancementHolder getGranite = createObtainAdv(
+				getCobblestone, saver, saAdvancementId(GET_GRANITE),
+				Items.GRANITE, AdvancementType.TASK,
 				false);
 		AdvancementHolder getAndesite = createObtainAdv(
-				root, saver, saAdvancementId(GET_ANDESITE),
+				getCobblestone, saver, saAdvancementId(GET_ANDESITE),
 				Items.ANDESITE, AdvancementType.TASK,
 				false);
 		AdvancementHolder getDiorite = createObtainAdv(
-				root, saver, saAdvancementId(GET_DIORITE),
+				getCobblestone, saver, saAdvancementId(GET_DIORITE),
 				Items.DIORITE, AdvancementType.TASK,
 				false);
+		AdvancementHolder getCobbledDeepslate = createObtainAdv(
+				getCobblestone, saver, saAdvancementId(GET_COBBLED_DEEPSLATE),
+				Items.COBBLED_DEEPSLATE, AdvancementType.TASK,
+				false);
 		AdvancementHolder getTuff = createObtainAdv(
-				root, saver, saAdvancementId(GET_TUFF),
+				getCobbledDeepslate, saver, saAdvancementId(GET_TUFF),
 				Items.TUFF, AdvancementType.TASK,
 				false);
 		AdvancementHolder getCalcite = createObtainAdv(
-				root, saver, saAdvancementId(GET_CALCITE),
+				getCobbledDeepslate, saver, saAdvancementId(GET_CALCITE),
 				Items.CALCITE, AdvancementType.TASK,
-				false);
-		AdvancementHolder getCobbledDeepslate = createObtainAdv(
-				root, saver, saAdvancementId(GET_COBBLED_DEEPSLATE),
-				Items.COBBLED_DEEPSLATE, AdvancementType.TASK,
 				false);
 		AdvancementHolder getObsidian = createObtainAdv(
 				getCobbledDeepslate, saver, saAdvancementId(GET_OBSIDIAN),
@@ -114,35 +165,31 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 				false);
 		AdvancementHolder getBedrock = createObtainAdv(
 				getObsidian, saver, saAdvancementId(GET_BEDROCK),
-				Items.BEDROCK, AdvancementType.TASK,
-				false);
-		AdvancementHolder getEndStone = createObtainAdv(
-				root, saver, saAdvancementId(GET_END_STONE),
-				Items.END_STONE, AdvancementType.TASK,
+				Items.BEDROCK, AdvancementType.CHALLENGE,
 				false);
 		AdvancementHolder getNetherrack = createObtainAdv(
-				root, saver, saAdvancementId(GET_NETHERRACK),
+				getObsidian, saver, saAdvancementId(GET_NETHERRACK),
 				Items.NETHERRACK, AdvancementType.TASK,
 				false);
-		AdvancementHolder getMossyCobblestone = createObtainAdv(
-				root, saver, saAdvancementId(GET_MOSSY_COBBLESTONE),
-				Items.MOSSY_COBBLESTONE, AdvancementType.TASK,
+		AdvancementHolder getBlackstone = createObtainAdv(
+				getNetherrack, saver, saAdvancementId(GET_BLACKSTONE),
+				Items.BLACKSTONE, AdvancementType.TASK,
 				false);
-		AdvancementHolder getGranite = createObtainAdv(
-				root, saver, saAdvancementId(GET_GRANITE),
-				Items.GRANITE, AdvancementType.TASK,
+		AdvancementHolder getEndStone = createObtainAdv(
+				getObsidian, saver, saAdvancementId(GET_END_STONE),
+				Items.END_STONE, AdvancementType.TASK,
 				false);
-		AdvancementHolder getFlint = createObtainAdv(
-				root, saver, saAdvancementId(GET_FLINT),
-				Items.FLINT, AdvancementType.TASK,
+		AdvancementHolder getRedstone = createObtainAdv(
+				getCobblestone, saver, saAdvancementId(GET_REDSTONE),
+				Items.REDSTONE, AdvancementType.TASK,
 				false);
 		AdvancementHolder ourTrio = save(
-				Advancement.Builder.advancement().parent(root).display(
-								Items.COBBLESTONE,
+				Advancement.Builder.advancement().parent(getCobblestone).display(
+								Items.GRANITE,
 								titleText(saAdvancementId(OUR_TRIO)),
 								descriptionText(saAdvancementId(OUR_TRIO)),
 								null,
-								AdvancementType.TASK,
+								AdvancementType.GOAL,
 								true,
 								true,
 								false)
@@ -150,6 +197,141 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 						.addCriterion(GET_ANDESITE, obtainItem(matchItems(Items.ANDESITE)))
 						.addCriterion(GET_DIORITE, obtainItem(matchItems(Items.DIORITE))),
 				saver, saAdvancementId(OUR_TRIO));
+		
+		/// 炼石
+		AdvancementHolder stoneConvert = save(
+				Advancement.Builder.advancement().parent(getCobblestone).display(
+								ScItems.STONE_CONVERT_TABLE.get(),
+								titleText(saAdvancementId(STONE_CONVERT)),
+								descriptionText(saAdvancementId(STONE_CONVERT)),
+								null,
+								AdvancementType.TASK,
+								true,
+								true,
+								false)
+						/// 该进度由 StoneConvertTableEvents 在服务端直接授予，判据仅作占位
+						.addCriterion("use_stone_convert_table",
+								CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance())),
+				saver, saAdvancementId(STONE_CONVERT));
+		AdvancementHolder villagerMasonOnTrades;
+		{
+			CompoundTag nbt = new CompoundTag();
+			CompoundTag nbt2 = new CompoundTag();
+			nbt2.putString("profession", "minecraft:mason");
+			nbt.put("VillagerData", nbt2);
+			EntityPredicate.Builder villager = EntityPredicate.Builder.entity().nbt(new NbtPredicate(nbt));
+			TradeTrigger.TriggerInstance triggerInstance = new TradeTrigger.TriggerInstance(Optional.empty(),
+					Optional.of(EntityPredicate.wrap(villager)), Optional.empty());
+			villagerMasonOnTrades = save(
+					Advancement.Builder.advancement().parent(getCobblestone).display(
+							ScItems.STONE_COIN,
+							titleText(saAdvancementId(VILLAGER_MASON_ON_TRADES)),
+							descriptionText(saAdvancementId(VILLAGER_MASON_ON_TRADES)),
+							null,
+							AdvancementType.TASK,
+							true,
+							true,
+							false
+					).addCriterion("mason", CriteriaTriggers.TRADE.createCriterion(triggerInstance)),
+					saver, saAdvancementId(VILLAGER_MASON_ON_TRADES));
+		}
+		
+		/// 压缩
+		AdvancementHolder compressedLv1 = createObtainAdv(
+				getCobblestone, saver, saAdvancementId(COMPRESSED_LV1),
+				ScItems.COMPRESSED_COBBLESTONE.get(0), AdvancementType.TASK,
+				false, COMPRESSED_BLOCK_LV1);
+		AdvancementHolder compressedLv2 = createObtainAdv(
+				compressedLv1, saver, saAdvancementId(COMPRESSED_LV2),
+				ScItems.COMPRESSED_COBBLESTONE.get(1), AdvancementType.TASK,
+				false, COMPRESSED_BLOCK_LV2);
+		AdvancementHolder compressedLv3 = createObtainAdv(
+				compressedLv2, saver, saAdvancementId(COMPRESSED_LV3),
+				ScItems.COMPRESSED_COBBLESTONE.get(2), AdvancementType.GOAL,
+				false, COMPRESSED_BLOCK_LV3);
+		AdvancementHolder compressedLv4 = createObtainAdv(
+				compressedLv3, saver, saAdvancementId(COMPRESSED_LV4),
+				ScItems.COMPRESSED_COBBLESTONE.get(3), AdvancementType.GOAL,
+				false, COMPRESSED_BLOCK_LV4);
+		AdvancementHolder compressedLv5 = createObtainAdv(
+				compressedLv4, saver, saAdvancementId(COMPRESSED_LV5),
+				ScItems.COMPRESSED_COBBLESTONE.get(4), AdvancementType.CHALLENGE,
+				false, COMPRESSED_BLOCK_LV5);
+		AdvancementHolder compressedBuilding = createObtainAdv(
+				compressedLv1, saver, saAdvancementId(COMPRESSED_BUILDING),
+				ScItems.COMPRESSED_COBBLESTONE_STAIRS.get(0), AdvancementType.TASK,
+				false, COMPRESSED_VARIANT);
+		AdvancementHolder compressedArchitect = save(
+				Advancement.Builder.advancement().parent(compressedBuilding).display(
+								ScItems.COMPRESSED_COBBLESTONE_WALLS.get(0),
+								titleText(saAdvancementId(COMPRESSED_ARCHITECT)),
+								descriptionText(saAdvancementId(COMPRESSED_ARCHITECT)),
+								null,
+								AdvancementType.CHALLENGE,
+								true,
+								true,
+								false)
+						.addCriterion("stairs", obtainItem(matchItems(COMPRESSED_VARIANT_STAIRS)))
+						.addCriterion("slabs", obtainItem(matchItems(COMPRESSED_VARIANT_SLABS)))
+						.addCriterion("walls", obtainItem(matchItems(COMPRESSED_VARIANT_WALLS))),
+				saver, saAdvancementId(COMPRESSED_ARCHITECT));
+		
+		/// 装备
+		AdvancementHolder stoneHammer = createObtainAdv(
+				compressedLv1, saver, saAdvancementId(STONE_HAMMER),
+				ScItems.COMPRESSED_STONE_HAMMER_LV0.get(), AdvancementType.TASK,
+				false, COMPRESSED_HAMMER_TOOL);
+		AdvancementHolder stoneHammerLv5 = createObtainAdv(
+				stoneHammer, saver, saAdvancementId(STONE_HAMMER_LV5),
+				ScItems.COMPRESSED_STONE_HAMMER_LV5.get(), AdvancementType.GOAL,
+				false);
+		AdvancementHolder stoneSword = createObtainAdv(
+				compressedLv1, saver, saAdvancementId(STONE_SWORD),
+				ScItems.COMPRESSED_STONE_SWORD_LV1.get(), AdvancementType.TASK,
+				false);
+		AdvancementHolder stoneSwordLv5 = createObtainAdv(
+				stoneSword, saver, saAdvancementId(STONE_SWORD_LV5),
+				ScItems.COMPRESSED_STONE_SWORD_LV5.get(), AdvancementType.GOAL,
+				false);
+		AdvancementHolder ultimateSword = createObtainAdv(
+				stoneSwordLv5, saver, saAdvancementId(ULTIMATE_SWORD),
+				ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get(), AdvancementType.CHALLENGE,
+				false, ULTIMATE_COMPRESSED_SWORD_TOOL);
+		AdvancementHolder stoneAxe = createObtainAdv(
+				compressedLv1, saver, saAdvancementId(STONE_AXE),
+				ScItems.COMPRESSED_STONE_AXE_LV1.get(), AdvancementType.TASK,
+				false);
+		AdvancementHolder stoneAxeLv5 = createObtainAdv(
+				stoneAxe, saver, saAdvancementId(STONE_AXE_LV5),
+				ScItems.COMPRESSED_STONE_AXE_LV5.get(), AdvancementType.GOAL,
+				false);
+		AdvancementHolder stoneShield = createObtainAdv(
+				compressedLv1, saver, saAdvancementId(STONE_SHIELD),
+				ScItems.STONE_SHIELD_LV0.get(), AdvancementType.TASK,
+				false, ScTags.ScItems.STONE_SHIELD);
+		AdvancementHolder stoneShieldLv5 = createObtainAdv(
+				stoneShield, saver, saAdvancementId(STONE_SHIELD_LV5),
+				ScItems.STONE_SHIELD_LV5.get(), AdvancementType.GOAL,
+				false);
+		AdvancementHolder stoneArmor = createObtainAdv(
+				compressedLv1, saver, saAdvancementId(STONE_ARMOR),
+				ScItems.COMPRESSED_STONE_HELMET_LV1.get(), AdvancementType.TASK,
+				false, COMPRESSED_STONE_ARMOR);
+		AdvancementHolder stoneArmorFull = save(
+				Advancement.Builder.advancement().parent(stoneArmor).display(
+								ScItems.COMPRESSED_STONE_CHESTPLATE_LV5.get(),
+								titleText(saAdvancementId(STONE_ARMOR_FULL)),
+								descriptionText(saAdvancementId(STONE_ARMOR_FULL)),
+								null,
+								AdvancementType.CHALLENGE,
+								true,
+								true,
+								false)
+						.addCriterion("helmet", obtainItem(matchItems(COMPRESSED_STONE_HELMET)))
+						.addCriterion("chestplate", obtainItem(matchItems(COMPRESSED_STONE_CHESTPLATE)))
+						.addCriterion("leggings", obtainItem(matchItems(COMPRESSED_STONE_LEGGINGS)))
+						.addCriterion("boots", obtainItem(matchItems(COMPRESSED_STONE_BOOTS))),
+				saver, saAdvancementId(STONE_ARMOR_FULL));
 		
 		/// 食石
 		AdvancementHolder edibleStoneFood = save(
@@ -164,17 +346,15 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 						false
 				).addCriterion("eater_stone_food", ConsumeItemTrigger.TriggerInstance.usedItem(matchItems(ALL_STONE_FOOD))),
 				saver, saAdvancementId(STONE_EATER));
-		
 		Advancement.Builder edibleTenStoneFoodBuilder = Advancement.Builder.advancement().parent(edibleStoneFood).display(
 				ScItems.STONE_HODGEPODGE,
 				titleText(saAdvancementId(TEN_STONES_EATEN)),
 				descriptionText(saAdvancementId(TEN_STONES_EATEN)),
 				null,
-				AdvancementType.TASK,
+				AdvancementType.GOAL,
 				true,
 				true,
 				false);
-		
 		ResourceLocation tenStonesEaten = path(TEN_STONES_EATEN);
 		for (int i = 0; i < 10; i++) {
 			edibleTenStoneFoodBuilder.addCriterion(String.valueOf(i),
@@ -182,9 +362,7 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 							tenStonesEaten,
 							matchItems(ALL_STONE_FOOD)));
 		}
-		
 		AdvancementHolder edibleTenStoneFood = save(edibleTenStoneFoodBuilder, saver, saAdvancementId(TEN_STONES_EATEN));
-		
 		Advancement.Builder edibleAllStoneFoodBuilder = Advancement.Builder.advancement().parent(edibleTenStoneFood).display(
 				ScItems.STONICKERS,
 				titleText(saAdvancementId(EPIC_STONE_FEAST)),
@@ -194,55 +372,11 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 				true,
 				true,
 				false);
-
-		AdvancementHolder stoneConvert = save(
-				Advancement.Builder.advancement().parent(root).display(
-								ScItems.STONE_CONVERT_TABLE.get(),
-								titleText(saAdvancementId("stone_convert")),
-								descriptionText(saAdvancementId("stone_convert")),
-								null,
-								AdvancementType.TASK,
-								true,
-								true,
-								false)
-						.addCriterion("use_stone_convert_table",
-								CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance())),
-				saver, saAdvancementId("stone_convert"));
-
-		AdvancementHolder getRedstone = createObtainAdv(
-				root, saver, saAdvancementId("get_redstone"),
-				Items.REDSTONE, AdvancementType.TASK,
-				false);
-
 		for (Item item : ALL_STONE_FOOD) {
 			edibleAllStoneFoodBuilder.addCriterion(item.getDescriptionId(),
 					ConsumeItemTrigger.TriggerInstance.usedItem(matchItems(item)));
 		}
-		
 		AdvancementHolder edibleAllStoneFood = save(edibleAllStoneFoodBuilder, saver, saAdvancementId(EPIC_STONE_FEAST));
-		
-		AdvancementHolder villagerMasonOnTrades;
-		{
-			CompoundTag nbt = new CompoundTag();
-			CompoundTag nbt2 = new CompoundTag();
-			nbt2.putString("profession", "minecraft:mason");
-			nbt.put("VillagerData", nbt2);
-			EntityPredicate.Builder villager = EntityPredicate.Builder.entity().nbt(new NbtPredicate(nbt));
-			TradeTrigger.TriggerInstance triggerInstance = new TradeTrigger.TriggerInstance(Optional.empty(),
-					Optional.of(EntityPredicate.wrap(villager)), Optional.empty());
-			villagerMasonOnTrades = save(
-					Advancement.Builder.advancement().parent(root).display(
-							ScItems.STONE_COIN,
-							titleText(saAdvancementId(VILLAGER_MASON_ON_TRADES)),
-							descriptionText(saAdvancementId(VILLAGER_MASON_ON_TRADES)),
-							null,
-							AdvancementType.TASK,
-							true,
-							true,
-							false
-					).addCriterion("mason", CriteriaTriggers.TRADE.createCriterion(triggerInstance)),
-					saver, saAdvancementId(VILLAGER_MASON_ON_TRADES));
-		}
 	}
 	
 	public static @NotNull String saAdvancementId(String id) {

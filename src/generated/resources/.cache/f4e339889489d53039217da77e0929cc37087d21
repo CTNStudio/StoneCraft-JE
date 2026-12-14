@@ -1,4 +1,4 @@
-// 1.21.1	2026-10-07T12:00:10.9170552	Tags for minecraft:item mod id stonecraft
+// 1.21.1	2026-12-14T19:16:06.4635297	Tags for minecraft:item mod id stonecraft
 0aaaacfbfb69078f8af2fe3ed94655e7b5401388 data/c/tags/item/obsidians.json
 0f6979589c32158e4e45368d57285c7cee1a3a99 data/c/tags/item/stone_nugget.json
 824f4f58db05a6504268b726ae5a041a705a0912 data/c/tags/item/tools.json
@@ -11,12 +11,13 @@
 8d4ce4434f0f174e3cd90e03b366142d14de364d data/minecraft/tags/item/chest_armor.json
 75ca5b599518cd2d997ed687986dff5d3891f2b8 data/minecraft/tags/item/cluster_max_harvestables.json
 d0b0959b83be5cb4e4d9f4acbfdbfd7cc33e9328 data/minecraft/tags/item/enchantable/bow.json
-cf4c3d1163aa19551b94ab5eaff7374554e4b801 data/minecraft/tags/item/enchantable/durability.json
+c632decf92b24de496d83f983384c0c54c76f464 data/minecraft/tags/item/enchantable/durability.json
+1dd28e377a42c315ce67264df49585182e0f28af data/minecraft/tags/item/enchantable/vanishing.json
 c46d371200e6b3353d2ee92bc3bf4ede015cef5c data/minecraft/tags/item/foot_armor.json
 ed61850294888eeedacd38e7750ff2d21cd8a101 data/minecraft/tags/item/head_armor.json
 761baf6adb3317ab26f75bcdd544e2afb79f8c08 data/minecraft/tags/item/hoes.json
 634875ea1d7ba44ed92a0b3e1e5311f183338c44 data/minecraft/tags/item/leg_armor.json
-7c2d2b78e983aa04a0ddf2e0d02ef004cc148c18 data/minecraft/tags/item/pickaxes.json
+a18251745f030b211a77cc4d092150576882ca40 data/minecraft/tags/item/pickaxes.json
 ef9ee2ccc88d81fe9dbeca3ad06c9188b91b5204 data/minecraft/tags/item/shovels.json
 0c731af120f7011caf59b3ec58a888841395bca2 data/minecraft/tags/item/stone_crafting_materials.json
 f5e5995058447869e8873a0a5480f97acfce2110 data/minecraft/tags/item/swords.json
@@ -86,12 +87,17 @@ fb911fa17c6e8cdaae27c71f863563620f4e96ca data/stonecraft/tags/item/compressed_st
 888a915623cfa7efd319bd4bf99ca9835d8f23eb data/stonecraft/tags/item/compressed_stone_tools_vl/lv4.json
 13034476eb77c5430a9856ed9b81b602d069456d data/stonecraft/tags/item/compressed_stone_tools_vl/lv5.json
 4ed4ad0688de64efa30cccc02458f5b1ac4917f2 data/stonecraft/tags/item/compressed_tools/axe.json
+ef61d9f6172b32012cf7276b06590f2acdddc1d7 data/stonecraft/tags/item/compressed_tools/hammer.json
 3d896fb3b8b19a4347bda4b93b0e37a3fa66fb17 data/stonecraft/tags/item/compressed_tools/hoe.json
 5866c0c4b881c7ebd682d256121fc917be5a229b data/stonecraft/tags/item/compressed_tools/pickaxe.json
 ccb3e00020cf7e810bdf57985055ab5521ba7e01 data/stonecraft/tags/item/compressed_tools/shovel.json
 63c595398fa9735efec574529e2f63b9bcb6cd2d data/stonecraft/tags/item/compressed_tools/sword.json
 ba9cea324554c49ee9f7596331a0987fe6517474 data/stonecraft/tags/item/compressed_tools/ultimate_sword.json
 475693f3043b2931286fb21fc00b0eff4065de8b data/stonecraft/tags/item/compressed_tools/versatile.json
+a5c797b535ce075aa3c3ab515fe63c231daa39ed data/stonecraft/tags/item/compressed_variant/all.json
+1b5b8a12881fe926119211cb7045012d18728cf9 data/stonecraft/tags/item/compressed_variant/slabs.json
+209ef349e02f2557fb251f3c603b2613f8802a5c data/stonecraft/tags/item/compressed_variant/stairs.json
+95aa0acf2357770d58023d0246c586547d8a4059 data/stonecraft/tags/item/compressed_variant/walls.json
 b701224b32ff34d6aa1f90752ffe3939e6520309 data/stonecraft/tags/item/enchantment/stone_destroyer_effect_blocks.json
 721cb67f0764a1b265ebfb25bdbdf3af5b13d861 data/stonecraft/tags/item/fall_away_stone_nugget.json
 27b3ecd743f4eb8959521c37a22176e6a26f0adc data/stonecraft/tags/item/helmet/compressed_stone.json
@@ -116,4 +122,5 @@ e1f48b86cc5624b25a4ac004a0d39cacae12f31b data/stonecraft/tags/item/material/comp
 945d0e59b49f1a60423ff9ee009306f03d7fe8c6 data/stonecraft/tags/item/material/compressed_stone_lv5.json
 d1a203a6c25257d1b6a98a5af782cd42ec5b13f7 data/stonecraft/tags/item/slingshot.json
 0a5d48f6836f94a2f85b5ed76b46769108291c6e data/stonecraft/tags/item/stone_food.json
+923b58aeb54a28d6fc2eae5dc483b8bae7925a9a data/stonecraft/tags/item/stone_shield.json
 6aae8993d4eeab84c6a261ee3c06e99dc560e233 data/stonecraft/tags/item/tools/versatile.json

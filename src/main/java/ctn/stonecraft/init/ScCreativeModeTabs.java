@@ -31,11 +31,28 @@ public class ScCreativeModeTabs {
 					name,
 					(parameters, output) -> {
 						registerBlockListItems(output, ScItems.COMPRESSED_COBBLESTONE);
+						registerBlockListItems(output, ScItems.COMPRESSED_COBBLESTONE_STAIRS);
+						registerBlockListItems(output, ScItems.COMPRESSED_COBBLESTONE_SLABS);
+						registerBlockListItems(output, ScItems.COMPRESSED_COBBLESTONE_WALLS);
 						registerBlockListItems(output, ScItems.COMPRESSED_MOSSY_COBBLESTONE);
+						registerBlockListItems(output, ScItems.COMPRESSED_MOSSY_COBBLESTONE_STAIRS);
+						registerBlockListItems(output, ScItems.COMPRESSED_MOSSY_COBBLESTONE_SLABS);
+						registerBlockListItems(output, ScItems.COMPRESSED_MOSSY_COBBLESTONE_WALLS);
 						registerBlockListItems(output, ScItems.COMPRESSED_STONE);
+						registerBlockListItems(output, ScItems.COMPRESSED_STONE_STAIRS);
+						registerBlockListItems(output, ScItems.COMPRESSED_STONE_SLABS);
 						registerBlockListItems(output, ScItems.COMPRESSED_GRANITE);
+						registerBlockListItems(output, ScItems.COMPRESSED_GRANITE_STAIRS);
+						registerBlockListItems(output, ScItems.COMPRESSED_GRANITE_SLABS);
+						registerBlockListItems(output, ScItems.COMPRESSED_GRANITE_WALLS);
 						registerBlockListItems(output, ScItems.COMPRESSED_ANDESITE);
+						registerBlockListItems(output, ScItems.COMPRESSED_ANDESITE_STAIRS);
+						registerBlockListItems(output, ScItems.COMPRESSED_ANDESITE_SLABS);
+						registerBlockListItems(output, ScItems.COMPRESSED_ANDESITE_WALLS);
 						registerBlockListItems(output, ScItems.COMPRESSED_DIORITE);
+						registerBlockListItems(output, ScItems.COMPRESSED_DIORITE_STAIRS);
+						registerBlockListItems(output, ScItems.COMPRESSED_DIORITE_SLABS);
+						registerBlockListItems(output, ScItems.COMPRESSED_DIORITE_WALLS);
 						registerBlockListItems(output, ScItems.COMPRESSED_BEDROCK);
 						registerBlockListItems(output, ScItems.COMPRESSED_END_STONE);
 						registerBlockListItems(output, ScItems.COMPRESSED_OBSIDIAN);
@@ -43,15 +60,30 @@ public class ScCreativeModeTabs {
 						registerBlockListItems(output, ScItems.COMPRESSED_GLOWINGOBSIDIAN);
 						registerBlockListItems(output, ScItems.COMPRESSED_CRYING_OBSIDIAN);
 						registerBlockListItems(output, ScItems.COMPRESSED_PRISMARINE);
+						registerBlockListItems(output, ScItems.COMPRESSED_PRISMARINE_STAIRS);
+						registerBlockListItems(output, ScItems.COMPRESSED_PRISMARINE_SLABS);
+						registerBlockListItems(output, ScItems.COMPRESSED_PRISMARINE_WALLS);
 						registerBlockListItems(output, ScItems.COMPRESSED_DARK_PRISMARINE);
+						registerBlockListItems(output, ScItems.COMPRESSED_DARK_PRISMARINE_STAIRS);
+						registerBlockListItems(output, ScItems.COMPRESSED_DARK_PRISMARINE_SLABS);
+						registerBlockListItems(output, ScItems.COMPRESSED_DARK_PRISMARINE_WALLS);
 						registerBlockListItems(output, ScItems.COMPRESSED_NETHERRACK);
 						registerBlockListItems(output, ScItems.COMPRESSED_GLOWSTONE);
 						registerBlockListItems(output, ScItems.COMPRESSED_BLACKSTONE);
+						registerBlockListItems(output, ScItems.COMPRESSED_BLACKSTONE_STAIRS);
+						registerBlockListItems(output, ScItems.COMPRESSED_BLACKSTONE_SLABS);
+						registerBlockListItems(output, ScItems.COMPRESSED_BLACKSTONE_WALLS);
 						registerBlockListItems(output, ScItems.COMPRESSED_CALCITE);
 						registerBlockListItems(output, ScItems.COMPRESSED_DEEPSLATE);
 						registerBlockListItems(output, ScItems.COMPRESSED_COBBLED_DEEPSLATE);
+						registerBlockListItems(output, ScItems.COMPRESSED_COBBLED_DEEPSLATE_STAIRS);
+						registerBlockListItems(output, ScItems.COMPRESSED_COBBLED_DEEPSLATE_SLABS);
+						registerBlockListItems(output, ScItems.COMPRESSED_COBBLED_DEEPSLATE_WALLS);
 						registerBlockListItems(output, ScItems.COMPRESSED_BASALT);
 						registerBlockListItems(output, ScItems.COMPRESSED_TUFF);
+						registerBlockListItems(output, ScItems.COMPRESSED_TUFF_STAIRS);
+						registerBlockListItems(output, ScItems.COMPRESSED_TUFF_SLABS);
+						registerBlockListItems(output, ScItems.COMPRESSED_TUFF_WALLS);
 						registerBlockListItems(output, ScItems.COMPRESSED_DRIPSTONE_BLOCK);
 						output.accept(ScItems.STONE_CONVERT_TABLE.get());
 					}, () -> ScItems.COMPRESSED_COBBLESTONE.getFirst().get().getDefaultInstance()));
@@ -115,6 +147,13 @@ public class ScCreativeModeTabs {
 						output.accept(ScItems.COMPRESSED_STONE_HAMMER_LV3);
 						output.accept(ScItems.COMPRESSED_STONE_HAMMER_LV4);
 						output.accept(ScItems.COMPRESSED_STONE_HAMMER_LV5);
+
+						output.accept(ScItems.STONE_SHIELD_LV0);
+						output.accept(ScItems.STONE_SHIELD_LV1);
+						output.accept(ScItems.STONE_SHIELD_LV2);
+						output.accept(ScItems.STONE_SHIELD_LV3);
+						output.accept(ScItems.STONE_SHIELD_LV4);
+						output.accept(ScItems.STONE_SHIELD_LV5);
 					}, () -> ScItems.COMPRESSED_STONE_PICKAXE_LV5.get().getDefaultInstance()));
 	
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FOOD =

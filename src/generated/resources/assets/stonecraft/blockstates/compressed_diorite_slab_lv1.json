@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "stonecraft:block/compressed_diorite_slab_lv1"
+    },
+    "type=double": {
+      "model": "stonecraft:block/compressed_diorite_slab_lv1_double"
+    },
+    "type=top": {
+      "model": "stonecraft:block/compressed_diorite_slab_lv1_top"
+    }
+  }
+}

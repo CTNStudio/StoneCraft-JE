@@ -1,5 +1,11 @@
 pluginManagement {
     repositories {
+        maven {
+            url "https://neoforged.forgecdn.net/releases"
+            content {
+                includeGroup "net.neoforged"
+            }
+        }
         gradlePluginPortal()
     }
 }

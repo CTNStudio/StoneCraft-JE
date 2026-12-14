@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "stonecraft:block/compressed_granite/lv5",
+    "side": "stonecraft:block/compressed_granite/lv5",
+    "top": "stonecraft:block/compressed_granite/lv5"
+  }
+}

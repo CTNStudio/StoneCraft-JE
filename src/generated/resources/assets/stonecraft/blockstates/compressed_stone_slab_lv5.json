@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "stonecraft:block/compressed_stone_slab_lv5"
+    },
+    "type=double": {
+      "model": "stonecraft:block/compressed_stone_slab_lv5_double"
+    },
+    "type=top": {
+      "model": "stonecraft:block/compressed_stone_slab_lv5_top"
+    }
+  }
+}
