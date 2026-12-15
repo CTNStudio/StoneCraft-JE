@@ -1,0 +1,33 @@
+{
+  "parent": "stonecraft:stone_adventure/compressed_lv2",
+  "criteria": {
+    "stone_adventure/pickaxe_lv2": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stonecraft:compressed_stone_pickaxe_lv2"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonecraft.stone_adventure/pickaxe_lv2.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stonecraft:compressed_stone_pickaxe_lv2"
+    },
+    "title": {
+      "translate": "advancements.stonecraft.stone_adventure/pickaxe_lv2.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/pickaxe_lv2"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

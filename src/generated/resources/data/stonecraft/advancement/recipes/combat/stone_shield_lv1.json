@@ -42,8 +42,8 @@
     [
       "has_the_recipe",
       "item.stonecraft.stone_shield_lv1",
-      "item.minecraft.iron_ingot",
-      "block.stonecraft.compressed_stone_lv1"
+      "block.stonecraft.compressed_stone_lv1",
+      "item.minecraft.iron_ingot"
     ]
   ],
   "rewards": {

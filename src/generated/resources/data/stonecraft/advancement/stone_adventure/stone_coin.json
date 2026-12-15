@@ -1,0 +1,33 @@
+{
+  "parent": "stonecraft:stone_adventure/stone_nugget",
+  "criteria": {
+    "stone_adventure/stone_coin": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stonecraft:stone_coin"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonecraft.stone_adventure/stone_coin.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stonecraft:stone_coin"
+    },
+    "title": {
+      "translate": "advancements.stonecraft.stone_adventure/stone_coin.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/stone_coin"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

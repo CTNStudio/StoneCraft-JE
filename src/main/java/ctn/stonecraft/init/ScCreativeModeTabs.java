@@ -95,7 +95,6 @@ public class ScCreativeModeTabs {
 						outputEnchantmentBook(parameters, output, STONE_DESTROYER);
 						outputEnchantmentBook(parameters, output, STONE_BUFFER);
 						outputEnchantmentBook(parameters, output, OLDB);
-						output.accept(ScItems.STONE_STAR);
 						output.accept(ScItems.STONE_NUGGET);
 						output.accept(ScItems.STONE_COIN);
 						output.accept(ScItems.STONE_BALL.get());
@@ -189,10 +188,6 @@ public class ScCreativeModeTabs {
 						output.accept(ScItems.COMPRESSED_STONE_SWORD_LV3);
 						output.accept(ScItems.COMPRESSED_STONE_SWORD_LV4);
 						output.accept(ScItems.COMPRESSED_STONE_SWORD_LV5);
-						
-						output.accept(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1);
-						output.accept(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2);
-						output.accept(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3);
 						
 						output.accept(ScItems.WOOD_SLINGSHOT);
 						output.accept(ScItems.STONE_SLINGSHOT);

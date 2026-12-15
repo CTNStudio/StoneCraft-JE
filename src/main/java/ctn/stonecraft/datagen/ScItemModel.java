@@ -53,9 +53,6 @@ public class ScItemModel extends ItemModelProvider {
 		handheldItem(ScItems.COMPRESSED_STONE_SWORD_LV3.get());
 		handheldItem(ScItems.COMPRESSED_STONE_SWORD_LV4.get());
 		handheldItem(ScItems.COMPRESSED_STONE_SWORD_LV5.get());
-		handheldItem(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get());
-		handheldItem(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get());
-		handheldItem(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get());
 		handheldItem(ScItems.COMPRESSED_STONE_AXE_LV1.get());
 		handheldItem(ScItems.COMPRESSED_STONE_AXE_LV2.get());
 		handheldItem(ScItems.COMPRESSED_STONE_AXE_LV3.get());
@@ -88,7 +85,6 @@ public class ScItemModel extends ItemModelProvider {
 		handheldItem(ScItems.COMPRESSED_STONICKERS_LV3.get());
 		handheldItem(ScItems.COMPRESSED_STONICKERS_LV4.get());
 		handheldItem(ScItems.COMPRESSED_STONICKERS_LV5.get());
-		basicItem(ScItems.STONE_STAR.get());
 		basicItem(ScItems.STONE_NUGGET.get());
 		basicItem(ScItems.STONE_COIN.get());
 		basicItem(ScItems.STONE_APPLE.get());

@@ -1,11 +1,11 @@
 {
-  "parent": "stonecraft:stone_adventure/stone_armor",
+  "parent": "stonecraft:stone_adventure/stone_armor_lv5",
   "criteria": {
     "boots": {
       "conditions": {
         "items": [
           {
-            "items": "#stonecraft:boots/compressed_stone"
+            "items": "#stonecraft:boots/compressed_stone_lv5"
           }
         ]
       },
@@ -15,7 +15,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#stonecraft:chestplate/compressed_stone"
+            "items": "#stonecraft:chestplate/compressed_stone_lv5"
           }
         ]
       },
@@ -25,7 +25,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#stonecraft:helmet/compressed_stone"
+            "items": "#stonecraft:helmet/compressed_stone_lv5"
           }
         ]
       },
@@ -35,7 +35,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#stonecraft:leggings/compressed_stone"
+            "items": "#stonecraft:leggings/compressed_stone_lv5"
           }
         ]
       },

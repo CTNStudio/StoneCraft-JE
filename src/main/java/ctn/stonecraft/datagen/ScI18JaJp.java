@@ -113,9 +113,6 @@ public class ScI18JaJp extends LanguageProvider {
         add(ScItems.COMPRESSED_STONE_SWORD_LV3.get(), "圧縮石の剣 T3");
         add(ScItems.COMPRESSED_STONE_SWORD_LV4.get(), "圧縮石の剣 T4");
         add(ScItems.COMPRESSED_STONE_SWORD_LV5.get(), "圧縮石の剣 T5");
-        add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get(), "究極圧縮石の剣 ACT1");
-        add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get(), "究極圧縮石の剣 ACT2");
-        add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get(), "究極圧縮石の剣 ACT3");
         add(ScItems.COMPRESSED_STONE_AXE_LV1.get(), "圧縮石の斧 T1");
         add(ScItems.COMPRESSED_STONE_AXE_LV2.get(), "圧縮石の斧 T2");
         add(ScItems.COMPRESSED_STONE_AXE_LV3.get(), "圧縮石の斧 T3");
@@ -161,7 +158,6 @@ public class ScI18JaJp extends LanguageProvider {
         add(ScItems.STONE_MELON_SLICE.get(), "石のスイカの薄切り");
         add(ScItems.STONE_POTATO.get(), "石のジャガイモ");
         add(ScItems.STONE_HODGEPODGE.get(), "石のすき焼き");
-        add(ScItems.STONE_STAR.get(), "石のスダー");
         add(ScItems.STONE_NUGGET.get(), "石塊");
         add(ScItems.STONE_COIN.get(), "石のコイン");
         add(ScItems.STONE_HELMET.get(), "石のヘルメット");
@@ -251,13 +247,20 @@ public class ScI18JaJp extends LanguageProvider {
 		addAdvancement(saAdvancementId(STONE_HAMMER_LV5), "山砕き", "第5級圧縮石のハンマーを入手する");
 		addAdvancement(saAdvancementId(STONE_SWORD), "石中剣", "圧縮石の剣を入手する");
 		addAdvancement(saAdvancementId(STONE_SWORD_LV5), "第5級エクスカリバー", "第5級圧縮石の剣を入手する");
-		addAdvancement(saAdvancementId(ULTIMATE_SWORD), "究極のエクスカリバー", "究極の圧縮石の剣を入手する");
 		addAdvancement(saAdvancementId(STONE_AXE), "石斧開山", "圧縮石の斧を入手する");
 		addAdvancement(saAdvancementId(STONE_AXE_LV5), "第5級山割り斧", "第5級圧縮石の斧を入手する");
 		addAdvancement(saAdvancementId(STONE_SHIELD), "石の盾", "石の盾を入手する");
 		addAdvancement(saAdvancementId(STONE_SHIELD_LV5), "第5級の甲羅", "第5級の石の盾を入手する");
 		addAdvancement(saAdvancementId(STONE_ARMOR), "石を纏う", "圧縮石の防具をいずれか1つ入手する");
-		addAdvancement(saAdvancementId(STONE_ARMOR_FULL), "全身石装備", "圧縮石の兜・胴鎧・脚甲・ブーツを同時に所持する");
+		addAdvancement(saAdvancementId(STONE_ARMOR_FULL), "全身石装備", "T5圧縮石の兜・胴鎧・脚甲・ブーツを同時に所持する");
+		addAdvancement(saAdvancementId("stone_armor_lv5"), "T5圧縮石の防具", "T5圧縮石の防具をいずれか1つ入手する");
+		addAdvancement(saAdvancementId("stone_nugget"), "石の粒", "石を叩くと落ちる欠片");
+		addAdvancement(saAdvancementId("stone_coin"), "石の通貨", "石の粒から鋳た銭");
+		addAdvancement(saAdvancementId("stone_food"), "石の食べ物", "石でも食べられる");
+		addAdvancement(saAdvancementId("pickaxe_lv1"), "圧縮石のツルハシ T1", "T1圧縮石のツルハシを入手する");
+		addAdvancement(saAdvancementId("pickaxe_lv2"), "圧縮石のツルハシ T2", "T2圧縮石のツルハシを入手する");
+		addAdvancement(saAdvancementId("pickaxe_lv3"), "圧縮石のツルハシ T3", "T3圧縮石のツルハシを入手する");
+		addAdvancement(saAdvancementId("stone_hodgepodge"), "石の寄せ鍋", "鍋の中は石だけ");
         //endregion
 
         //region エンティティ (实体)

@@ -140,10 +140,6 @@ public class ScItems {
 	public static final DeferredItem<Item> COMPRESSED_STONE_SWORD_LV3 = registerSwordItem("compressed_stone_sword_lv3", SwordItem::new, ScTiers.LV3, 0, -2.4f);
 	public static final DeferredItem<Item> COMPRESSED_STONE_SWORD_LV4 = registerSwordItem("compressed_stone_sword_lv4", SwordItem::new, ScTiers.LV4, 0, -2.4f);
 	public static final DeferredItem<Item> COMPRESSED_STONE_SWORD_LV5 = registerSwordItem("compressed_stone_sword_lv5", SwordItem::new, ScTiers.LV5, 0, -2.4f);
-
-	public static final DeferredItem<Item> ULTIMATE_COMPRESSED_STONE_SWORD_ACT1 = registerSwordItem("ultimate_compressed_stone_sword_act1", SwordItem::new, ScTiers.LV5, 4, -2.4f);
-	public static final DeferredItem<Item> ULTIMATE_COMPRESSED_STONE_SWORD_ACT2 = registerSwordItem("ultimate_compressed_stone_sword_act2", SwordItem::new, ScTiers.LV5, 7, -2.4f);
-	public static final DeferredItem<Item> ULTIMATE_COMPRESSED_STONE_SWORD_ACT3 = registerSwordItem("ultimate_compressed_stone_sword_act3", SwordItem::new, ScTiers.LV5, 11, -2.4f);
 	//endregion
 
 	//region 锤
@@ -188,7 +184,6 @@ public class ScItems {
 	//endregion
 
 	//region 材料
-	public static final DeferredItem<Item> STONE_STAR = registerItem("stone_star");
 	public static final DeferredItem<Item> STONE_COIN = registerItem("stone_coin");
 	public static final DeferredItem<Item> STONE_BALL = registerItem("stone_ball");
 	public static final DeferredItem<Item> STONE_ARROW = ITEM_REGISTER.register("stone_arrow",

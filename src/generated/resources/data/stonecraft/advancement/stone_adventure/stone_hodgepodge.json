@@ -1,0 +1,33 @@
+{
+  "parent": "stonecraft:stone_adventure/stone_food",
+  "criteria": {
+    "stone_adventure/stone_hodgepodge": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stonecraft:stone_hodgepodge"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonecraft.stone_adventure/stone_hodgepodge.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stonecraft:stone_hodgepodge"
+    },
+    "title": {
+      "translate": "advancements.stonecraft.stone_adventure/stone_hodgepodge.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/stone_hodgepodge"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

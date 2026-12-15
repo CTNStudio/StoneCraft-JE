@@ -113,9 +113,6 @@ public class ScI18Lzh extends LanguageProvider {
         add(ScItems.COMPRESSED_STONE_SWORD_LV3.get(), "叄等壓縮石劍");
         add(ScItems.COMPRESSED_STONE_SWORD_LV4.get(), "肆等壓縮石劍");
         add(ScItems.COMPRESSED_STONE_SWORD_LV5.get(), "伍等壓縮石劍");
-        add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get(), "終等壓縮石劍·凡品");
-        add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get(), "終等壓縮石劍·佳品");
-        add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get(), "終等壓縮石劍·上品");
         add(ScItems.COMPRESSED_STONE_AXE_LV1.get(), "壹等壓縮石斧");
         add(ScItems.COMPRESSED_STONE_AXE_LV2.get(), "貳等壓縮石斧");
         add(ScItems.COMPRESSED_STONE_AXE_LV3.get(), "叄等壓縮石斧");
@@ -161,7 +158,6 @@ public class ScI18Lzh extends LanguageProvider {
         add(ScItems.STONE_MELON_SLICE.get(), "石寒瓜片");
         add(ScItems.STONE_POTATO.get(), "石洋芋");
         add(ScItems.STONE_HODGEPODGE.get(), "石食燴");
-        add(ScItems.STONE_STAR.get(), "石之星");
         add(ScItems.STONE_NUGGET.get(), "石粒");
         add(ScItems.STONE_COIN.get(), "石錢");
         add(ScItems.STONE_HELMET.get(), "石胄");
@@ -251,13 +247,20 @@ public class ScI18Lzh extends LanguageProvider {
 		addAdvancement(saAdvancementId(STONE_HAMMER_LV5), "鎚盡山河", "得五等壓縮石鎚");
 		addAdvancement(saAdvancementId(STONE_SWORD), "石中劍", "得壓縮石劍");
 		addAdvancement(saAdvancementId(STONE_SWORD_LV5), "五等石中劍", "得五等壓縮石劍");
-		addAdvancement(saAdvancementId(ULTIMATE_SWORD), "究極石中劍", "得終極壓縮石劍");
 		addAdvancement(saAdvancementId(STONE_AXE), "石斧開山", "得壓縮石斧");
 		addAdvancement(saAdvancementId(STONE_AXE_LV5), "五等開山斧", "得五等壓縮石斧");
 		addAdvancement(saAdvancementId(STONE_SHIELD), "石亦可為盾", "得石盾");
 		addAdvancement(saAdvancementId(STONE_SHIELD_LV5), "五等龜甲", "得五等石盾");
 		addAdvancement(saAdvancementId(STONE_ARMOR), "披石在身", "得壓縮石甲一件");
-		addAdvancement(saAdvancementId(STONE_ARMOR_FULL), "全副石裝", "盔、鎧、腿、靴四者兼備");
+		addAdvancement(saAdvancementId(STONE_ARMOR_FULL), "全副石裝", "伍等壓縮石胄、鎧、腿、靴四者兼備");
+		addAdvancement(saAdvancementId("stone_armor_lv5"), "伍等壓縮石甲", "得伍等壓縮石甲一件");
+		addAdvancement(saAdvancementId("stone_nugget"), "得石粒", "擊石而落之屑");
+		addAdvancement(saAdvancementId("stone_coin"), "石之通寶", "石粒所鑄之錢");
+		addAdvancement(saAdvancementId("stone_food"), "石食", "石亦可食");
+		addAdvancement(saAdvancementId("pickaxe_lv1"), "壹等壓縮石鎬", "得壹等壓縮石鎬");
+		addAdvancement(saAdvancementId("pickaxe_lv2"), "貳等壓縮石鎬", "得貳等壓縮石鎬");
+		addAdvancement(saAdvancementId("pickaxe_lv3"), "參等壓縮石鎬", "得參等壓縮石鎬");
+		addAdvancement(saAdvancementId("stone_hodgepodge"), "石物雜燴", "一釜盡石");
         //endregion
 
         //region 實體

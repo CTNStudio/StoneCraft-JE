@@ -1,0 +1,33 @@
+{
+  "parent": "stonecraft:stone_adventure/get_cobblestone",
+  "criteria": {
+    "stone_adventure/stone_nugget": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stonecraft:stone_nugget"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonecraft.stone_adventure/stone_nugget.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stonecraft:stone_nugget"
+    },
+    "title": {
+      "translate": "advancements.stonecraft.stone_adventure/stone_nugget.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/stone_nugget"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

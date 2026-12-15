@@ -113,9 +113,6 @@ public class ScI18RuRu extends LanguageProvider {
         add(ScItems.COMPRESSED_STONE_SWORD_LV3.get(), "Прессованный каменный меч, уровень 3");
         add(ScItems.COMPRESSED_STONE_SWORD_LV4.get(), "Прессованный каменный меч, уровень 4");
         add(ScItems.COMPRESSED_STONE_SWORD_LV5.get(), "Прессованный каменный меч, уровень 5");
-        add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get(), "Конечный прессованный каменный меч, акт 1");
-        add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get(), "Конечный прессованный каменный меч, акт 2");
-        add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get(), "Конечный прессованный каменный меч, акт 3");
         add(ScItems.COMPRESSED_STONE_AXE_LV1.get(), "Прессованный каменный топор, уровень 1");
         add(ScItems.COMPRESSED_STONE_AXE_LV2.get(), "Прессованный каменный топор, уровень 2");
         add(ScItems.COMPRESSED_STONE_AXE_LV3.get(), "Прессованный каменный топор, уровень 3");
@@ -161,7 +158,6 @@ public class ScI18RuRu extends LanguageProvider {
         add(ScItems.STONE_MELON_SLICE.get(), "Каменный кусочек арбуза");
         add(ScItems.STONE_POTATO.get(), "Каменный картофель");
         add(ScItems.STONE_HODGEPODGE.get(), "Каменная солянка");
-        add(ScItems.STONE_STAR.get(), "Каменная звезда");
         add(ScItems.STONE_NUGGET.get(), "Каменный кусочек");
         add(ScItems.STONE_COIN.get(), "Каменная монетка");
         add(ScItems.STONE_HELMET.get(), "Каменный шлем");
@@ -251,13 +247,20 @@ public class ScI18RuRu extends LanguageProvider {
 		addAdvancement(saAdvancementId(STONE_HAMMER_LV5), "Крушитель гор", "Получите сжатый каменный молот 5 уровня");
 		addAdvancement(saAdvancementId(STONE_SWORD), "Меч в камне", "Получите сжатый каменный меч");
 		addAdvancement(saAdvancementId(STONE_SWORD_LV5), "Экскалибур 5 уровня", "Получите сжатый каменный меч 5 уровня");
-		addAdvancement(saAdvancementId(ULTIMATE_SWORD), "Абсолютный Экскалибур", "Получите абсолютный сжатый каменный меч");
 		addAdvancement(saAdvancementId(STONE_AXE), "Каменный топор", "Получите сжатый каменный топор");
 		addAdvancement(saAdvancementId(STONE_AXE_LV5), "Расколотые горы", "Получите сжатый каменный топор 5 уровня");
 		addAdvancement(saAdvancementId(STONE_SHIELD), "Каменный щит", "Получите каменный щит");
 		addAdvancement(saAdvancementId(STONE_SHIELD_LV5), "Панцирь 5 уровня", "Получите каменный щит 5 уровня");
 		addAdvancement(saAdvancementId(STONE_ARMOR), "Одет в камень", "Получите любой элемент сжатой каменной брони");
-		addAdvancement(saAdvancementId(STONE_ARMOR_FULL), "Полный каменный комплект", "Имейте шлем, нагрудник, поножи и ботинки из сжатого камня");
+		addAdvancement(saAdvancementId(STONE_ARMOR_FULL), "Полный каменный комплект", "Имейте шлем, нагрудник, поножи и ботинки из сжатого камня 5-го уровня");
+		addAdvancement(saAdvancementId("stone_armor_lv5"), "Прессованная каменная броня, уровень 5", "Получите любой элемент брони 5-го уровня");
+		addAdvancement(saAdvancementId("stone_nugget"), "Каменный самородок", "Осколок, выбитый из камня");
+		addAdvancement(saAdvancementId("stone_coin"), "Каменная монета", "Валюта, отлитая из каменных самородков");
+		addAdvancement(saAdvancementId("stone_food"), "Каменная еда", "Камень, который можно съесть");
+		addAdvancement(saAdvancementId("pickaxe_lv1"), "Прессованная каменная кирка, уровень 1", "Получите кирку 1-го уровня");
+		addAdvancement(saAdvancementId("pickaxe_lv2"), "Прессованная каменная кирка, уровень 2", "Получите кирку 2-го уровня");
+		addAdvancement(saAdvancementId("pickaxe_lv3"), "Прессованная каменная кирка, уровень 3", "Получите кирку 3-го уровня");
+		addAdvancement(saAdvancementId("stone_hodgepodge"), "Каменная сборная солянка", "Котёл, полный камня");
         //endregion
 
         //region Сущности (实体)

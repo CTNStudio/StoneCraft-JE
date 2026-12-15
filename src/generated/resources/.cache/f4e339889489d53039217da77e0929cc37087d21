@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T19:16:06.4635297	Tags for minecraft:item mod id stonecraft
+// 1.21.1	2026-12-15T19:40:22.5713849	Tags for minecraft:item mod id stonecraft
 0aaaacfbfb69078f8af2fe3ed94655e7b5401388 data/c/tags/item/obsidians.json
 0f6979589c32158e4e45368d57285c7cee1a3a99 data/c/tags/item/stone_nugget.json
 824f4f58db05a6504268b726ae5a041a705a0912 data/c/tags/item/tools.json
@@ -85,14 +85,13 @@ c9602c852ac99c0173346c15945026afae854b03 data/stonecraft/tags/item/compressed_st
 fb911fa17c6e8cdaae27c71f863563620f4e96ca data/stonecraft/tags/item/compressed_stone_tools_vl/lv2.json
 8bea12ef463d3c3ed659ec3380ed4f6e323be97b data/stonecraft/tags/item/compressed_stone_tools_vl/lv3.json
 888a915623cfa7efd319bd4bf99ca9835d8f23eb data/stonecraft/tags/item/compressed_stone_tools_vl/lv4.json
-13034476eb77c5430a9856ed9b81b602d069456d data/stonecraft/tags/item/compressed_stone_tools_vl/lv5.json
+46e46805358deb41902be1dd580990ec19ef0012 data/stonecraft/tags/item/compressed_stone_tools_vl/lv5.json
 4ed4ad0688de64efa30cccc02458f5b1ac4917f2 data/stonecraft/tags/item/compressed_tools/axe.json
 ef61d9f6172b32012cf7276b06590f2acdddc1d7 data/stonecraft/tags/item/compressed_tools/hammer.json
 3d896fb3b8b19a4347bda4b93b0e37a3fa66fb17 data/stonecraft/tags/item/compressed_tools/hoe.json
 5866c0c4b881c7ebd682d256121fc917be5a229b data/stonecraft/tags/item/compressed_tools/pickaxe.json
 ccb3e00020cf7e810bdf57985055ab5521ba7e01 data/stonecraft/tags/item/compressed_tools/shovel.json
-63c595398fa9735efec574529e2f63b9bcb6cd2d data/stonecraft/tags/item/compressed_tools/sword.json
-ba9cea324554c49ee9f7596331a0987fe6517474 data/stonecraft/tags/item/compressed_tools/ultimate_sword.json
+b793fd3db2740f3cc9a714c43e23ffed3a3ad0d7 data/stonecraft/tags/item/compressed_tools/sword.json
 475693f3043b2931286fb21fc00b0eff4065de8b data/stonecraft/tags/item/compressed_tools/versatile.json
 a5c797b535ce075aa3c3ab515fe63c231daa39ed data/stonecraft/tags/item/compressed_variant/all.json
 1b5b8a12881fe926119211cb7045012d18728cf9 data/stonecraft/tags/item/compressed_variant/slabs.json

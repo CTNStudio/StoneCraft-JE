@@ -1,4 +1,4 @@
-// 1.21.1	2026-10-07T12:00:10.9390573	Item Models: stonecraft
+// 1.21.1	2026-12-15T19:31:15.9817402	Item Models: stonecraft
 3ac5c9f9c39e4839c6bfb3d213d93e0940ef301a assets/stonecraft/models/item/compressed_stone_axe_lv1.json
 b5bd9791c08be54cd087c816392870a598105593 assets/stonecraft/models/item/compressed_stone_axe_lv2.json
 ae47cc623db5d0db846d0354cfc319f6019144ff assets/stonecraft/models/item/compressed_stone_axe_lv3.json
@@ -98,12 +98,8 @@ c8444e6e2f159177da2653a8ee1a404b348079d8 assets/stonecraft/models/item/stone_mel
 48a67d0b0b40585722c0b0d349e2f244ec8511bb assets/stonecraft/models/item/stone_slingshot_1.json
 1780b15e5c8dcde3f4ed767358f56c9ddef7a6cd assets/stonecraft/models/item/stone_slingshot_2.json
 1416723f783feb445c710cb602e6363b25a1fdf9 assets/stonecraft/models/item/stone_slingshot_3.json
-461b34838d2b04e2bc672e63d2f6a9ffbb2361bb assets/stonecraft/models/item/stone_star.json
 7edde2a53d56afd906b861f6175847346ac8ddcb assets/stonecraft/models/item/stone_sweet_berries.json
 44ab594311d5549fa9b483ec30057945e315d736 assets/stonecraft/models/item/stonickers.json
-3b7d2d5da134e8c61417e005d9642b0dddea800b assets/stonecraft/models/item/ultimate_compressed_stone_sword_act1.json
-ca561e9267a3beca6cb0bbafd11f8b37ee0421d4 assets/stonecraft/models/item/ultimate_compressed_stone_sword_act2.json
-4fbf9c02e73bce600fd4bffbe73d0d877bcbd1e3 assets/stonecraft/models/item/ultimate_compressed_stone_sword_act3.json
 584caae9bf7fbf449f9b2901e88af9a5c89ab98d assets/stonecraft/models/item/versatile_compressed_stone_tool_lv1.json
 6c03be4f0c1bc3e115e141049984f4efab156946 assets/stonecraft/models/item/versatile_compressed_stone_tool_lv2.json
 3a82dbfadf4d506cee1695837f52f980244f2849 assets/stonecraft/models/item/versatile_compressed_stone_tool_lv3.json

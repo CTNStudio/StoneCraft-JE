@@ -1,0 +1,33 @@
+{
+  "parent": "stonecraft:stone_adventure/get_cobblestone",
+  "criteria": {
+    "stone_adventure/stone_food": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#stonecraft:stone_food"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonecraft.stone_adventure/stone_food.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stonecraft:stone_bread"
+    },
+    "title": {
+      "translate": "advancements.stonecraft.stone_adventure/stone_food.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/stone_food"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

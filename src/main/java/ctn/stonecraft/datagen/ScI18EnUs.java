@@ -113,9 +113,6 @@ public class ScI18EnUs extends LanguageProvider {
 		add(ScItems.COMPRESSED_STONE_SWORD_LV3.get(), "Compressed Stone Sword Tier 3");
 		add(ScItems.COMPRESSED_STONE_SWORD_LV4.get(), "Compressed Stone Sword Tier 4");
 		add(ScItems.COMPRESSED_STONE_SWORD_LV5.get(), "Compressed Stone Sword Tier 5");
-		add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get(), "Ultimate Compressed Stone Sword ACT1");
-		add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get(), "Ultimate Compressed Stone Sword ACT2");
-		add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get(), "Ultimate Compressed Stone Sword ACT3");
 		add(ScItems.COMPRESSED_STONE_AXE_LV1.get(), "Compressed Stone Axe Tier 1");
 		add(ScItems.COMPRESSED_STONE_AXE_LV2.get(), "Compressed Stone Axe Tier 2");
 		add(ScItems.COMPRESSED_STONE_AXE_LV3.get(), "Compressed Stone Axe Tier 3");
@@ -161,7 +158,6 @@ public class ScI18EnUs extends LanguageProvider {
 		add(ScItems.STONE_MELON_SLICE.get(), "Stone Melon Slice");
 		add(ScItems.STONE_POTATO.get(), "Stone Potato");
 		add(ScItems.STONE_HODGEPODGE.get(), "Stone Hodgepodge");
-		add(ScItems.STONE_STAR.get(), "Stone Star");
 		add(ScItems.STONE_NUGGET.get(), "Stone Nugget");
 		add(ScItems.STONE_COIN.get(), "Stone Coin");
 		add(ScItems.STONE_HELMET.get(), "Stone Helmet");
@@ -251,13 +247,20 @@ public class ScI18EnUs extends LanguageProvider {
 		addAdvancement(saAdvancementId(STONE_HAMMER_LV5), "Mountain Breaker", "Obtain a Tier 5 Compressed Stone Hammer");
 		addAdvancement(saAdvancementId(STONE_SWORD), "Sword in the Stone", "Obtain a Compressed Stone Sword");
 		addAdvancement(saAdvancementId(STONE_SWORD_LV5), "Tier 5 Excalibur", "Obtain a Tier 5 Compressed Stone Sword");
-		addAdvancement(saAdvancementId(ULTIMATE_SWORD), "Ultimate Excalibur", "Obtain an Ultimate Compressed Stone Sword");
 		addAdvancement(saAdvancementId(STONE_AXE), "Stone Axe of the Quarry", "Obtain a Compressed Stone Axe");
 		addAdvancement(saAdvancementId(STONE_AXE_LV5), "Tier 5 Mountain Splitter", "Obtain a Tier 5 Compressed Stone Axe");
 		addAdvancement(saAdvancementId(STONE_SHIELD), "Stone Shield", "Obtain a Stone Shield");
 		addAdvancement(saAdvancementId(STONE_SHIELD_LV5), "Tier 5 Shell", "Obtain a Tier 5 Stone Shield");
 		addAdvancement(saAdvancementId(STONE_ARMOR), "Dressed in Stone", "Obtain any piece of Compressed Stone Armor");
-		addAdvancement(saAdvancementId(STONE_ARMOR_FULL), "Full Stone Kit", "Own a Compressed Stone Helmet, Chestplate, Leggings and Boots");
+		addAdvancement(saAdvancementId(STONE_ARMOR_FULL), "Full Stone Kit", "Own a Tier 5 Compressed Stone Helmet, Chestplate, Leggings and Boots");
+		addAdvancement(saAdvancementId("stone_armor_lv5"), "Tier 5 Compressed Stone Armor", "Obtain any piece of Tier 5 Compressed Stone Armor");
+		addAdvancement(saAdvancementId("stone_nugget"), "Stone Nugget", "A chip knocked off stone");
+		addAdvancement(saAdvancementId("stone_coin"), "Stone Coin", "Currency cast from stone nuggets");
+		addAdvancement(saAdvancementId("stone_food"), "Stone Food", "Stone you can actually eat");
+		addAdvancement(saAdvancementId("pickaxe_lv1"), "Compressed Stone Pickaxe Tier 1", "Obtain a Tier 1 Compressed Stone Pickaxe");
+		addAdvancement(saAdvancementId("pickaxe_lv2"), "Compressed Stone Pickaxe Tier 2", "Obtain a Tier 2 Compressed Stone Pickaxe");
+		addAdvancement(saAdvancementId("pickaxe_lv3"), "Compressed Stone Pickaxe Tier 3", "Obtain a Tier 3 Compressed Stone Pickaxe");
+		addAdvancement(saAdvancementId("stone_hodgepodge"), "Stone Hodgepodge", "A pot of nothing but stone");
 		//endregion
 
 		//region 实体

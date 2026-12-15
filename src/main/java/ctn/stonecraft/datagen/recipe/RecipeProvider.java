@@ -167,29 +167,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		swordRecipe(output, ScItems.COMPRESSED_STONE_SWORD_LV5,
 				ScItems.COMPRESSED_STONE_SWORD_LV4,
 				getIngredient(COMPRESSED_STONE_MATERIAL_LV5));
-		//region 终极压缩剑
-		ShapedBuilder.basicBuilder(output, ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1, RecipeCategory.MISC,
-				shapedBuilder -> shapedBuilder
-						.define('*', ScItems.STONE_STAR)
-						.define('A', ScItems.COMPRESSED_STONE_SWORD_LV5)
-						.pattern(" * ")
-						.pattern("*A*")
-						.pattern(" * "));
-		ShapedBuilder.basicBuilder(output, ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2, RecipeCategory.MISC,
-				shapedBuilder -> shapedBuilder
-						.define('*', ScItems.STONE_STAR)
-						.define('A', ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1)
-						.pattern(" * ")
-						.pattern("*A*")
-						.pattern(" * "));
-		ShapedBuilder.basicBuilder(output, ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3, RecipeCategory.MISC,
-				shapedBuilder -> shapedBuilder
-						.define('*', ScItems.STONE_STAR)
-						.define('A', ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2)
-						.pattern(" * ")
-						.pattern("*A*")
-						.pattern(" * "));
-		//endregion
 		//endregion
 
 		//region 斧
@@ -311,12 +288,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		//endregion
 
 		//region 材料
-		ShapedBuilder.basicBuilder(output, ScItems.STONE_STAR, RecipeCategory.MISC,
-				shapedBuilder -> shapedBuilder
-						.define('*', COMPRESSED_STONE_MATERIAL_LV5)
-						.pattern(" * ")
-						.pattern("***")
-						.pattern(" * "));
 		ShapedBuilder.basicBuilder(output, Items.COBBLESTONE, RecipeCategory.MISC,
 				shapedBuilder -> shapedBuilder
 						.define('*', ScItems.STONE_NUGGET)

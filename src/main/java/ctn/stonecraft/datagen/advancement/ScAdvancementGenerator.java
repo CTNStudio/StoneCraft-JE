@@ -26,15 +26,16 @@ import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_BLOCK_LV4;
 import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_BLOCK_LV5;
 import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_HAMMER_TOOL;
 import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_STONE_ARMOR;
-import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_STONE_BOOTS;
-import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_STONE_CHESTPLATE;
-import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_STONE_HELMET;
-import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_STONE_LEGGINGS;
+import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_STONE_ARMOR_LV5;
+import static ctn.stonecraft.datagen.ScTags.ScItems.STONE_FOOD;
+import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_STONE_BOOTS_LV5;
+import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_STONE_CHESTPLATE_LV5;
+import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_STONE_HELMET_LV5;
+import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_STONE_LEGGINGS_LV5;
 import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_VARIANT;
 import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_VARIANT_SLABS;
 import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_VARIANT_STAIRS;
 import static ctn.stonecraft.datagen.ScTags.ScItems.COMPRESSED_VARIANT_WALLS;
-import static ctn.stonecraft.datagen.ScTags.ScItems.ULTIMATE_COMPRESSED_SWORD_TOOL;
 import static ctn.stonecraft.datagen.tool.AdvancementProviderTool.*;
 import static net.neoforged.neoforge.common.data.AdvancementProvider.AdvancementGenerator;
 
@@ -95,7 +96,6 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 	public static final String STONE_HAMMER_LV5 = "stone_hammer_lv5";
 	public static final String STONE_SWORD      = "stone_sword";
 	public static final String STONE_SWORD_LV5  = "stone_sword_lv5";
-	public static final String ULTIMATE_SWORD   = "ultimate_sword";
 	public static final String STONE_AXE        = "stone_axe";
 	public static final String STONE_AXE_LV5    = "stone_axe_lv5";
 	/// 与标签常量 ScTags.ScItems.STONE_SHIELD 同名，标签处使用全限定名
@@ -213,6 +213,24 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 						.addCriterion("use_stone_convert_table",
 								CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance())),
 				saver, saAdvancementId(STONE_CONVERT));
+
+		/// 序章补全：石粒、通宝、石食
+		AdvancementHolder stoneNugget = createObtainAdv(
+				getCobblestone, saver, saAdvancementId("stone_nugget"),
+				ScItems.STONE_NUGGET, AdvancementType.TASK,
+				false);
+		AdvancementHolder stoneCoin = createObtainAdv(
+				stoneNugget, saver, saAdvancementId("stone_coin"),
+				ScItems.STONE_COIN, AdvancementType.TASK,
+				false);
+		AdvancementHolder stoneFood = createObtainAdv(
+				getCobblestone, saver, saAdvancementId("stone_food"),
+				ScItems.STONE_BREAD, AdvancementType.TASK,
+				false, STONE_FOOD);
+		AdvancementHolder stoneHodgepodge = createObtainAdv(
+				stoneFood, saver, saAdvancementId("stone_hodgepodge"),
+				ScItems.STONE_HODGEPODGE, AdvancementType.TASK,
+				false);
 		AdvancementHolder villagerMasonOnTrades;
 		{
 			CompoundTag nbt = new CompoundTag();
@@ -257,6 +275,20 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 				compressedLv4, saver, saAdvancementId(COMPRESSED_LV5),
 				ScItems.COMPRESSED_COBBLESTONE.get(4), AdvancementType.CHALLENGE,
 				false, COMPRESSED_BLOCK_LV5);
+
+		/// 压缩石镐
+		createObtainAdv(
+				compressedLv1, saver, saAdvancementId("pickaxe_lv1"),
+				ScItems.COMPRESSED_STONE_PICKAXE_LV1.get(), AdvancementType.TASK,
+				false);
+		createObtainAdv(
+				compressedLv2, saver, saAdvancementId("pickaxe_lv2"),
+				ScItems.COMPRESSED_STONE_PICKAXE_LV2.get(), AdvancementType.TASK,
+				false);
+		createObtainAdv(
+				compressedLv3, saver, saAdvancementId("pickaxe_lv3"),
+				ScItems.COMPRESSED_STONE_PICKAXE_LV3.get(), AdvancementType.GOAL,
+				false);
 		AdvancementHolder compressedBuilding = createObtainAdv(
 				compressedLv1, saver, saAdvancementId(COMPRESSED_BUILDING),
 				ScItems.COMPRESSED_COBBLESTONE_STAIRS.get(0), AdvancementType.TASK,
@@ -293,10 +325,6 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 				stoneSword, saver, saAdvancementId(STONE_SWORD_LV5),
 				ScItems.COMPRESSED_STONE_SWORD_LV5.get(), AdvancementType.GOAL,
 				false);
-		AdvancementHolder ultimateSword = createObtainAdv(
-				stoneSwordLv5, saver, saAdvancementId(ULTIMATE_SWORD),
-				ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get(), AdvancementType.CHALLENGE,
-				false, ULTIMATE_COMPRESSED_SWORD_TOOL);
 		AdvancementHolder stoneAxe = createObtainAdv(
 				compressedLv1, saver, saAdvancementId(STONE_AXE),
 				ScItems.COMPRESSED_STONE_AXE_LV1.get(), AdvancementType.TASK,
@@ -317,8 +345,13 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 				compressedLv1, saver, saAdvancementId(STONE_ARMOR),
 				ScItems.COMPRESSED_STONE_HELMET_LV1.get(), AdvancementType.TASK,
 				false, COMPRESSED_STONE_ARMOR);
+		AdvancementHolder stoneArmorLv5 = createObtainAdv(
+			stoneArmor, saver, saAdvancementId("stone_armor_lv5"),
+			ScItems.COMPRESSED_STONE_HELMET_LV5.get(), AdvancementType.GOAL,
+			false, COMPRESSED_STONE_ARMOR_LV5);
+
 		AdvancementHolder stoneArmorFull = save(
-				Advancement.Builder.advancement().parent(stoneArmor).display(
+				Advancement.Builder.advancement().parent(stoneArmorLv5).display(
 								ScItems.COMPRESSED_STONE_CHESTPLATE_LV5.get(),
 								titleText(saAdvancementId(STONE_ARMOR_FULL)),
 								descriptionText(saAdvancementId(STONE_ARMOR_FULL)),
@@ -327,10 +360,10 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 								true,
 								true,
 								false)
-						.addCriterion("helmet", obtainItem(matchItems(COMPRESSED_STONE_HELMET)))
-						.addCriterion("chestplate", obtainItem(matchItems(COMPRESSED_STONE_CHESTPLATE)))
-						.addCriterion("leggings", obtainItem(matchItems(COMPRESSED_STONE_LEGGINGS)))
-						.addCriterion("boots", obtainItem(matchItems(COMPRESSED_STONE_BOOTS))),
+						.addCriterion("helmet", obtainItem(matchItems(COMPRESSED_STONE_HELMET_LV5)))
+						.addCriterion("chestplate", obtainItem(matchItems(COMPRESSED_STONE_CHESTPLATE_LV5)))
+						.addCriterion("leggings", obtainItem(matchItems(COMPRESSED_STONE_LEGGINGS_LV5)))
+						.addCriterion("boots", obtainItem(matchItems(COMPRESSED_STONE_BOOTS_LV5))),
 				saver, saAdvancementId(STONE_ARMOR_FULL));
 		
 		/// 食石

@@ -114,9 +114,6 @@ public class ScI18ZhCn extends LanguageProvider {
 		add(ScItems.COMPRESSED_STONE_SWORD_LV3.get(), "三级压缩石剑");
 		add(ScItems.COMPRESSED_STONE_SWORD_LV4.get(), "四级压缩石剑");
 		add(ScItems.COMPRESSED_STONE_SWORD_LV5.get(), "五级压缩石剑");
-		add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get(), "终极压缩石剑 ACT1");
-		add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get(), "终极压缩石剑 ACT2");
-		add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get(), "终极压缩石剑 ACT3");
 		add(ScItems.COMPRESSED_STONE_AXE_LV1.get(), "一级压缩石斧");
 		add(ScItems.COMPRESSED_STONE_AXE_LV2.get(), "二级压缩石斧");
 		add(ScItems.COMPRESSED_STONE_AXE_LV3.get(), "三级压缩石斧");
@@ -162,7 +159,6 @@ public class ScI18ZhCn extends LanguageProvider {
 		add(ScItems.STONE_MELON_SLICE.get(), "石头西瓜片");
 		add(ScItems.STONE_POTATO.get(), "石头马铃薯");
 		add(ScItems.STONE_HODGEPODGE.get(), "石物大杂烩");
-		add(ScItems.STONE_STAR.get(), "石头之星");
 		add(ScItems.STONE_NUGGET.get(), "石粒");
 		add(ScItems.STONE_COIN.get(), "石币");
 		add(ScItems.STONE_HELMET.get(), "石盔");
@@ -219,7 +215,7 @@ public class ScI18ZhCn extends LanguageProvider {
 		//endregion
 		
 		//region 成就
-		addAdvancement(STONE_ADVENTURE_ID, "石头工艺&磐石之旅", "获得“石头”");
+		addAdvancement(STONE_ADVENTURE_ID, "石头工艺", "获得“石头”");
 		addAdvancement(saAdvancementId(GET_COBBLESTONE), "圆石人启动！", "获得圆石");
 		addAdvancement(saAdvancementId(GET_ANDESITE), "按w键进行进行思索.jpg！", "获得安山岩");
 		addAdvancement(saAdvancementId(GET_DIORITE), "你搞石英就为了这个？", "获得闪长岩");
@@ -252,13 +248,20 @@ public class ScI18ZhCn extends LanguageProvider {
 		addAdvancement(saAdvancementId(STONE_HAMMER_LV5), "锤尽山河", "获得五级压缩石锤");
 		addAdvancement(saAdvancementId(STONE_SWORD), "石中剑", "获得压缩石剑");
 		addAdvancement(saAdvancementId(STONE_SWORD_LV5), "五级石中剑", "获得五级压缩石剑");
-		addAdvancement(saAdvancementId(ULTIMATE_SWORD), "究极石中剑", "获得终极压缩石剑");
 		addAdvancement(saAdvancementId(STONE_AXE), "石斧开山", "获得压缩石斧");
 		addAdvancement(saAdvancementId(STONE_AXE_LV5), "五级开山斧", "获得五级压缩石斧");
 		addAdvancement(saAdvancementId(STONE_SHIELD), "石头也能当盾", "获得石盾");
 		addAdvancement(saAdvancementId(STONE_SHIELD_LV5), "五级龟壳", "获得五级石盾");
 		addAdvancement(saAdvancementId(STONE_ARMOR), "把石头穿上身", "获得任意一件压缩石护甲");
-		addAdvancement(saAdvancementId(STONE_ARMOR_FULL), "全副石装", "同时拥有压缩石头盔、胸甲、护腿与靴子");
+		addAdvancement(saAdvancementId(STONE_ARMOR_FULL), "全副石装", "同时拥有五级压缩石头盔、胸甲、护腿与靴子");
+		addAdvancement(saAdvancementId("stone_armor_lv5"), "五级压缩石护甲", "获得任意一件五级压缩石护甲");
+		addAdvancement(saAdvancementId("stone_nugget"), "获得石粒", "敲石头掉下的碎屑");
+		addAdvancement(saAdvancementId("stone_coin"), "石之通宝", "石粒铸成的钱");
+		addAdvancement(saAdvancementId("stone_food"), "石头食物", "石头也能下口");
+		addAdvancement(saAdvancementId("pickaxe_lv1"), "一级压缩石镐", "获得一级压缩石镐");
+		addAdvancement(saAdvancementId("pickaxe_lv2"), "二级压缩石镐", "获得二级压缩石镐");
+		addAdvancement(saAdvancementId("pickaxe_lv3"), "三级压缩石镐", "获得三级压缩石镐");
+		addAdvancement(saAdvancementId("stone_hodgepodge"), "石物大杂烩", "一锅全是石头");
 		//endregion
 		
 		//region 实体

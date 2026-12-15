@@ -1,0 +1,34 @@
+{
+  "parent": "stonecraft:stone_adventure/stone_armor",
+  "criteria": {
+    "stone_adventure/stone_armor_lv5": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#stonecraft:armor/compressed_stone_lv5"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonecraft.stone_adventure/stone_armor_lv5.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "stonecraft:compressed_stone_helmet_lv5"
+    },
+    "title": {
+      "translate": "advancements.stonecraft.stone_adventure/stone_armor_lv5.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/stone_armor_lv5"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -113,9 +113,6 @@ public class ScI18ZhHk extends LanguageProvider {
         add(ScItems.COMPRESSED_STONE_SWORD_LV3.get(), "三級壓縮石劍");
         add(ScItems.COMPRESSED_STONE_SWORD_LV4.get(), "四級壓縮石劍");
         add(ScItems.COMPRESSED_STONE_SWORD_LV5.get(), "五級壓縮石劍");
-        add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get(), "究極壓縮石劍 ACT1");
-        add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get(), "究極壓縮石劍 ACT2");
-        add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get(), "究極壓縮石劍 ACT3");
         add(ScItems.COMPRESSED_STONE_AXE_LV1.get(), "一級壓縮石斧頭");
         add(ScItems.COMPRESSED_STONE_AXE_LV2.get(), "二級壓縮石斧頭");
         add(ScItems.COMPRESSED_STONE_AXE_LV3.get(), "三級壓縮石斧頭");
@@ -161,7 +158,6 @@ public class ScI18ZhHk extends LanguageProvider {
         add(ScItems.STONE_MELON_SLICE.get(), "石頭西瓜片");
         add(ScItems.STONE_POTATO.get(), "石頭薯仔");
         add(ScItems.STONE_HODGEPODGE.get(), "石物大雜燴");
-        add(ScItems.STONE_STAR.get(), "石頭之星");
         add(ScItems.STONE_NUGGET.get(), "石粒");
         add(ScItems.STONE_COIN.get(), "石幣");
         add(ScItems.STONE_HELMET.get(), "石盔");
@@ -251,13 +247,20 @@ public class ScI18ZhHk extends LanguageProvider {
 		addAdvancement(saAdvancementId(STONE_HAMMER_LV5), "錘爆座山", "得到五級壓縮石錘");
 		addAdvancement(saAdvancementId(STONE_SWORD), "石中劍", "得到壓縮石劍");
 		addAdvancement(saAdvancementId(STONE_SWORD_LV5), "五級石中劍", "得到五級壓縮石劍");
-		addAdvancement(saAdvancementId(ULTIMATE_SWORD), "究極石中劍", "得到終極壓縮石劍");
 		addAdvancement(saAdvancementId(STONE_AXE), "石斧開山", "得到壓縮石斧");
 		addAdvancement(saAdvancementId(STONE_AXE_LV5), "五級開山斧", "得到五級壓縮石斧");
 		addAdvancement(saAdvancementId(STONE_SHIELD), "石頭都可以做盾", "得到石盾");
 		addAdvancement(saAdvancementId(STONE_SHIELD_LV5), "五級龜殼", "得到五級石盾");
 		addAdvancement(saAdvancementId(STONE_ARMOR), "著石上身", "得到任意一件壓縮石護甲");
-		addAdvancement(saAdvancementId(STONE_ARMOR_FULL), "全套石裝", "同時擁有壓縮石頭盔、胸甲、護腿同靴");
+		addAdvancement(saAdvancementId(STONE_ARMOR_FULL), "全套石裝", "同時擁有五級壓縮石頭盔、胸甲、護腿同靴");
+		addAdvancement(saAdvancementId("stone_armor_lv5"), "五級壓縮石護甲", "得到任意一件五級壓縮石護甲");
+		addAdvancement(saAdvancementId("stone_nugget"), "得到石粒", "敲石頭掉下的碎屑");
+		addAdvancement(saAdvancementId("stone_coin"), "石之通寶", "石粒鑄成嘅錢");
+		addAdvancement(saAdvancementId("stone_food"), "石頭食物", "石頭都食得");
+		addAdvancement(saAdvancementId("pickaxe_lv1"), "一級壓縮石鎬", "得到一級壓縮石鎬");
+		addAdvancement(saAdvancementId("pickaxe_lv2"), "二級壓縮石鎬", "得到二級壓縮石鎬");
+		addAdvancement(saAdvancementId("pickaxe_lv3"), "三級壓縮石鎬", "得到三級壓縮石鎬");
+		addAdvancement(saAdvancementId("stone_hodgepodge"), "石物大雜燴", "一鍋都係石頭");
         //endregion
 
         //region 實體

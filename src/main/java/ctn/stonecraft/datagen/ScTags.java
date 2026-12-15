@@ -30,7 +30,6 @@ public class ScTags {
 		public static final TagKey<Item> VERSATILE_STONE_TOOL            = createTag("tools/versatile");
 		
 		public static final TagKey<Item> COMPRESSED_SWORD_TOOL          = createTag("compressed_tools/sword");
-		public static final TagKey<Item> ULTIMATE_COMPRESSED_SWORD_TOOL = createTag("compressed_tools/ultimate_sword");
 		public static final TagKey<Item> COMPRESSED_AXE_TOOL            = createTag("compressed_tools/axe");
 		public static final TagKey<Item> COMPRESSED_HAMMER_TOOL         = createTag("compressed_tools/hammer");
 		public static final TagKey<Item> COMPRESSED_PICKAXE_TOOL        = createTag("compressed_tools/pickaxe");
