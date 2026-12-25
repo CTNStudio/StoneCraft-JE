@@ -11,21 +11,21 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "block.stonecraft.compressed_stone_chest_lv1": {
-      "conditions": {
-        "items": [
-          {
-            "items": "stonecraft:compressed_stone_chest_lv1"
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
     "block.stonecraft.compressed_cobblestone_lv1": {
       "conditions": {
         "items": [
           {
             "items": "stonecraft:compressed_cobblestone_lv1"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "block.stonecraft.compressed_stone_chest_lv1": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stonecraft:compressed_stone_chest_lv1"
           }
         ]
       },

@@ -1,6 +1,16 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
+    "block.stonecraft.compressed_cobblestone_lv2": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stonecraft:compressed_cobblestone_lv2"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "block.stonecraft.compressed_stone_chest_lv1": {
       "conditions": {
         "items": [
@@ -16,16 +26,6 @@
         "items": [
           {
             "items": "stonecraft:compressed_stone_chest_lv2"
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
-    "block.stonecraft.compressed_cobblestone_lv2": {
-      "conditions": {
-        "items": [
-          {
-            "items": "stonecraft:compressed_cobblestone_lv2"
           }
         ]
       },

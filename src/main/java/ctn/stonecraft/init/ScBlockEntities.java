@@ -9,6 +9,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 import static ctn.stonecraft.StoneCraft.SC_ID;
 
@@ -25,9 +26,11 @@ public class ScBlockEntities {
 
     public static final Supplier<BlockEntityType<? extends ScStoneChestBlockEntity>> COMPRESSED_STONE_CHEST =
             BLOCK_ENTITIES.register("compressed_stone_chest",
-                    () -> (BlockEntityType<? extends ScStoneChestBlockEntity>) BlockEntityType.Builder.of(
+                    () -> BlockEntityType.Builder.of(
                             ScStoneChestBlockEntity::new,
-                            ScBlocks.COMPRESSED_STONE_CHEST_LV0.get(),
-                            ScBlocks.COMPRESSED_STONE_CHEST.stream().map(DeferredBlock::get).toArray(Block[]::new)
+                            Stream.concat(
+                                    Stream.of(ScBlocks.COMPRESSED_STONE_CHEST_LV0.get()),
+                                    ScBlocks.COMPRESSED_STONE_CHEST.stream().map(DeferredBlock::get)
+                            ).toArray(Block[]::new)
                     ).build(null));
 }
