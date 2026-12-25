@@ -25,7 +25,7 @@ import static ctn.stonecraft.init.ScItems.*;
 
 @EventBusSubscriber
 public class VillagerEvents {
-	
+
 	@SubscribeEvent
 	public static void addTrading(VillagerTradesEvent event) {
 		VillagerProfession type = event.getType();
@@ -74,7 +74,7 @@ public class VillagerEvents {
 				stoneCoinForItems(Items.CUT_RED_SANDSTONE, 1, 2),
 				stoneCoinForItems(Items.CHISELED_RED_SANDSTONE, 1, 2),
 				stoneCoinForItems(Items.SMOOTH_RED_SANDSTONE, 1, 2)
-		
+
 		));
 		trades.get(3).addAll(List.of(
 				stoneCoinForItems(Items.POLISHED_GRANITE, 1, 1),
@@ -126,28 +126,28 @@ public class VillagerEvents {
 				stoneCoinForEnchantedBook(registryAccess, 64, 64, 4),
 				stoneBuffer(registryAccess)
 		));
-		
+
 	}
-	
+
 	private static @NotNull VillagerTrades.ItemListing itemsForStoneCoin(List<DeferredItem<BlockItem>> blockItems, int coinCost) {
 		return new ItemsForStoneCoin(blockItems.getFirst().get(), 1, 20, coinCost, coinCost);
 	}
-	
+
 	private static @NotNull VillagerTrades.ItemListing stoneCoinForItems(Item item, int numberOfItems, int coinCost) {
 		return new StoneCoinForItems(item, coinCost, numberOfItems, 20, coinCost);
 	}
-	
+
 	private static @NotNull VillagerTrades.ItemListing itemsForStoneCoin(Item item, int coinCost) {
 		return new ItemsForStoneCoin(item, 1, 20, coinCost, coinCost);
 	}
-	
+
 	private static VillagerTrades.ItemListing stoneCoinForEnchantedBook(RegistryAccess registryAccess, int cost, int cost2, int level) {
 		ItemStack forSaleBook = Items.ENCHANTED_BOOK.getDefaultInstance();
 		forSaleBook.enchant(registryAccess.holderOrThrow(ScEnchantments.STONE_DESTROYER), level);
 		Item stoneCoin = STONE_COIN.get();
 		return new BasicItemListing(new ItemStack(stoneCoin, cost), new ItemStack(stoneCoin, cost2), forSaleBook, 3, 10, 0.5f);
 	}
-	
+
 	private static @NotNull BasicItemListing stoneBuffer(RegistryAccess registryAccess) {
 		ItemStack forSaleBook = Items.ENCHANTED_BOOK.getDefaultInstance();
 		ItemStack priceBook = Items.ENCHANTED_BOOK.getDefaultInstance();
@@ -155,7 +155,7 @@ public class VillagerEvents {
 		priceBook.enchant(registryAccess.holderOrThrow(Enchantments.FEATHER_FALLING), 4);
 		return new BasicItemListing(new ItemStack(STONE_COIN.get(), 64), priceBook, forSaleBook, 3, 10, 0.5f);
 	}
-	
+
 	private static @NotNull VillagerTrades.ItemListing itemsForStoneCoin(Item item, int numberOfItems, int coinCost) {
 		return new ItemsForStoneCoin(item, numberOfItems, 20, coinCost, coinCost);
 	}

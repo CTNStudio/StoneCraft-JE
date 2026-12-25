@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "block.minecraft.chest": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:chest"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "block.stonecraft.compressed_stone_chest_lv1": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stonecraft:compressed_stone_chest_lv1"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "block.stonecraft.compressed_cobblestone_lv1": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stonecraft:compressed_cobblestone_lv1"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "stonecraft:compressed_stone_chest_lv1"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "block.stonecraft.compressed_stone_chest_lv1",
+      "block.stonecraft.compressed_cobblestone_lv1",
+      "block.minecraft.chest"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stonecraft:compressed_stone_chest_lv1"
+    ]
+  }
+}

@@ -16,7 +16,7 @@ public class ScEnchantmentTags extends EnchantmentTagsProvider {
 	public ScEnchantmentTags(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, ExistingFileHelper existingFileHelper) {
 		super(output, lookupProvider, SC_ID, existingFileHelper);
 	}
-	
+
 	@Override
 	protected void addTags(HolderLookup.Provider provider) {
 		tag(EnchantmentTags.TRADEABLE).add(

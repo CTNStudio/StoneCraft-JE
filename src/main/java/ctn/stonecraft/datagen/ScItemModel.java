@@ -8,6 +8,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
@@ -22,24 +23,11 @@ import static ctn.stonecraft.events.client.ItemPropertyEvents.PULL;
 import static ctn.stonecraft.events.client.ItemPropertyEvents.PULLING;
 import static net.minecraft.resources.ResourceLocation.*;
 
-
-/**
- * 物品模型生成器类，用于为模组中的物品生成对应的模型文件
- */
 public class ScItemModel extends ItemModelProvider {
-	/**
-	 * 构造函数
-	 *
-	 * @param output             数据包输出位置
-	 * @param existingFileHelper 已存在文件助手，用于检查引用的文件是否存在
-	 */
 	public ScItemModel(PackOutput output, ExistingFileHelper existingFileHelper) {
 		super(output, SC_ID, existingFileHelper);
 	}
-	
-	/**
-	 * 生成物品模型
-	 */
+
 	@Override
 	protected void registerModels() {
 		basicItem(ScItems.COMPRESSED_STONE_HAMMER_LV0.get());
@@ -125,7 +113,8 @@ public class ScItemModel extends ItemModelProvider {
 		basicItem(ScItems.COMPRESSED_STONE_BOOTS_LV5.get());
 		basicItem(ScItems.STONE_BALL.get());
 		basicItem(ScItems.STONE_ARROW.get());
-		
+		compressedStoneChests();
+
 		{
 			Map<Float, String> builder = new TextureMapBuilder().sharingWithoutHeadAndTail("_", 3)
 					.head("")
@@ -133,7 +122,7 @@ public class ScItemModel extends ItemModelProvider {
 					.builder();
 			createModelFile(ScItems.STONE_COIN, builder, ItemPropertyEvents.STACKING);
 		}
-		
+
 		{
 			List<Float> slingshot = List.of(-1f, 0.5f, 1f);
 			slingshot(ScItems.WOOD_SLINGSHOT, slingshot);
@@ -144,37 +133,57 @@ public class ScItemModel extends ItemModelProvider {
 			slingshot(ScItems.NETHERITE_SLINGSHOT, slingshot);
 		}
 	}
-	
+
+	private void compressedStoneChests() {
+		compressedStoneChest(ScItems.COMPRESSED_STONE_CHEST_LV0.get());
+		for (var chest : ScItems.COMPRESSED_STONE_CHEST) {
+			compressedStoneChest(chest.get());
+		}
+	}
+
+	private void compressedStoneChest(Item item) {
+		ResourceLocation key = Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(item));
+		String path = key.getPath();
+		String level = path.substring(path.lastIndexOf("_lv") + 3);
+		ResourceLocation particle = "0".equals(level)
+				? ResourceLocation.withDefaultNamespace("block/stone")
+				: StoneCraft.path("block/compressed_stone/lv" + level);
+		getBuilder(path)
+				.parent(new ModelFile.UncheckedModelFile(ResourceLocation.withDefaultNamespace("builtin/entity")))
+				.texture("particle", particle)
+				.transforms()
+				.transform(ItemDisplayContext.GUI).rotation(30, 45, 0).scale(0.625F).end()
+				.transform(ItemDisplayContext.GROUND).translation(0, 3, 0).scale(0.25F).end()
+				.transform(ItemDisplayContext.HEAD).rotation(0, 180, 0).end()
+				.transform(ItemDisplayContext.FIXED).rotation(0, 180, 0).scale(0.5F).end()
+				.transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(75, 315, 0).translation(0, 2.5F, 0).scale(0.375F).end()
+				.transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0, 315, 0).scale(0.4F).end()
+				.end();
+	}
+
 	private void slingshot(ItemLike itemLike, List<Float> suffix) {
-		var item = itemLike.asItem(); // 获取物品
-		var slingshotModelFile = new ModelFile.UncheckedModelFile(StoneCraft.path("item/slingshot")); // 获取弹弓模版模型
+		var item = itemLike.asItem();
+		var slingshotModelFile = new ModelFile.UncheckedModelFile(StoneCraft.path("item/slingshot"));
 		var mod = basicItem(item).parent(slingshotModelFile);
 		int count = 1;
 		for (Float f : suffix){
 			String name = "_" + count;
-			
+
 			var modOverride = mod.override();
 			var model = createModelFile(item, name);
 			modOverride.model(model);
 			modOverride.predicate(PULLING, 1f);
-			
+
 			if (f != -1f) {
 				modOverride.predicate(PULL, f);
 			}
-			
+
 			modOverride.end();
 			count++;
 			getBuilder(item + name).parent(mod).texture("layer0", getItemTextureResourceLocation(item, name));
 		}
 	}
-	
-	/**
-	 * 多模型物品生成
-	 *
-	 * @param item       物品
-	 * @param texture    纹理集
-	 * @param predicates 属性名
-	 */
+
 	public void createModelFile(ItemLike item, Map<Float, String> texture, ResourceLocation... predicates) {
 		Item itemItem = item.asItem();
 		ItemModelBuilder mod = basicItem(itemItem);
@@ -197,73 +206,28 @@ public class ScItemModel extends ItemModelProvider {
 			}
 		}
 	}
-	
-	/**
-	 * 创建模型文件
-	 *
-	 * @param item 物品
-	 * @param name 模型名称
-	 * @return 未检查的模型文件
-	 */
+
 	public ModelFile.UncheckedModelFile createModelFile(Item item, String name) {
 		return new ModelFile.UncheckedModelFile(getItemTexture(item, name).withPrefix("item/"));
 	}
-	
-	/**
-	 * 创建特殊物品模型
-	 *
-	 * @param item 物品
-	 * @param name 模型名称
-	 * @return 物品模型构建器
-	 */
+
 	public ItemModelBuilder specialItem(Item item, String name) {
 		return basicItem(getItemTexture(item, name));
 	}
-	
-	
-	/**
-	 * 获取物品的资源位置
-	 *
-	 * @param item 物品
-	 * @param name 名称后缀
-	 * @return 资源位置
-	 */
+
 	private @NotNull ResourceLocation getItemTextureResourceLocation(Item item, String name) {
 		ResourceLocation texture = getItemTexture(item, name);
 		return ResourceLocation.fromNamespaceAndPath(texture.getNamespace(), "item/" + texture.getPath());
 	}
-	
-	
-	
-	/**
-	 * 获取物品的资源位置
-	 *
-	 * @param item 物品
-	 * @param name 名称后缀
-	 * @return 资源位置
-	 */
+
 	private @NotNull ResourceLocation getItemTexture(Item item, String name) {
 		return Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(item)).withSuffix(name);
 	}
-	
-	/**
-	 * 获取指定名称的父模型文件
-	 *
-	 * @param name 父模型名称
-	 * @return 未检查的模型文件
-	 */
+
 	private ModelFile.@NotNull UncheckedModelFile getParent(String name) {
 		return new ModelFile.UncheckedModelFile(ResourceLocation.withDefaultNamespace(name));
 	}
-	
-	/**
-	 * 多模型物品生成
-	 *
-	 * @param item       物品
-	 * @param texture    纹理集
-	 * @param parent     父模型
-	 * @param predicates 属性名
-	 */
+
 	public void createModelFile(ItemLike item, Map<Float, String> texture, ModelFile parent, ResourceLocation... predicates) {
 		Item itemItem = item.asItem();
 		ItemModelBuilder mod = basicItem(itemItem).parent(parent);
@@ -281,58 +245,28 @@ public class ScItemModel extends ItemModelProvider {
 			specialItem(itemItem, value).parent(parent);
 		}
 	}
-	
-	/**
-	 * 创建模型物品
-	 *
-	 * @param item   物品
-	 * @param parent 父模型
-	 * @return 物品模型构建器
-	 */
+
 	public ItemModelBuilder createModelItem(Item item, ModelFile parent) {
 		ResourceLocation resourceLocation = Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(item));
 		return getBuilder(item.toString())
 				.parent(parent)
 				.texture("layer0", fromNamespaceAndPath(resourceLocation.getNamespace(), "item/" + resourceLocation.getPath()));
 	}
-	
-	/**
-	 * 用于给于特殊渲染模型生成的
-	 */
+
 	public void specialItem(Item item) {
 		getBuilder(item.toString()).parent(new ModelFile.UncheckedModelFile(parse("builtin/entity")));
 	}
-	
-	/**
-	 * 创建基础物品模型
-	 *
-	 * @param item 物品
-	 * @param name 模型名称
-	 * @return 物品模型构建器
-	 */
+
 	public ItemModelBuilder basicItem(Item item, String name) {
 		return basicItem(Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(item)), name);
 	}
-	
-	/**
-	 * 创建基础物品模型
-	 *
-	 * @param item 物品资源位置
-	 * @param name 模型名称
-	 * @return 物品模型构建器
-	 */
+
 	public ItemModelBuilder basicItem(ResourceLocation item, String name) {
 		return getBuilder(item.toString())
 				.parent(customModelFile("models/item/" + name))
 				.texture("layer0", fromNamespaceAndPath(item.getNamespace(), "item/" + item.getPath()));
 	}
-	
-	/**
-	 * 创建自定义模型文件
-	 *
-	 * @param name 模型文件名称
-	 * @return 未检查的模型文件
-	 */
+
 	public ModelFile customModelFile(String name) {
 		return new ModelFile.UncheckedModelFile(fromNamespaceAndPath(SC_ID, name));
 	}

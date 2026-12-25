@@ -18,16 +18,13 @@ import static ctn.stonecraft.StoneCraft.SC_ID;
 @EventBusSubscriber(modid = SC_ID)
 public class RegistrarClientRendering {
 
-	/**
-	 * 注册实体渲染器 + 石弓拉弓属性
-	 */
 	@SubscribeEvent
 	public static void onClientSetup(FMLClientSetupEvent event) {
 		event.enqueueWork(() -> {
 			EntityRenderers.register(ScEntityTypes.STONE_NUGGET.get(), ThrownItemRenderer::new);
 			EntityRenderers.register(ScEntityTypes.STONE_ARROW.get(), StoneArrowRenderer::new);
 
-			// 石弓 pull 属性：按 30 刻计算，上限 1.0
+			// pull：30 刻拉满，上限 1.0
 			ItemProperties.register(ScItems.STONE_BOW.get(),
 					ResourceLocation.fromNamespaceAndPath(SC_ID, "pull"),
 					(stack, level, living, seed) -> {
@@ -38,7 +35,7 @@ public class RegistrarClientRendering {
 						return Math.min((float) used / 30.0F, 1.0F);
 					});
 
-			// 石弓 pulling 属性：正在拉弓时为 1
+			// pulling：拉弓时为 1
 			ItemProperties.register(ScItems.STONE_BOW.get(),
 					ResourceLocation.fromNamespaceAndPath(SC_ID, "pulling"),
 					(stack, level, living, seed) -> {
@@ -50,14 +47,10 @@ public class RegistrarClientRendering {
 		});
 	}
 
-	/** 注册粒子渲染器 */
 	@SubscribeEvent
 	public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
 	}
 
-	/**
-	 * 注册菜单渲染器
-	 */
 	@SubscribeEvent
 	public static void registerMenuScreens(RegisterMenuScreensEvent event) {
 	}

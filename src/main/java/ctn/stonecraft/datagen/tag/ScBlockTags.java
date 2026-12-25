@@ -26,7 +26,7 @@ public class ScBlockTags extends BlockTagsProvider {
 	public ScBlockTags(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, @CheckForNull ExistingFileHelper existingFileHelper) {
 		super(output, lookupProvider, SC_ID, existingFileHelper);
 	}
-	
+
 	@Override
 	protected void addTags(HolderLookup.@NotNull Provider capability) {
 		tag(MINEABLE_WITH_VERSATILE).addTags(
@@ -356,6 +356,15 @@ public class ScBlockTags extends BlockTagsProvider {
 		addVariantTags(ScBlocks.COMPRESSED_TUFF_STAIRS, BlockTags.STAIRS);
 		addVariantTags(ScBlocks.COMPRESSED_TUFF_SLABS, BlockTags.SLABS);
 		addVariantTags(ScBlocks.COMPRESSED_TUFF_WALLS, BlockTags.WALLS);
+		addTags(BlockTags.MINEABLE_WITH_PICKAXE, ScBlocks.COMPRESSED_STONE_CHEST_LV0);
+		addTags(BlockTags.MINEABLE_WITH_PICKAXE, ScBlocks.COMPRESSED_STONE_CHEST);
+		addTags(Tags.Blocks.NEEDS_WOOD_TOOL, ScBlocks.COMPRESSED_STONE_CHEST_LV0, ScBlocks.COMPRESSED_STONE_CHEST.get(0));
+		addTags(BlockTags.NEEDS_STONE_TOOL, ScBlocks.COMPRESSED_STONE_CHEST.get(1));
+		addTags(BlockTags.NEEDS_IRON_TOOL, ScBlocks.COMPRESSED_STONE_CHEST.get(2));
+		addTags(BlockTags.NEEDS_DIAMOND_TOOL, ScBlocks.COMPRESSED_STONE_CHEST.get(3));
+		addTags(Tags.Blocks.NEEDS_NETHERITE_TOOL, ScBlocks.COMPRESSED_STONE_CHEST.get(4));
+		addTags(Tags.Blocks.CHESTS, ScBlocks.COMPRESSED_STONE_CHEST_LV0);
+		addTags(Tags.Blocks.CHESTS, ScBlocks.COMPRESSED_STONE_CHEST);
 		tag(FALL_AWAY_STONE_NUGGET).add(
 				Blocks.STONE,
 				Blocks.COBBLESTONE,
@@ -382,28 +391,25 @@ public class ScBlockTags extends BlockTagsProvider {
 				Blocks.OBSIDIAN,
 				Blocks.CRYING_OBSIDIAN);
 		tag(STONE_BUFFER_EFFECT_BLOCKS).addTag(STONE_DESTROYER_EFFECT_BLOCKS);
-		
+
 		tag(BlockTags.BASE_STONE_NETHER);
 		tag(BlockTags.BASE_STONE_OVERWORLD);
-		
+
 		tag(ADVANCEMENT_ROOT_BLOCK).addTag(STONE_DESTROYER_EFFECT_BLOCKS);
-		
+
 		tag(BREAKABLE_BY_STONE_NUGGET).addTags(GLASS_BLOCKS, GLASS_PANES);
-		
+
 		tag(Tags.Blocks.OBSIDIANS).add(
 				ScBlocks.GLOWINGOBSIDIAN.get()
 		);
 	}
-	
+
 	protected final void addTags(TagKey<Block> tagKey, List<DeferredBlock<Block>> blocks) {
 		for (DeferredBlock<Block> block : blocks) {
 			tag(tagKey).add(block.getKey());
 		}
 	}
-	
-	/**
-	 * 建筑变种通用标签：挖掘工具、工具等级、方块类型
-	 */
+
 	protected final void addVariantTags(List<DeferredBlock<Block>> blocks, TagKey<Block> typeTag) {
 		addTags(BlockTags.MINEABLE_WITH_PICKAXE, blocks);
 		addTags(typeTag, blocks);
@@ -413,7 +419,7 @@ public class ScBlockTags extends BlockTagsProvider {
 		addTags(BlockTags.NEEDS_DIAMOND_TOOL, blocks.get(3));
 		addTags(Tags.Blocks.NEEDS_NETHERITE_TOOL, blocks.get(4));
 	}
-	
+
 	@SafeVarargs
 	protected final void addTags(TagKey<Block> tagKey,
 			List<DeferredBlock<Block>>... blocks) {
@@ -421,7 +427,7 @@ public class ScBlockTags extends BlockTagsProvider {
 			addTags(tagKey, block);
 		}
 	}
-	
+
 	@SafeVarargs
 	protected final void addTags(TagKey<Block> tagKey, DeferredBlock<Block>... blocks) {
 		for (DeferredBlock<Block> block : blocks) {

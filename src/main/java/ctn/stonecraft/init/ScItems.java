@@ -63,6 +63,8 @@ public class ScItems {
 	public static final List<DeferredItem<BlockItem>> COMPRESSED_TUFF              = registerGradeBlockItem(ScBlocks.COMPRESSED_TUFF);
 	public static final List<DeferredItem<BlockItem>> COMPRESSED_DRIPSTONE_BLOCK   = registerGradeBlockItem(ScBlocks.COMPRESSED_DRIPSTONE_BLOCK);
 	public static final DeferredItem<BlockItem> STONE_CONVERT_TABLE                = registerBlockItem(ScBlocks.STONE_CONVERT_TABLE);
+	public static final DeferredItem<BlockItem> COMPRESSED_STONE_CHEST_LV0 = registerBlockItem(ScBlocks.COMPRESSED_STONE_CHEST_LV0);
+	public static final List<DeferredItem<BlockItem>> COMPRESSED_STONE_CHEST       = registerGradeBlockItem(ScBlocks.COMPRESSED_STONE_CHEST);
 	//endregion
 
 	//region 压缩方块建筑变种
@@ -393,12 +395,10 @@ public class ScItems {
 		return ITEM_REGISTER.registerItem(name, Item::new, new Item.Properties().food(foodProperties));
 	}
 
-	// 注册一个带有默认属性的挖掘物品
 	private static <I extends TieredItem> @NotNull DeferredItem<Item> registerDiggerItem(String name, BiFunction<Tier, Item.Properties, I> func, Tier pTier, float attackDamage, float attackSpeed) {
 		return registerDiggerItem(name, func, new Item.Properties(), pTier, attackDamage, attackSpeed);
 	}
 
-	// 使用指定属性注册一个挖掘物品
 	private static <I extends TieredItem> @NotNull DeferredItem<Item> registerDiggerItem(String name, BiFunction<Tier, Item.Properties, I> func, Item.Properties properties, Tier pTier, float attackDamage, float attackSpeed) {
 		return registerTieredItem(name, func, properties.attributes(DiggerItem.createAttributes(pTier, attackDamage, attackSpeed)), pTier);
 	}
@@ -407,17 +407,14 @@ public class ScItems {
 		return ITEM_REGISTER.register(name, () -> func.apply(pTier, properties));
 	}
 
-	// 使用指定函数和等级注册一个剑类物品，并应用自定义攻击伤害和速度
 	private static <I extends TieredItem> @NotNull DeferredItem<Item> registerSwordItem(String name, BiFunction<Tier, Item.Properties, I> func, Tier pTier, int attackDamage, float attackSpeed) {
 		return registerSwordItem(name, func, new Item.Properties(), pTier, attackDamage, attackSpeed);
 	}
 
-	// 使用指定函数和属性注册一个剑类物品，并应用自定义攻击伤害和速度
 	private static <I extends TieredItem> @NotNull DeferredItem<Item> registerSwordItem(String name, BiFunction<Tier, Item.Properties, I> func, Item.Properties properties, Tier pTier, int attackDamage, float attackSpeed) {
 		return registerTieredItem(name, func, properties.attributes(SwordItem.createAttributes(pTier, attackDamage, attackSpeed)), pTier);
 	}
 
-	// 将给定的方块列表转换为不可变的方块物品列表
 	private static <B extends Block> List<DeferredItem<BlockItem>> registerGradeBlockItem(List<DeferredBlock<B>> blocks) {
 		if (blocks == null || blocks.isEmpty()) {
 			return List.of();
@@ -431,7 +428,6 @@ public class ScItems {
 		return Collections.unmodifiableList(blockItems);
 	}
 
-	// 注册一个简单的方块物品
 	private static DeferredItem<BlockItem> registerBlockItem(Holder<Block> block) {
 		return ITEM_REGISTER.registerSimpleBlockItem(block);
 	}

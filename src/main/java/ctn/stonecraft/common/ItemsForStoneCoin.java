@@ -16,15 +16,15 @@ public class ItemsForStoneCoin implements VillagerTrades.ItemListing {
 	protected final int      villagerXp;
 	protected final int      coinAmount;
 	protected final float    priceMultiplier;
-	
+
 	public ItemsForStoneCoin(ItemLike item, int cost, int maxUses, int villagerXp) {
 		this(item, cost, maxUses, villagerXp, 1);
 	}
-	
+
 	public ItemsForStoneCoin(ItemLike item, int cost, int maxUses, int villagerXp, int coinAmount) {
 		this(new ItemCost(item.asItem(), cost), maxUses, villagerXp, coinAmount);
 	}
-	
+
 	public ItemsForStoneCoin(ItemCost itemStack, int maxUses, int villagerXp, int coinAmount) {
 		this.itemStack       = itemStack;
 		this.maxUses         = maxUses;
@@ -32,7 +32,7 @@ public class ItemsForStoneCoin implements VillagerTrades.ItemListing {
 		this.coinAmount      = coinAmount;
 		this.priceMultiplier = 0.05F;
 	}
-	
+
 	@Override
 	public MerchantOffer getOffer(@NotNull Entity trader, @NotNull RandomSource random) {
 		int villagerXp = random.nextInt(Math.max(1, this.villagerXp - 2), this.villagerXp + 2);

@@ -28,18 +28,17 @@ import static ctn.stonecraft.common.entity.projectile.stone_nugget.AbsStoneNugge
 import static ctn.stonecraft.datagen.advancement.ScAdvancementGenerator.*;
 import static ctn.stonecraft.init.ScEnchantments.*;
 
-
 public class ScI18ZhCn extends LanguageProvider {
 	public static final String[] GRADE = {"一级压缩", "二级压缩", "三级压缩", "四级压缩", "五级压缩"};
-	
+
 	public ScI18ZhCn(PackOutput output) {
 		super(output, SC_ID, "zh_cn");
 	}
-	
+
 	@Override
 	protected void addTranslations() {
 		getModName(SC_ID, "石头工艺");
-		
+
 		//region 方块
 		addBlocks(ScBlocks.COMPRESSED_COBBLESTONE, "圆石");
 		addBlocks(ScBlocks.COMPRESSED_COBBLESTONE_STAIRS, "圆石楼梯");
@@ -97,9 +96,11 @@ public class ScI18ZhCn extends LanguageProvider {
 		addBlocks(ScBlocks.COMPRESSED_TUFF_WALLS, "凝灰岩墙");
 		addBlocks(ScBlocks.COMPRESSED_DRIPSTONE_BLOCK, "滴水石");
 		add(ScBlocks.STONE_CONVERT_TABLE.get(), "石头转换台");
+		add(ScBlocks.COMPRESSED_STONE_CHEST_LV0.get(), "石箱");
+		addBlocks(ScBlocks.COMPRESSED_STONE_CHEST, "石箱");
 		add("container.stonecraft.stone_convert_table", "石头转化台");
 		//endregion
-		
+
 		//region 创造模式分页面
 		add(ScCreativeModeTabs.BLOCK, "石头工艺-方块");
 		add(ScCreativeModeTabs.ITEM, "石头工艺-物品");
@@ -107,7 +108,7 @@ public class ScI18ZhCn extends LanguageProvider {
 		add(ScCreativeModeTabs.COMBAT_SUPPLIES, "石头工艺-战斗用品");
 		add(ScCreativeModeTabs.FOOD, "石头工艺-食物");
 		//endregion
-		
+
 		//region 物品
 		add(ScItems.COMPRESSED_STONE_SWORD_LV1.get(), "一级压缩石剑");
 		add(ScItems.COMPRESSED_STONE_SWORD_LV2.get(), "二级压缩石剑");
@@ -207,13 +208,13 @@ public class ScI18ZhCn extends LanguageProvider {
 		addEntityType(ScEntityTypes.STONE_ARROW, "石箭");
 		add(ScItems.STONE_BOW.get(), "石弓");
 		//endregion
-		
+
 		//region 附魔
 		addEnchantment(STONE_DESTROYER, "石力挖掘");
 		addEnchantment(STONE_BUFFER, "石之缓冲");
 		addEnchantment(OLDB, "oldb神力");
 		//endregion
-		
+
 		//region 成就
 		addAdvancement(STONE_ADVENTURE_ID, "石头工艺", "获得“石头”");
 		addAdvancement(saAdvancementId(GET_COBBLESTONE), "圆石人启动！", "获得圆石");
@@ -263,90 +264,81 @@ public class ScI18ZhCn extends LanguageProvider {
 		addAdvancement(saAdvancementId("pickaxe_lv3"), "三级压缩石镐", "获得三级压缩石镐");
 		addAdvancement(saAdvancementId("stone_hodgepodge"), "石物大杂烩", "一锅全是石头");
 		//endregion
-		
+
 		//region 实体
 		addEntityType(ScEntityTypes.STONE_NUGGET, "石粒");
 		add(SHOW_SKIP_RESULT_OWNER_TEXT, "你的成绩是：%d次！");
 		add(SHOW_SKIP_RESULT_OTHERS_TEXT, "%s的成绩是：%d次！");
 		//endregion
 	}
-	
+
 	//region 工具
 	public void addBlocks(List<DeferredBlock<Block>> blocks, String name) {
 		for (int i = 0, blocksSize = blocks.size(); i < blocksSize; i++) {
 			add(blocks.get(i).get(), GRADE[i] + name);
 		}
 	}
-	
-	/**
-	 * 创造模式物品栏名称翻译
-	 */
+
 	public <R, T extends R> void add(DeferredHolder<R, T> itemGroup, String name) {
 		add("itemGroup." + itemGroup.getId().toString().replace(":", "."), name);
 	}
-	
+
 	private void getModName(String modid, String name) {
 		add("pack." + modid + ".description", name);
 	}
-	
+
 	public void addEnchantment(ResourceKey<Enchantment> enchantment, String name) {
 		add(getEnchantmentTranslatable(enchantment), name);
 	}
-	
+
 	private void addAdvancement(String key, String titleName, String descriptionName) {
 		addAdvancementTitle(key, titleName);
 		addAdvancementDescription(key, descriptionName);
 	}
-	
+
 	private void addAdvancementTitle(String title, String name) {
 		add("advancements.%s.%s.title".formatted(SC_ID, title), name);
 	}
-	
+
 	private void addAdvancementDescription(String description, String name) {
 		add("advancements.%s.%s.description".formatted(SC_ID, description), name);
 	}
-	
+
 	private void add(Component key, String name) {
 		add(key.getString(), name);
 	}
-	
+
 	public void addItems(List<DeferredItem<Item>> item, String name) {
 		for (int i = 0, blocksSize = item.size(); i < blocksSize; i++) {
 			add(item.get(i).asItem(), GRADE[i] + name);
 		}
 	}
-	
+
 	public void addConfig(String configKey, String translationDescribe, String commentDescribe) {
 		add(translationKey(configKey), translationDescribe);
 		add(commentKey(configKey), commentDescribe);
 	}
-	
+
 	public static String translationKey(String string) {
 		return SC_ID + ".configgui." + string;
 	}
-	
+
 	public static String commentKey(String string) {
 		return SC_ID + ".configgui." + string + ".tooltip";
 	}
-	
+
 	public void addConfig(String configKey, String translationDescribe) {
 		add(translationKey(configKey), translationDescribe);
 	}
-	
+
 	public <T> void addAttribute(Supplier<DataComponentType<T>> dataComponentType, String name) {
 		add(dataComponentType.get().toString(), name);
 	}
-	
-	/**
-	 * 生物属性翻译
-	 */
+
 	public void addAttribute(Holder<Attribute> attributeHolder, String name) {
 		add(attributeHolder.value().getDescriptionId(), name);
 	}
-	
-	/**
-	 * 死亡消息翻译
-	 */
+
 	public void addDeathMessage(ResourceKey<DamageType> damageType, String name) {
 		add("death.attack." + damageType.location().getPath(), name);
 	}

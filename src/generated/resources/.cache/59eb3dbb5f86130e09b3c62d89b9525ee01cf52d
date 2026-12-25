@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T17:19:19.5337701	Loot Tables
+// 1.21.1	2026-12-22T23:30:35.9352857	Loot Tables
 42492b8d522dfccfe00f81cfb2f7713ec0ac1aad data/stonecraft/loot_table/blocks/compressed_andesite_lv1.json
 6e8e4f7ee076290de7e4ca44426eea76ac66f796 data/stonecraft/loot_table/blocks/compressed_andesite_lv2.json
 2963ac8780daadd1535a112c29561fa5a9ab371d data/stonecraft/loot_table/blocks/compressed_andesite_lv3.json
@@ -234,6 +234,11 @@ f224374644335c5091085d238f64d2ee2152e5c7 data/stonecraft/loot_table/blocks/compr
 3f2814de9b24c935aa70c3731c8cded1b36ce702 data/stonecraft/loot_table/blocks/compressed_prismarine_wall_lv3.json
 06e8789b9cba3b8446f9c788cc21c695b74ca001 data/stonecraft/loot_table/blocks/compressed_prismarine_wall_lv4.json
 5f719ffb88ed2c58864cacf0c3b9cb38e314fcb5 data/stonecraft/loot_table/blocks/compressed_prismarine_wall_lv5.json
+4eebd725218d336bba768bca97f860077d00f00e data/stonecraft/loot_table/blocks/compressed_stone_chest_lv1.json
+b4808a1d4f62600893d6c0e5ee14600b66f3002a data/stonecraft/loot_table/blocks/compressed_stone_chest_lv2.json
+d28c11f8afe3b4a796bea51cc0ed990908222f1e data/stonecraft/loot_table/blocks/compressed_stone_chest_lv3.json
+98172e00e0c9219fe87864871f611431e34bf41d data/stonecraft/loot_table/blocks/compressed_stone_chest_lv4.json
+cae0cdfc72b63f002b1406de01ad7e51ec47abc4 data/stonecraft/loot_table/blocks/compressed_stone_chest_lv5.json
 8ed2fbfcce8af9c5d79c1a4a2ec1ee9605c48bb0 data/stonecraft/loot_table/blocks/compressed_stone_lv1.json
 2795047dc921c1e701d0463e97b8f63d7ce9ae75 data/stonecraft/loot_table/blocks/compressed_stone_lv2.json
 d5953745f7eed4bdbad0738fea90e9630078a4dc data/stonecraft/loot_table/blocks/compressed_stone_lv3.json

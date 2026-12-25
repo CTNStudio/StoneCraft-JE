@@ -26,9 +26,6 @@ import java.util.function.BiFunction;
 
 import static ctn.stonecraft.StoneCraft.SC_ID;
 
-/**
- * 数据生成主类
- */
 @EventBusSubscriber()
 public class StoneDatagen {
 	@SubscribeEvent
@@ -40,12 +37,12 @@ public class StoneDatagen {
 		PackOutput output = dataGenerator.getPackOutput();
 		ExistingFileHelper helper = event.getExistingFileHelper();
 		CompletableFuture<HolderLookup.Provider> completableFuture = event.getLookupProvider();
-		
+
 		dataGenerator.addProvider(true, new PackMetadataGenerator(output)
 				.add(PackMetadataSection.TYPE, new PackMetadataSection(
 						Component.translatable("pack." + SC_ID + ".description"),
 						DetectedVersion.BUILT_IN.getPackVersion(PackType.SERVER_DATA))));
-		
+
 		// 客户端数据生成
 		dataGenerator.addProvider(client, new ScBlockModel(output, helper));
 		dataGenerator.addProvider(client, new ScItemModel(output, helper));
@@ -57,7 +54,6 @@ public class StoneDatagen {
 		dataGenerator.addProvider(client, new ScI18EnUs(output));
 		dataGenerator.addProvider(client, new ScI18RuRu(output));
 
-
 		// 服务端数据生成
 		dataGenerator.addProvider(server, new ScDatapackBuiltinEntriesProvider(output, completableFuture));
 		ScBlockTags blockTags = new ScBlockTags(output, completableFuture, helper);
@@ -68,7 +64,7 @@ public class StoneDatagen {
 		dataGenerator.addProvider(server, new ScLootTableProvider(output, completableFuture));
 		dataGenerator.addProvider(server, new ScAdvancementProvider(output, completableFuture, helper));
 	}
-	
+
 	private static <T extends DataProvider> DataProvider.Factory<T> bindRegistries(
 			BiFunction<PackOutput, CompletableFuture<HolderLookup.Provider>, T> tagProviderFactory, CompletableFuture<HolderLookup.Provider> lookupProvider) {
 		return packOutput -> tagProviderFactory.apply(packOutput, lookupProvider);

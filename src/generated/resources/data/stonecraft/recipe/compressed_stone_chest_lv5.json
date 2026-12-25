@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "compressed_stone_chest",
+  "key": {
+    "A": {
+      "item": "stonecraft:compressed_cobblestone_lv5"
+    },
+    "B": {
+      "item": "stonecraft:compressed_stone_chest_lv4"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stonecraft:compressed_stone_chest_lv5"
+  }
+}

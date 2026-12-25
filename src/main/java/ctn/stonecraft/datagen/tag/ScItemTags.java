@@ -269,7 +269,7 @@ public class ScItemTags extends ItemTagsProvider {
 		copy(ScTags.ScBlocks.COMPRESSED_BLOCK_LV4, COMPRESSED_BLOCK_LV4);
 		copy(ScTags.ScBlocks.COMPRESSED_BLOCK_LV5, COMPRESSED_BLOCK_LV5);
 		copy(ScTags.ScBlocks.COMPRESSED_BLOCK, COMPRESSED_BLOCK);
-		
+
 		variantTag(COMPRESSED_VARIANT_STAIRS, List.of(
 				ScItems.COMPRESSED_COBBLESTONE_STAIRS,
 				ScItems.COMPRESSED_MOSSY_COBBLESTONE_STAIRS,
@@ -503,9 +503,13 @@ public class ScItemTags extends ItemTagsProvider {
 
 		tag(ItemTags.DURABILITY_ENCHANTABLE).addTag(STONE_SHIELD);
 		tag(ItemTags.VANISHING_ENCHANTABLE).addTag(STONE_SHIELD);
+
+		tag(Tags.Items.CHESTS).add(ScItems.COMPRESSED_STONE_CHEST_LV0.get());
+		tag(Tags.Items.CHESTS).add(
+				ScItems.COMPRESSED_STONE_CHEST.stream().map(DeferredItem::get).toArray(Item[]::new)
+		);
 	}
-	
-	/// 把多个等级方块列表（每个列表 5 个等级）合并写入同一个物品标签
+
 	private void variantTag(TagKey<Item> key, List<List<DeferredItem<BlockItem>>> families) {
 		Item[] items = families.stream()
 				.flatMap(List::stream)

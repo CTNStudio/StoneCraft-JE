@@ -8,5 +8,5 @@ import static ctn.stonecraft.StoneCraft.SC_ID;
 
 public class ScParticleTypes {
 	public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(Registries.PARTICLE_TYPE, SC_ID);
-	
+
 }

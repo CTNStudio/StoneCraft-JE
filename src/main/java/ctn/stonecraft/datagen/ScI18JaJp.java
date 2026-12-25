@@ -96,6 +96,8 @@ public class ScI18JaJp extends LanguageProvider {
         addBlocks(ScBlocks.COMPRESSED_TUFF_WALLS, "圧縮凝灰岩の壁");
         addBlocks(ScBlocks.COMPRESSED_DRIPSTONE_BLOCK, "圧縮鍾乳石ブロック");
         add(ScBlocks.STONE_CONVERT_TABLE.get(), "石の変換台");
+        add(ScBlocks.COMPRESSED_STONE_CHEST_LV0.get(), "石のチェスト");
+        addBlocks(ScBlocks.COMPRESSED_STONE_CHEST, "圧縮石のチェスト");
         add("container.stonecraft.stone_convert_table", "変換");
         //endregion
 

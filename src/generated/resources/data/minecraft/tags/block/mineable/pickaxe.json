@@ -269,6 +269,12 @@
     "stonecraft:compressed_tuff_wall_lv2",
     "stonecraft:compressed_tuff_wall_lv3",
     "stonecraft:compressed_tuff_wall_lv4",
-    "stonecraft:compressed_tuff_wall_lv5"
+    "stonecraft:compressed_tuff_wall_lv5",
+    "stonecraft:compressed_stone_chest_lv0",
+    "stonecraft:compressed_stone_chest_lv1",
+    "stonecraft:compressed_stone_chest_lv2",
+    "stonecraft:compressed_stone_chest_lv3",
+    "stonecraft:compressed_stone_chest_lv4",
+    "stonecraft:compressed_stone_chest_lv5"
   ]
 }

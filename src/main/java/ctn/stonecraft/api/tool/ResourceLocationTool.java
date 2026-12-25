@@ -9,7 +9,7 @@ public class ResourceLocationTool {
 	public static @NotNull ResourceLocation getResourceLocation(String id) {
 		return getResourceLocation(id.split(":"));
 	}
-	
+
 	public static @NotNull ResourceLocation getResourceLocation(String[] id) {
 		if (id.length < 2) {
 			throw new IllegalArgumentException("Invalid resource location: " + Arrays.toString(id));

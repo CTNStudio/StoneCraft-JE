@@ -1,5 +1,6 @@
 package ctn.stonecraft.init;
 
+import ctn.stonecraft.common.block.ScStoneChestBlock;
 import ctn.stonecraft.common.block.StoneConvertTableBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -81,12 +82,15 @@ public class ScBlocks {
 	//endregion
 
 	public static final DeferredBlock<StoneConvertTableBlock> STONE_CONVERT_TABLE = registerBlock("stone_convert_table", StoneConvertTableBlock::new, BlockBehaviour.Properties.of().strength(3.5f).requiresCorrectToolForDrops());
+	public static final DeferredBlock<Block> COMPRESSED_STONE_CHEST_LV0 = registerBlock("compressed_stone_chest_lv0", ScStoneChestBlock::new,
+			BlockBehaviour.Properties.ofLegacyCopy(Blocks.STONE).requiresCorrectToolForDrops().strength(1.5f, 6f));
+	public static final List<DeferredBlock<Block>> COMPRESSED_STONE_CHEST = registerGradeBlock("compressed_stone_chest_lv", Blocks.STONE, ScStoneChestBlock::new, 1.5f, 6f);
 
 	private static <B extends Block> List<DeferredBlock<B>> registerGradeBlock(@NotNull String name, Block block,
 			Function<BlockBehaviour.Properties, ? extends B> func, float destroyTime, float explosionResistance) {
 		return registerGradeBlock(name, block, func, destroyTime, explosionResistance, 5);
 	}
-	
+
 	private static <B extends Block> List<DeferredBlock<B>> registerGradeBlock(@NotNull String name, Block block,
 			Function<BlockBehaviour.Properties, ? extends B> func,
 			float destroyTime, float explosionResistance, int count) {
@@ -99,10 +103,7 @@ public class ScBlocks {
 		}
 		return Collections.unmodifiableList(blocks);
 	}
-	
-	/**
-	 * 按等级生成建筑变种（楼梯）
-	 */
+
 	private static List<DeferredBlock<Block>> registerGradeStairs(@NotNull String name, List<DeferredBlock<Block>> bases,
 			Block copyFrom, float destroyTime, float explosionResistance) {
 		List<DeferredBlock<Block>> blocks = new ArrayList<>(bases.size());
@@ -114,10 +115,7 @@ public class ScBlocks {
 		}
 		return Collections.unmodifiableList(blocks);
 	}
-	
-	/**
-	 * 按等级生成建筑变种（台阶）
-	 */
+
 	private static List<DeferredBlock<Block>> registerGradeSlabs(@NotNull String name, List<DeferredBlock<Block>> bases,
 			Block copyFrom, float destroyTime, float explosionResistance) {
 		List<DeferredBlock<Block>> blocks = new ArrayList<>(bases.size());
@@ -128,10 +126,7 @@ public class ScBlocks {
 		}
 		return Collections.unmodifiableList(blocks);
 	}
-	
-	/**
-	 * 按等级生成建筑变种（墙）
-	 */
+
 	private static List<DeferredBlock<Block>> registerGradeWalls(@NotNull String name, List<DeferredBlock<Block>> bases,
 			Block copyFrom, float destroyTime, float explosionResistance) {
 		List<DeferredBlock<Block>> blocks = new ArrayList<>(bases.size());
@@ -142,23 +137,18 @@ public class ScBlocks {
 		}
 		return Collections.unmodifiableList(blocks);
 	}
-	
-	/**
-	 * 按等级计算方块属性
-	 *
-	 * @param index 等级下标，从 0 开始
-	 */
+
 	private static BlockBehaviour.Properties gradeProperties(Block copyFrom, float destroyTime, float explosionResistance, int index) {
 		float currentDestroyTime = destroyTime <= 0 ? destroyTime : destroyTime * (index + 1) * 0.2f * 9;
 		float currentExplosionResistance = explosionResistance * (index + 1) * 9 * 0.35f;
 		return BlockBehaviour.Properties.ofLegacyCopy(copyFrom).requiresCorrectToolForDrops()
 				.strength(currentDestroyTime, currentExplosionResistance <= 0 ? Float.MAX_VALUE : currentExplosionResistance);
 	}
-	
+
 	private static <B extends Block> DeferredBlock<B> registerBlock(String name, Function<BlockBehaviour.Properties, ? extends B> func, BlockBehaviour.Properties props) {
 		return BLOCK_REGISTER.registerBlock(name, func, props);
 	}
-	
+
 	private static List<DeferredBlock<Block>> registerGradeBlock(@NotNull String name, Block block, float destroyTime, float explosionResistance) {
 		return registerGradeBlock(name, block, Block::new, destroyTime, explosionResistance, 5);
 	}

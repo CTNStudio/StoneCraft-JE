@@ -96,6 +96,8 @@ public class ScI18Lzh extends LanguageProvider {
         addBlocks(ScBlocks.COMPRESSED_TUFF_WALLS, "積塊石牆");
         addBlocks(ScBlocks.COMPRESSED_DRIPSTONE_BLOCK, "鐘乳石");
         add(ScBlocks.STONE_CONVERT_TABLE.get(), "轉化之臺");
+        add(ScBlocks.COMPRESSED_STONE_CHEST_LV0.get(), "石篋");
+        addBlocks(ScBlocks.COMPRESSED_STONE_CHEST, "石篋");
         add("container.stonecraft.stone_convert_table", "轉化");
         //endregion
 

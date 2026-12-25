@@ -14,7 +14,7 @@ public class ScLootTableProvider extends net.minecraft.data.loot.LootTableProvid
 		super(output, Collections.emptySet(), new ArrayList<>(), registries);
 		addLoot(getTables());
 	}
-	
+
 	public void addLoot(List<SubProviderEntry> tables) {
 		tables.add(new SubProviderEntry(ScBlockLootTable::new, LootContextParamSets.BLOCK));
 	}

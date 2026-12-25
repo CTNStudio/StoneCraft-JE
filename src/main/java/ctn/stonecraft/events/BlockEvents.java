@@ -24,7 +24,7 @@ import static ctn.stonecraft.init.ScEnchantments.STONE_DESTROYER;
 
 @EventBusSubscriber
 public class BlockEvents {
-	
+
 	@SubscribeEvent
 	public static void registerBlocks(final BlockEvent.BreakEvent event) {
 		if (event.getPlayer().isCreative()) {
@@ -44,10 +44,9 @@ public class BlockEvents {
 		if (flag1) {
 			return;
 		}
-		//添加到世界
 		summonLootItems(level, pos, ScItems.STONE_NUGGET.asItem());
 	}
-	
+
 	@SubscribeEvent
 	public static void onBlockBreak(PlayerEvent.BreakSpeed event) {
 		Player player = event.getEntity();

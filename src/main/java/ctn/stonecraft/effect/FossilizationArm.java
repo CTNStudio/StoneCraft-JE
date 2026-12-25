@@ -15,7 +15,6 @@ public class FossilizationArm extends MobEffect {
     super(MobEffectCategory.HARMFUL, Color.GRAY.getRGB());
   }
 
-
   // TODO - 移动到伤害事件。
   @Override
   @Deprecated

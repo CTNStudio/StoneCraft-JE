@@ -28,14 +28,14 @@ public enum ScTiers implements Tier {
 	LV5(BlockTags.INCORRECT_FOR_NETHERITE_TOOL,
 			3500, 10.0F, 10, 15, () -> Ingredient.of(COMPRESSED_STONE_MATERIAL_LV5)
 	);
-	
+
 	private final TagKey<Block>        incorrectBlocksForDrops;
 	private final int                  uses;
 	private final float                speed;
 	private final float                damage;
 	private final int                  enchantmentValue;
 	private final Supplier<Ingredient> repairIngredient;
-	
+
 	ScTiers(TagKey<Block> incorrectBlockForDrops,
 			int uses,
 			float speed,
@@ -49,32 +49,32 @@ public enum ScTiers implements Tier {
 		this.enchantmentValue        = enchantmentValue;
 		this.repairIngredient        = Suppliers.memoize(repairIngredient::get);
 	}
-	
+
 	@Override
 	public int getUses() {
 		return this.uses;
 	}
-	
+
 	@Override
 	public float getSpeed() {
 		return this.speed;
 	}
-	
+
 	@Override
 	public float getAttackDamageBonus() {
 		return this.damage;
 	}
-	
+
 	@Override
 	public @NotNull TagKey<Block> getIncorrectBlocksForDrops() {
 		return this.incorrectBlocksForDrops;
 	}
-	
+
 	@Override
 	public int getEnchantmentValue() {
 		return this.enchantmentValue;
 	}
-	
+
 	@Override
 	public @NotNull Ingredient getRepairIngredient() {
 		return this.repairIngredient.get();

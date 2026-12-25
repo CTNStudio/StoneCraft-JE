@@ -49,6 +49,8 @@
     "stonecraft:compressed_cobbled_deepslate_wall_lv1",
     "stonecraft:compressed_tuff_stairs_lv1",
     "stonecraft:compressed_tuff_slab_lv1",
-    "stonecraft:compressed_tuff_wall_lv1"
+    "stonecraft:compressed_tuff_wall_lv1",
+    "stonecraft:compressed_stone_chest_lv0",
+    "stonecraft:compressed_stone_chest_lv1"
   ]
 }

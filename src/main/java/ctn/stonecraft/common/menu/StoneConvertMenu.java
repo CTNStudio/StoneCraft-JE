@@ -29,7 +29,6 @@ public class StoneConvertMenu extends AbstractContainerMenu {
         this.player = playerInventory.player;
         this.craftSlots = new TransientCraftingContainer(this, 3, 3);
 
-        // 输出槽
         this.addSlot(new Slot(resultSlots, 0, 124, 35) {
             @Override
             public boolean mayPlace(ItemStack stack) {
@@ -38,7 +37,6 @@ public class StoneConvertMenu extends AbstractContainerMenu {
 
             @Override
             public void onTake(Player player, ItemStack stack) {
-                // 消耗一个输入物品
                 for (int i = 0; i < craftSlots.getContainerSize(); i++) {
                     ItemStack in = craftSlots.getItem(i);
                     if (!in.isEmpty()) {

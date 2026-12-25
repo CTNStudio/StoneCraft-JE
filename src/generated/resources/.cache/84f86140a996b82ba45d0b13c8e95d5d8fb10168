@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T19:31:15.9817402	Item Models: stonecraft
+// 1.21.1	2026-12-22T23:30:35.9432835	Item Models: stonecraft
 3ac5c9f9c39e4839c6bfb3d213d93e0940ef301a assets/stonecraft/models/item/compressed_stone_axe_lv1.json
 b5bd9791c08be54cd087c816392870a598105593 assets/stonecraft/models/item/compressed_stone_axe_lv2.json
 ae47cc623db5d0db846d0354cfc319f6019144ff assets/stonecraft/models/item/compressed_stone_axe_lv3.json
@@ -14,6 +14,11 @@ c8b26591044e9c5bd633e1bfe53a12328cdbbab1 assets/stonecraft/models/item/compresse
 0dba896fa6baf08ed5b8802291054fda67501936 assets/stonecraft/models/item/compressed_stone_chestplate_lv3.json
 76d62c9b3cd1b5b6a9b1666b312dedaab5e822ae assets/stonecraft/models/item/compressed_stone_chestplate_lv4.json
 155c357d3e946f5fcfbb9b4e794e14cef6034432 assets/stonecraft/models/item/compressed_stone_chestplate_lv5.json
+84c98580eef662083a00fbb4ab815d00bd2e8cd6 assets/stonecraft/models/item/compressed_stone_chest_lv1.json
+b03311b11d483dd217863ce63d0ecddef50b95c2 assets/stonecraft/models/item/compressed_stone_chest_lv2.json
+43c9340956841f9d1417b6adbde475cbfc1f3a59 assets/stonecraft/models/item/compressed_stone_chest_lv3.json
+b8789412dc9ffee9d4a3e16ec1e67b5d975a6da0 assets/stonecraft/models/item/compressed_stone_chest_lv4.json
+4c5b4b1d8ff214944657aa8bbccb0d3241ad84c4 assets/stonecraft/models/item/compressed_stone_chest_lv5.json
 02071ca845a829d78f32e70af3dc9b2f712a9fce assets/stonecraft/models/item/compressed_stone_hammer_lv0.json
 55bad25dc357f1aaf56dedd26e7b822d3d4a6226 assets/stonecraft/models/item/compressed_stone_hammer_lv1.json
 9d739c3a79f068422f31f57b38db335af57776a5 assets/stonecraft/models/item/compressed_stone_hammer_lv2.json

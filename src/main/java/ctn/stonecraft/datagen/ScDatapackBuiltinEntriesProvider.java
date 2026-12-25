@@ -15,7 +15,7 @@ import static ctn.stonecraft.StoneCraft.SC_ID;
 public class ScDatapackBuiltinEntriesProvider extends DatapackBuiltinEntriesProvider {
 	public static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
 			.add(Registries.ENCHANTMENT, ScEnchantments::bootstrap);
-	
+
 	public ScDatapackBuiltinEntriesProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 		super(output, registries, BUILDER, Set.of(SC_ID));
 	}

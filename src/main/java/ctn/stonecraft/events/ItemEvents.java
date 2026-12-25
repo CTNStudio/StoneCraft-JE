@@ -9,15 +9,11 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 
-/**
- * 物品事件
- */
 @EventBusSubscriber
 public class ItemEvents {
 	@SubscribeEvent
 	public static void modifyDefaultComponentsFrom(ModifyDefaultComponentsEvent event) {
-		
-		// 修改耐久
+
 		modifyMaxDamage(event, ScItems.VERSATILE_STONE_TOOL);
 		modifyMaxDamage(event, ScItems.VERSATILE_COMPRESSED_STONE_TOOL_LV1);
 		modifyMaxDamage(event, ScItems.VERSATILE_COMPRESSED_STONE_TOOL_LV2);
@@ -25,7 +21,7 @@ public class ItemEvents {
 		modifyMaxDamage(event, ScItems.VERSATILE_COMPRESSED_STONE_TOOL_LV4);
 		modifyMaxDamage(event, ScItems.VERSATILE_COMPRESSED_STONE_TOOL_LV5);
 	}
-	
+
 	private static void modifyMaxDamage(ModifyDefaultComponentsEvent event, DeferredItem<Item> versatileStoneTool) {
 		TieredItem tieredItem = (TieredItem) versatileStoneTool.get();
 		int value = tieredItem.getTier().getUses() * 4;

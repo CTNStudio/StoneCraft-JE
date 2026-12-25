@@ -26,7 +26,6 @@ public class StoneConvertTableEvents {
             return;
         }
 
-        // grant 进度
         AdvancementHolder advancement = player.server.getAdvancements()
                 .get(ResourceLocation.fromNamespaceAndPath(SC_ID, "stone_adventure/stone_convert"));
         if (advancement != null) {

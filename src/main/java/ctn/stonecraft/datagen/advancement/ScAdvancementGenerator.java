@@ -61,7 +61,7 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 			ScItems.COMPRESSED_STONICKERS_LV4.get(),
 			ScItems.COMPRESSED_STONICKERS_LV5.get()
 	};
-	
+
 	public static final String TEN_STONES_EATEN         = "ten_stones_eaten";
 	public static final String GET_COBBLESTONE          = "get_cobblestone";
 	public static final String GET_BLACKSTONE           = "get_blackstone";
@@ -83,7 +83,7 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 	public static final String EPIC_STONE_FEAST         = "epic_stone_feast";
 	public static final String STONE_CONVERT            = "stone_convert";
 	public static final String VILLAGER_MASON_ON_TRADES = "villager_mason_on_trades";
-	
+
 	public static final String COMPRESSED_LV1       = "compressed_lv1";
 	public static final String COMPRESSED_LV2       = "compressed_lv2";
 	public static final String COMPRESSED_LV3       = "compressed_lv3";
@@ -91,24 +91,23 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 	public static final String COMPRESSED_LV5       = "compressed_lv5";
 	public static final String COMPRESSED_BUILDING  = "compressed_building";
 	public static final String COMPRESSED_ARCHITECT = "compressed_architect";
-	
+
 	public static final String STONE_HAMMER     = "stone_hammer";
 	public static final String STONE_HAMMER_LV5 = "stone_hammer_lv5";
 	public static final String STONE_SWORD      = "stone_sword";
 	public static final String STONE_SWORD_LV5  = "stone_sword_lv5";
 	public static final String STONE_AXE        = "stone_axe";
 	public static final String STONE_AXE_LV5    = "stone_axe_lv5";
-	/// 与标签常量 ScTags.ScItems.STONE_SHIELD 同名，标签处使用全限定名
+	// 与常量 STONE_SHIELD 同名，用全限定名
 	public static final String STONE_SHIELD     = "stone_shield";
 	public static final String STONE_SHIELD_LV5 = "stone_shield_lv5";
 	public static final String STONE_ARMOR      = "stone_armor";
 	public static final String STONE_ARMOR_FULL = "stone_armor_full";
-	
+
 	@Override
 	public void generate(HolderLookup.@NotNull Provider provider,
 			@NotNull Consumer<AdvancementHolder> saver,
 			@NotNull ExistingFileHelper helper) {
-		/// 根
 		AdvancementHolder root = save(Advancement.Builder.advancement().display(
 								Items.COBBLESTONE,
 								titleText(STONE_ADVENTURE_ID),
@@ -121,8 +120,7 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 						.requirements(AdvancementRequirements.Strategy.OR)
 						.addCriterion("get_stone", obtainItem(matchItems(ADVANCEMENT_ROOT_ITEM))),
 				saver, saAdvancementId("root"));
-		
-		/// 采石
+
 		AdvancementHolder getCobblestone = createObtainAdv(
 				root, saver, saAdvancementId(GET_COBBLESTONE),
 				Items.COBBLESTONE, AdvancementType.TASK,
@@ -197,8 +195,7 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 						.addCriterion(GET_ANDESITE, obtainItem(matchItems(Items.ANDESITE)))
 						.addCriterion(GET_DIORITE, obtainItem(matchItems(Items.DIORITE))),
 				saver, saAdvancementId(OUR_TRIO));
-		
-		/// 炼石
+
 		AdvancementHolder stoneConvert = save(
 				Advancement.Builder.advancement().parent(getCobblestone).display(
 								ScItems.STONE_CONVERT_TABLE.get(),
@@ -209,12 +206,11 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 								true,
 								true,
 								false)
-						/// 该进度由 StoneConvertTableEvents 在服务端直接授予，判据仅作占位
+						// 由 StoneConvertTableEvents 直接授予，判据仅占位
 						.addCriterion("use_stone_convert_table",
 								CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance())),
 				saver, saAdvancementId(STONE_CONVERT));
 
-		/// 序章补全：石粒、通宝、石食
 		AdvancementHolder stoneNugget = createObtainAdv(
 				getCobblestone, saver, saAdvancementId("stone_nugget"),
 				ScItems.STONE_NUGGET, AdvancementType.TASK,
@@ -253,8 +249,7 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 					).addCriterion("mason", CriteriaTriggers.TRADE.createCriterion(triggerInstance)),
 					saver, saAdvancementId(VILLAGER_MASON_ON_TRADES));
 		}
-		
-		/// 压缩
+
 		AdvancementHolder compressedLv1 = createObtainAdv(
 				getCobblestone, saver, saAdvancementId(COMPRESSED_LV1),
 				ScItems.COMPRESSED_COBBLESTONE.get(0), AdvancementType.TASK,
@@ -276,7 +271,6 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 				ScItems.COMPRESSED_COBBLESTONE.get(4), AdvancementType.CHALLENGE,
 				false, COMPRESSED_BLOCK_LV5);
 
-		/// 压缩石镐
 		createObtainAdv(
 				compressedLv1, saver, saAdvancementId("pickaxe_lv1"),
 				ScItems.COMPRESSED_STONE_PICKAXE_LV1.get(), AdvancementType.TASK,
@@ -307,8 +301,7 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 						.addCriterion("slabs", obtainItem(matchItems(COMPRESSED_VARIANT_SLABS)))
 						.addCriterion("walls", obtainItem(matchItems(COMPRESSED_VARIANT_WALLS))),
 				saver, saAdvancementId(COMPRESSED_ARCHITECT));
-		
-		/// 装备
+
 		AdvancementHolder stoneHammer = createObtainAdv(
 				compressedLv1, saver, saAdvancementId(STONE_HAMMER),
 				ScItems.COMPRESSED_STONE_HAMMER_LV0.get(), AdvancementType.TASK,
@@ -365,8 +358,7 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 						.addCriterion("leggings", obtainItem(matchItems(COMPRESSED_STONE_LEGGINGS_LV5)))
 						.addCriterion("boots", obtainItem(matchItems(COMPRESSED_STONE_BOOTS_LV5))),
 				saver, saAdvancementId(STONE_ARMOR_FULL));
-		
-		/// 食石
+
 		AdvancementHolder edibleStoneFood = save(
 				Advancement.Builder.advancement().parent(root).display(
 						ScItems.STONE_APPLE,
@@ -411,7 +403,7 @@ public final class ScAdvancementGenerator implements AdvancementGenerator {
 		}
 		AdvancementHolder edibleAllStoneFood = save(edibleAllStoneFoodBuilder, saver, saAdvancementId(EPIC_STONE_FEAST));
 	}
-	
+
 	public static @NotNull String saAdvancementId(String id) {
 		return AdvancementProviderTool.advancementId(STONE_ADVENTURE_ID, id);
 	}

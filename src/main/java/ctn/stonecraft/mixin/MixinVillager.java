@@ -17,11 +17,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class MixinVillager extends AbstractVillager implements ReputationEventHandler, VillagerDataHolder {
 	@Shadow
 	private int foodLevel;
-	
+
 	public MixinVillager(EntityType<? extends AbstractVillager> entityType, Level level) {
 		super(entityType, level);
 	}
-	
+
 	@Inject(method = "updateTrades", at = @At("HEAD"), cancellable = true)
 	private void stonecraft$updateTrades(CallbackInfo ci) {
 		VillagerData data = this.getVillagerData();
@@ -36,7 +36,7 @@ public abstract class MixinVillager extends AbstractVillager implements Reputati
 		} else {
 			map = VillagerTrades.TRADES.get(data.getProfession());
 		}
-		
+
 		if (map != null && !map.isEmpty()) {
 			int dataLevel = data.getLevel();
 			VillagerTrades.ItemListing[] itemlisting = map.get(dataLevel);

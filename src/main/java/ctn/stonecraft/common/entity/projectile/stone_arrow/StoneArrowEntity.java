@@ -65,7 +65,7 @@ public class StoneArrowEntity extends AbstractArrow {
         double damage;
 
         if (isFromPlayer()) {
-            //暴击固定 10
+            // 暴击固定 10
             damage = 1.0D + this.random.nextDouble();
             if (this.isCritArrow()) {
                 damage = 10.0D;
@@ -93,7 +93,6 @@ public class StoneArrowEntity extends AbstractArrow {
             }
         }
 
-        // 原版命中音效
         if (target instanceof Player) {
             this.playSound(SoundEvents.ARROW_HIT_PLAYER, 1.0F,
                     1.2F / (this.random.nextFloat() * 0.2F + 0.9F));

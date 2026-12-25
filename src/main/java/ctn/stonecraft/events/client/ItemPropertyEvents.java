@@ -18,9 +18,6 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import static ctn.stonecraft.StoneCraft.SC_ID;
 import static ctn.stonecraft.StoneCraft.path;
 
-/**
- * 物品渲染附加
- */
 @EventBusSubscriber(modid = SC_ID)
 public class ItemPropertyEvents {
 	// TODO 待完善 后续改为自定义
@@ -29,7 +26,7 @@ public class ItemPropertyEvents {
 	public static final ResourceLocation PULL = ResourceLocation.withDefaultNamespace("pull");
 	public static final ResourceLocation PULLING = ResourceLocation.withDefaultNamespace("pulling");
 	public static final ResourceLocation BLOCKING = ResourceLocation.withDefaultNamespace("blocking");
-	
+
 	public static final ClampedItemPropertyFunction STACKING_PRICE = (itemStack, clientLevel, livingEntity, seed) -> {
 		float correctValue = 1.0f;
 		for (int i = 0, j = String.valueOf(itemStack.getMaxStackSize()).length(); i < j; i++) {
@@ -37,10 +34,10 @@ public class ItemPropertyEvents {
 		}
 		return TextureMapBuilder.round((itemStack.getCount() - 1) * correctValue);
 	};
-	
+
 	public static final ClampedItemPropertyFunction STACKING_PRICE_64 = (itemStack, clientLevel, livingEntity, seed) ->
 			TextureMapBuilder.round((itemStack.getCount() - 1) * 0.01f);
-	
+
 	public static final  ClampedItemPropertyFunction PULL_FUNCTION = (itemStack, clientLevel, livingEntity, seed) -> {
 		if (livingEntity == null) {
 			return 0.0F;
@@ -54,18 +51,13 @@ public class ItemPropertyEvents {
 			return stack != itemStack ? 0.0F : (float) (useDuration - useItemRemainingTicks) / slingshot.getChargingTime();
 		}
 	};
-	
+
 	public static final ClampedItemPropertyFunction PULLING_FUNCTION = (itemStack, clientLevel, livingEntity, seed) ->
 			livingEntity != null && livingEntity.isUsingItem() && livingEntity.getUseItem() == itemStack ? 1.0F : 0.0F;
-	
+
 	public static final ClampedItemPropertyFunction BLOCKING_FUNCTION = (itemStack, clientLevel, livingEntity, seed) ->
 			livingEntity != null && livingEntity.isUsingItem() && livingEntity.getUseItem() == itemStack ? 1.0F : 0.0F;
-	
-	
-	
-	/**
-	 * 注册物品渲染附加
-	 */
+
 	@SubscribeEvent
 	public static void onClientSetup(FMLClientSetupEvent event) {
 		register(event, ScItems.STONE_COIN, STACKING, STACKING_PRICE_64);
@@ -82,16 +74,16 @@ public class ItemPropertyEvents {
 		shield(event, ScItems.STONE_SHIELD_LV4);
 		shield(event, ScItems.STONE_SHIELD_LV5);
 	}
-	
+
 	private static void slingshot(FMLClientSetupEvent event, DeferredItem<Slingshot> woodSlingshot) {
 		register(event, woodSlingshot, PULL, PULL_FUNCTION);
 		register(event, woodSlingshot, PULLING, PULLING_FUNCTION);
 	}
-	
+
 	private static void shield(FMLClientSetupEvent event, DeferredItem<Item> shield) {
 		register(event, shield, BLOCKING, BLOCKING_FUNCTION);
 	}
-	
+
 	private static void register(FMLClientSetupEvent event, ItemLike item, ResourceLocation name, ClampedItemPropertyFunction property) {
 		event.enqueueWork(() -> ItemProperties.register(item.asItem(), name, property));
 	}

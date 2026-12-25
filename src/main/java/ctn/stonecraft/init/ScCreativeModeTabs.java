@@ -86,8 +86,10 @@ public class ScCreativeModeTabs {
 						registerBlockListItems(output, ScItems.COMPRESSED_TUFF_WALLS);
 						registerBlockListItems(output, ScItems.COMPRESSED_DRIPSTONE_BLOCK);
 						output.accept(ScItems.STONE_CONVERT_TABLE.get());
+						output.accept(ScItems.COMPRESSED_STONE_CHEST_LV0.get());
+						registerBlockListItems(output, ScItems.COMPRESSED_STONE_CHEST);
 					}, () -> ScItems.COMPRESSED_COBBLESTONE.getFirst().get().getDefaultInstance()));
-	
+
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ITEM =
 			register("item", (name) -> registerCreativeModeTab(
 					name,
@@ -103,19 +105,19 @@ public class ScCreativeModeTabs {
 			register("tool", (name) -> registerCreativeModeTab(
 					name,
 					(parameters, output) -> {
-						
+
 						output.accept(ScItems.STONE_HELMET);
 						output.accept(ScItems.STONE_CHESTPLATE);
 						output.accept(ScItems.STONE_LEGGINGS);
 						output.accept(ScItems.STONE_BOOTS);
-						
+
 						output.accept(ScItems.VERSATILE_STONE_TOOL);
 						output.accept(ScItems.VERSATILE_COMPRESSED_STONE_TOOL_LV1);
 						output.accept(ScItems.VERSATILE_COMPRESSED_STONE_TOOL_LV2);
 						output.accept(ScItems.VERSATILE_COMPRESSED_STONE_TOOL_LV3);
 						output.accept(ScItems.VERSATILE_COMPRESSED_STONE_TOOL_LV4);
 						output.accept(ScItems.VERSATILE_COMPRESSED_STONE_TOOL_LV5);
-						
+
 						output.accept(ScItems.COMPRESSED_STONE_AXE_LV1);
 						output.accept(ScItems.COMPRESSED_STONE_AXE_LV2);
 						output.accept(ScItems.COMPRESSED_STONE_AXE_LV3);
@@ -127,13 +129,13 @@ public class ScCreativeModeTabs {
 						output.accept(ScItems.COMPRESSED_STONE_PICKAXE_LV3);
 						output.accept(ScItems.COMPRESSED_STONE_PICKAXE_LV4);
 						output.accept(ScItems.COMPRESSED_STONE_PICKAXE_LV5);
-						
+
 						output.accept(ScItems.COMPRESSED_STONE_SHOVEL_LV1);
 						output.accept(ScItems.COMPRESSED_STONE_SHOVEL_LV2);
 						output.accept(ScItems.COMPRESSED_STONE_SHOVEL_LV3);
 						output.accept(ScItems.COMPRESSED_STONE_SHOVEL_LV4);
 						output.accept(ScItems.COMPRESSED_STONE_SHOVEL_LV5);
-						
+
 						output.accept(ScItems.COMPRESSED_STONE_HOE_LV1);
 						output.accept(ScItems.COMPRESSED_STONE_HOE_LV2);
 						output.accept(ScItems.COMPRESSED_STONE_HOE_LV3);
@@ -154,7 +156,7 @@ public class ScCreativeModeTabs {
 						output.accept(ScItems.STONE_SHIELD_LV4);
 						output.accept(ScItems.STONE_SHIELD_LV5);
 					}, () -> ScItems.COMPRESSED_STONE_PICKAXE_LV5.get().getDefaultInstance()));
-	
+
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FOOD =
 			register("food", (name) -> registerCreativeModeTab(
 					name,
@@ -178,7 +180,7 @@ public class ScCreativeModeTabs {
 						output.accept(ScItems.COMPRESSED_STONICKERS_LV4);
 						output.accept(ScItems.COMPRESSED_STONICKERS_LV5);
 					}, () -> ScItems.STONE_APPLE.get().getDefaultInstance()));
-	
+
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> COMBAT_SUPPLIES =
 			register("combat_supplies", (name) -> registerCreativeModeTab(
 					name,
@@ -188,34 +190,34 @@ public class ScCreativeModeTabs {
 						output.accept(ScItems.COMPRESSED_STONE_SWORD_LV3);
 						output.accept(ScItems.COMPRESSED_STONE_SWORD_LV4);
 						output.accept(ScItems.COMPRESSED_STONE_SWORD_LV5);
-						
+
 						output.accept(ScItems.WOOD_SLINGSHOT);
 						output.accept(ScItems.STONE_SLINGSHOT);
 						output.accept(ScItems.IRON_SLINGSHOT);
 						output.accept(ScItems.GOLD_SLINGSHOT);
 						output.accept(ScItems.DIAMOND_SLINGSHOT);
 						output.accept(ScItems.NETHERITE_SLINGSHOT);
-						
+
 						output.accept(ScItems.COMPRESSED_STONE_HELMET_LV1);
 						output.accept(ScItems.COMPRESSED_STONE_CHESTPLATE_LV1);
 						output.accept(ScItems.COMPRESSED_STONE_LEGGINGS_LV1);
 						output.accept(ScItems.COMPRESSED_STONE_BOOTS_LV1);
-						
+
 						output.accept(ScItems.COMPRESSED_STONE_HELMET_LV2);
 						output.accept(ScItems.COMPRESSED_STONE_CHESTPLATE_LV2);
 						output.accept(ScItems.COMPRESSED_STONE_LEGGINGS_LV2);
 						output.accept(ScItems.COMPRESSED_STONE_BOOTS_LV2);
-						
+
 						output.accept(ScItems.COMPRESSED_STONE_HELMET_LV3);
 						output.accept(ScItems.COMPRESSED_STONE_CHESTPLATE_LV3);
 						output.accept(ScItems.COMPRESSED_STONE_LEGGINGS_LV3);
 						output.accept(ScItems.COMPRESSED_STONE_BOOTS_LV3);
-						
+
 						output.accept(ScItems.COMPRESSED_STONE_HELMET_LV4);
 						output.accept(ScItems.COMPRESSED_STONE_CHESTPLATE_LV4);
 						output.accept(ScItems.COMPRESSED_STONE_LEGGINGS_LV4);
 						output.accept(ScItems.COMPRESSED_STONE_BOOTS_LV4);
-						
+
 						output.accept(ScItems.COMPRESSED_STONE_HELMET_LV5);
 						output.accept(ScItems.COMPRESSED_STONE_CHESTPLATE_LV5);
 						output.accept(ScItems.COMPRESSED_STONE_LEGGINGS_LV5);
@@ -224,12 +226,12 @@ public class ScCreativeModeTabs {
 						output.accept(ScItems.STONE_ARROW);
 
 					}, () -> ScItems.COMPRESSED_STONE_SWORD_LV5.get().getDefaultInstance()));
-	
+
 	private static void outputEnchantmentBook(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output, ResourceKey<Enchantment> stoneDestroyer) {
 		parameters.holders().lookup(Registries.ENCHANTMENT).ifPresent(lookup ->
 				generateEnchantmentBookTypesAllLevels(output, lookup, stoneDestroyer));
 	}
-	
+
 	private static void generateEnchantmentBookTypesAllLevels(CreativeModeTab.Output output,
 			HolderLookup<Enchantment> enchantments,
 			ResourceKey<Enchantment> resourceKey) {
@@ -238,17 +240,17 @@ public class ScCreativeModeTabs {
 						.mapToObj(i -> EnchantedBookItem.createForEnchantment(new EnchantmentInstance(reference, i))))
 				.forEach(output::accept);
 	}
-	
+
 	public static void registerBlockListItems(CreativeModeTab.Output output, List<DeferredItem<BlockItem>> listItem) {
 		for (DeferredItem<BlockItem> item : listItem) {
 			output.accept(item);
 		}
 	}
-	
+
 	public static DeferredHolder<CreativeModeTab, CreativeModeTab> register(String name, Function<String, CreativeModeTab.Builder> builder) {
 		return PROJECT_MOON_TAB_REGISTER.register(name, builder.apply(name)::build);
 	}
-	
+
 	public static CreativeModeTab.Builder registerCreativeModeTab(
 			String name,
 			CreativeModeTab.DisplayItemsGenerator displayItemsGenerator,
@@ -256,18 +258,18 @@ public class ScCreativeModeTabs {
 			ResourceKey<CreativeModeTab> withTabsBefore) {
 		return registerCreativeModeTab(name, displayItemsGenerator, icon).withTabsBefore(withTabsBefore);
 	}
-	
+
 	public static CreativeModeTab.Builder registerCreativeModeTab(
 			String name,
 			CreativeModeTab.DisplayItemsGenerator displayItemsGenerator,
 			Supplier<ItemStack> icon) {
 		return registerCreativeModeTab(name, displayItemsGenerator).icon(icon);
 	}
-	
+
 	public static CreativeModeTab.Builder registerCreativeModeTab(String name, CreativeModeTab.DisplayItemsGenerator displayItemsGenerator) {
 		return CreativeModeTab.builder().title(getComponent(name)).displayItems(displayItemsGenerator);
 	}
-	
+
 	private static @NotNull MutableComponent getComponent(String imagePath) {
 		return Component.translatable("itemGroup." + SC_ID + "." + imagePath);
 	}

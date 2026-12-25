@@ -19,7 +19,7 @@ public class ScAdvancementProvider extends AdvancementProvider {
 				new ScAdvancementGenerator()
 		));
 	}
-	
+
 	public static @NotNull AdvancementHolder createPlaceholder(String location) {
 		return AdvancementSubProvider.createPlaceholder("%s:location".formatted(SC_ID));
 	}

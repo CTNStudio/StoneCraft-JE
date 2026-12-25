@@ -24,19 +24,19 @@ public class StoneCoinForItems implements VillagerTrades.ItemListing {
 	protected final int                                        villagerXp;
 	protected final float                                      priceMultiplier;
 	protected final Optional<ResourceKey<EnchantmentProvider>> enchantmentProvider;
-	
+
 	public StoneCoinForItems(Block block, int coinCost, int numberOfItems, int maxUses, int villagerXp) {
 		this(new ItemStack(block), coinCost, numberOfItems, maxUses, villagerXp);
 	}
-	
+
 	public StoneCoinForItems(ItemStack itemStack, int coinCost, int numberOfItems, int maxUses, int villagerXp) {
 		this(itemStack, coinCost, numberOfItems, maxUses, villagerXp, 0.05F);
 	}
-	
+
 	public StoneCoinForItems(ItemStack itemStack, int coinCost, int numberOfItems, int maxUses, int villagerXp, float priceMultiplier) {
 		this(itemStack, coinCost, numberOfItems, maxUses, villagerXp, priceMultiplier, Optional.empty());
 	}
-	
+
 	public StoneCoinForItems(
 			ItemStack itemStack,
 			int coinCost,
@@ -54,25 +54,25 @@ public class StoneCoinForItems implements VillagerTrades.ItemListing {
 		this.priceMultiplier     = priceMultiplier;
 		this.enchantmentProvider = enchantmentProvider;
 	}
-	
+
 	public StoneCoinForItems(Item item, int coinCost, int numberOfItems, int villagerXp) {
 		this(new ItemStack(item), coinCost, numberOfItems, 12, villagerXp);
 	}
-	
+
 	public StoneCoinForItems(Item item, int coinCost, int numberOfItems, int maxUses, int villagerXp) {
 		this(new ItemStack(item), coinCost, numberOfItems, maxUses, villagerXp);
 	}
-	
+
 	public StoneCoinForItems(Item item, int coinCost, int numberOfItems, int maxUses, int villagerXp, float priceMultiplier) {
 		this(new ItemStack(item), coinCost, numberOfItems, maxUses, villagerXp, priceMultiplier);
 	}
-	
+
 	public StoneCoinForItems(
 			Item item, int coinCost, int numberOfItems, int maxUses, int villagerXp, float priceMultiplier, ResourceKey<EnchantmentProvider> enchantmentProvider
 	) {
 		this(new ItemStack(item), coinCost, numberOfItems, maxUses, villagerXp, priceMultiplier, Optional.of(enchantmentProvider));
 	}
-	
+
 	@Override
 	public MerchantOffer getOffer(Entity trader, @NotNull RandomSource random) {
 		ItemStack itemstack = this.itemStack.copy();

@@ -42,8 +42,8 @@
     [
       "has_the_recipe",
       "item.stonecraft.stone_shield_lv5",
-      "block.stonecraft.compressed_stone_lv5",
-      "item.minecraft.netherite_ingot"
+      "item.minecraft.netherite_ingot",
+      "block.stonecraft.compressed_stone_lv5"
     ]
   ],
   "rewards": {

@@ -96,6 +96,8 @@ public class ScI18EnUs extends LanguageProvider {
 		addBlocks(ScBlocks.COMPRESSED_TUFF_WALLS, "Compressed Tuff Wall");
 		addBlocks(ScBlocks.COMPRESSED_DRIPSTONE_BLOCK, "Compressed Dripstone Block");
 		add(ScBlocks.STONE_CONVERT_TABLE.get(), "Stone Convert Table");
+		add(ScBlocks.COMPRESSED_STONE_CHEST_LV0.get(), "Stone Chest");
+		addBlocks(ScBlocks.COMPRESSED_STONE_CHEST, "Compressed Stone Chest");
 		add("container.stonecraft.stone_convert_table", "Convert");
 		//endregion
 

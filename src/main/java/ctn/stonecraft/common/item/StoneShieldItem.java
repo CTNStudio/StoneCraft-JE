@@ -17,11 +17,6 @@ import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.ItemAbility;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * 石盾
- * <p>
- * 等级 0~5，二级起举盾挨打时对攻击者反伤，三级起附加控制效果
- */
 public class StoneShieldItem extends Item implements Equipable {
 	private final int level;
 
@@ -91,7 +86,7 @@ public class StoneShieldItem extends Item implements Equipable {
 				target.hurt(attacker.damageSources().thorns(attacker), thornsDamage);
 			}
 
-			// 1.0.6 原样：控制效果施加在举盾者自身
+			// 控制效果施加在举盾者自身
 			if (level >= 3 && attacker instanceof Player player) {
 				int stunTicks = level * 20;
 				player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, stunTicks, 0));

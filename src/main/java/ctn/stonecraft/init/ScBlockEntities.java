@@ -1,8 +1,11 @@
 package ctn.stonecraft.init;
 
+import ctn.stonecraft.common.block.ScStoneChestBlockEntity;
 import ctn.stonecraft.common.block.StoneConvertTableBlockEntity;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
@@ -18,5 +21,13 @@ public class ScBlockEntities {
                     () -> BlockEntityType.Builder.of(
                             StoneConvertTableBlockEntity::new,
                             ScBlocks.STONE_CONVERT_TABLE.get()
+                    ).build(null));
+
+    public static final Supplier<BlockEntityType<? extends ScStoneChestBlockEntity>> COMPRESSED_STONE_CHEST =
+            BLOCK_ENTITIES.register("compressed_stone_chest",
+                    () -> (BlockEntityType<? extends ScStoneChestBlockEntity>) BlockEntityType.Builder.of(
+                            ScStoneChestBlockEntity::new,
+                            ScBlocks.COMPRESSED_STONE_CHEST_LV0.get(),
+                            ScBlocks.COMPRESSED_STONE_CHEST.stream().map(DeferredBlock::get).toArray(Block[]::new)
                     ).build(null));
 }

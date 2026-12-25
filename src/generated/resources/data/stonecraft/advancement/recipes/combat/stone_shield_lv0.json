@@ -42,8 +42,8 @@
     [
       "has_the_recipe",
       "item.stonecraft.stone_shield_lv0",
-      "block.minecraft.cobblestone",
-      "item.minecraft.iron_ingot"
+      "item.minecraft.iron_ingot",
+      "block.minecraft.cobblestone"
     ]
   ],
   "rewards": {

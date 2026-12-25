@@ -71,7 +71,6 @@ public class StoneConvertRecipeCategory implements IRecipeCategory<StoneConvertR
             }
         }
 
-        // 输出槽
         builder.addSlot(RecipeIngredientRole.OUTPUT, 100, 19)
                 .addItemStack(recipe.getResult());
     }
@@ -79,7 +78,6 @@ public class StoneConvertRecipeCategory implements IRecipeCategory<StoneConvertR
     @Override
     public void draw(StoneConvertRecipe recipe, IRecipeSlotsView recipeSlotsView,
                      GuiGraphics guiGraphics, double mouseX, double mouseY) {
-        // 输入槽背景
         int startX = 1;
         int startY = 1;
         for (int row = 0; row < 3; row++) {
@@ -89,9 +87,7 @@ public class StoneConvertRecipeCategory implements IRecipeCategory<StoneConvertR
                 slotBackground.draw(guiGraphics, slotX - 1, slotY - 1);
             }
         }
-        // 输出槽背景
         slotBackground.draw(guiGraphics, 99, 18);
-        // 箭头
         arrow.draw(guiGraphics, 70, 19);
     }
 }

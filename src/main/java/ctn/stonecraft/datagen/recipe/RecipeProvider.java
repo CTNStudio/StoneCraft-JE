@@ -31,9 +31,7 @@ import static ctn.stonecraft.datagen.recipe.RecipeTool.*;
 import static net.minecraft.tags.ItemTags.STONE_CRAFTING_MATERIALS;
 import static net.minecraft.world.item.Items.LEATHER;
 
-/**
- * @author 尽
- */
+/** @author 尽 */
 @SuppressWarnings("UnusedReturnValue")
 public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 	private final String modId;
@@ -57,7 +55,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 	}
 	//endregion
 
-	// 注册
 	@Override
 	protected void buildRecipes(@NotNull RecipeOutput output) {
 		//region 工作台合成配方
@@ -448,6 +445,8 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		netheriteSmithing(output, ScItems.DIAMOND_SLINGSHOT.asItem(), RecipeCategory.COMBAT, ScItems.NETHERITE_SLINGSHOT.asItem());
 		//endregion
 
+		compressedStoneChestRecipes(output);
+
 		//region 切石机配方
 		stonecutting(output, STONE_CRAFTING_MATERIALS, RecipeCategory.COMBAT, ScItems.STONE_NUGGET, 2);
 		stonecutting(output, getIngredient(Items.STONE, Items.DEEPSLATE), RecipeCategory.COMBAT, ScItems.STONE_NUGGET, 4);
@@ -473,7 +472,28 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 
 	}
 
-
+	private void compressedStoneChestRecipes(RecipeOutput output) {
+		ShapedBuilder.basicBuilder(output, ScItems.COMPRESSED_STONE_CHEST_LV0.get(), RecipeCategory.DECORATIONS, "compressed_stone_chest",
+				shapedBuilder -> shapedBuilder
+						.define('A', Items.COBBLESTONE)
+						.define('B', Items.CHEST)
+						.pattern("AAA")
+						.pattern("ABA")
+						.pattern("AAA"));
+		List<? extends ItemLike> chests = ScItems.COMPRESSED_STONE_CHEST;
+		List<? extends ItemLike> materials = ScItems.COMPRESSED_COBBLESTONE;
+		for (int i = 0; i < chests.size(); i++) {
+			ItemLike center = i == 0 ? Items.CHEST : chests.get(i - 1);
+			ItemLike material = materials.get(i);
+			ShapedBuilder.basicBuilder(output, chests.get(i), RecipeCategory.DECORATIONS, "compressed_stone_chest",
+					shapedBuilder -> shapedBuilder
+							.define('A', material)
+							.define('B', center)
+							.pattern("AAA")
+							.pattern("ABA")
+							.pattern("AAA"));
+		}
+	}
 
 	//region 转换台配方生成
 	public void stoneConvert(RecipeOutput output, Ingredient input, ItemStack result, String name) {
@@ -606,9 +626,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		unpackedPackedRecipes(output, unpacked);
 	}
 
-	/**
-	 * 创建一个解压和压缩的配方
-	 */
 	protected void unpackedPackedRecipes(RecipeOutput recipeOutput,
 	                                     RecipeCategory unpackedCategory, ItemLike unpacked, String unpackedGroup,
 	                                     RecipeCategory packedCategory, ItemLike packed, String packedGroup) {
@@ -616,9 +633,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		this.unpackedRecipes(recipeOutput, unpackedCategory, packed, unpacked, unpackedGroup);
 	}
 
-	/**
-	 * 创建解压配方
-	 */
 	private void unpackedRecipes(RecipeOutput recipeOutput, RecipeCategory category, ItemLike result,
 	                             ItemLike requires, String recipeGroup) {
 		ResourceLocation location = getLocation(getItemName(requires) + "_unpacked");
@@ -638,9 +652,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		}
 	}
 
-	/**
-	 * 某一压缩方块家族的全部等级建筑变种配方
-	 */
 	protected void compressedVariantRecipes(RecipeOutput output, List<? extends ItemLike> material,
 	                                        List<? extends ItemLike> stairs, List<? extends ItemLike> slabs,
 	                                        List<? extends ItemLike> walls) {
@@ -650,9 +661,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		}
 	}
 
-	/**
-	 * 单个方块的楼梯/台阶/墙配方（工作台 + 切石机）
-	 */
 	protected void stoneVariantRecipes(RecipeOutput output, ItemLike material, ItemLike stairs, ItemLike slabs, ItemLike walls) {
 		ShapedBuilder.shaped(getLocation(getItemName(stairs)), RecipeCategory.BUILDING_BLOCKS, stairs)
 				.resultCount(4)
@@ -688,9 +696,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		}
 	}
 
-	/**
-	 * 矿物块类型压缩配方
-	 */
 	protected void packedRecipes(RecipeOutput recipeOutput, RecipeCategory category, ItemLike result,
 	                             ItemLike requires, String recipeGroup) {
 		ResourceLocation location = getLocation(getItemName(requires) + "_packed");
@@ -713,9 +718,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		packedRecipes(recipeOutput, category, result, manager, group);
 	}
 
-	/**
-	 * 创建剑配方
-	 */
 	protected void swordRecipe(RecipeOutput recipeOutput, ItemLike result,
 	                           Ingredient requires, Ingredient secondaryRequires, String group) {
 		ResourceLocation location = getLocation(getItemName(result));
@@ -734,9 +736,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		packedRecipes(recipeOutput, category, result, manager, group);
 	}
 
-	/**
-	 * 创建斧头配方
-	 */
 	protected void axeRecipe(RecipeOutput recipeOutput, ItemLike result,
 	                         Ingredient requires, Ingredient secondaryRequires, String group) {
 		ResourceLocation location = getLocation(getItemName(result));
@@ -755,9 +754,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		packedRecipes(recipeOutput, category, result, manager, group);
 	}
 
-	/**
-	 * 创建镐类配方
-	 */
 	protected void pickaxeRecipe(RecipeOutput recipeOutput, ItemLike result,
 	                             Ingredient requires, Ingredient secondaryRequires, String group) {
 		ResourceLocation location = getLocation(getItemName(result));
@@ -776,9 +772,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		packedRecipes(recipeOutput, category, result, manager, group);
 	}
 
-	/**
-	 * 创建锹类配方
-	 */
 	protected void shovelRecipe(RecipeOutput recipeOutput, ItemLike result,
 	                            Ingredient requires, Ingredient secondaryRequires, String group) {
 		ResourceLocation location = getLocation(getItemName(result));
@@ -797,9 +790,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		packedRecipes(recipeOutput, category, result, manager, group);
 	}
 
-	/**
-	 * 创建锄类配方
-	 */
 	protected void hoeRecipe(RecipeOutput recipeOutput,
 	                         ItemLike result,
 	                         Ingredient requires, Ingredient secondaryRequires, String group) {
@@ -829,9 +819,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		}
 	}
 
-	/**
-	 * 创建头盔配方
-	 */
 	protected void helmetRecipe(RecipeOutput recipeOutput, ItemLike result,
 	                            Ingredient requires, String group) {
 		ResourceLocation location = getLocation(getItemName(result));
@@ -840,9 +827,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		requires(builder, Map.of('#', requires), group, recipeOutput);
 	}
 
-	/**
-	 * 创建胸甲配方
-	 */
 	protected void chestplateRecipe(RecipeOutput recipeOutput, ItemLike result,
 	                                Ingredient requires, String group) {
 		ResourceLocation location = getLocation(getItemName(result));
@@ -851,9 +835,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		requires(builder, Map.of('#', requires), group, recipeOutput);
 	}
 
-	/**
-	 * 创建护腿配方
-	 */
 	protected void leggingsRecipe(RecipeOutput recipeOutput, ItemLike result,
 	                              Ingredient requires, String group) {
 		ResourceLocation location = getLocation(getItemName(result));
@@ -862,9 +843,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		requires(builder, Map.of('#', requires), group, recipeOutput);
 	}
 
-	/**
-	 * 创建靴子配方
-	 */
 	protected void bootsRecipe(RecipeOutput recipeOutput, ItemLike result,
 	                           Ingredient requires, String group) {
 		ResourceLocation location = getLocation(getItemName(result));
@@ -881,9 +859,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		return net.minecraft.data.recipes.RecipeProvider.getItemName(itemLike);
 	}
 
-	/**
-	 * 创建盾牌配方
-	 */
 	protected void shieldRecipe(RecipeOutput recipeOutput, ItemLike result,
 	                            Ingredient requires, Ingredient secondaryRequires, String group) {
 		ResourceLocation location = getLocation(getItemName(result));
@@ -892,9 +867,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		requires(builder, Map.of('#', requires, 'O', secondaryRequires), group, recipeOutput);
 	}
 
-	/**
-	 * 创建核心框架配方（如末影箱）
-	 */
 	protected void coreFrameRecipe(RecipeOutput recipeOutput, RecipeCategory category, ItemLike result,
 	                               Ingredient requires, Ingredient secondaryRequires, String group) {
 		ResourceLocation location = getLocation(getItemName(result));
@@ -903,9 +875,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		requires(builder, Map.of('#', requires, 'O', secondaryRequires), group, recipeOutput);
 	}
 
-	/**
-	 * 创建环形配方（如箱子）
-	 */
 	protected void circularFrameRecipe(RecipeOutput recipeOutput, RecipeCategory category, ItemLike result,
 	                                   Ingredient requires, String group) {
 		ResourceLocation location = getLocation(getItemName(result));
@@ -914,9 +883,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		requires(builder, Map.of('#', requires), group, recipeOutput);
 	}
 
-	/**
-	 * 创建解压配方
-	 */
 	private void unpackedRecipes(RecipeOutput recipeOutput, RecipeCategory category, ItemLike result,
 	                             Ingredient requires, String requiresName, String recipeGroup) {
 		ResourceLocation location = getLocation(requiresName + "_unpacked");
@@ -927,9 +893,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 				.save(recipeOutput);
 	}
 
-	/**
-	 * 矿物块类型压缩配方
-	 */
 	protected void packedRecipes(RecipeOutput recipeOutput, RecipeCategory category, ItemLike result,
 	                             Ingredient requires, String requiresName, String recipeGroup) {
 		ResourceLocation location = getLocation(requiresName + "_packed");
@@ -938,9 +901,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		requires(builder, Map.of('#', requires), recipeGroup, recipeOutput);
 	}
 
-	/**
-	 * 创建3x3全包裹式配方（如矿物块）
-	 */
 	protected void fullWrapRecipe(RecipeOutput recipeOutput, RecipeCategory category, ItemLike result,
 	                              Ingredient requires, String group) {
 		ResourceLocation location = getLocation(getItemName(result));
@@ -949,9 +909,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		requires(builder, Map.of('#', requires), group, recipeOutput);
 	}
 
-	/**
-	 * 创建一个单格物品的配方
-	 */
 	protected void singleRecipe(RecipeOutput recipeOutput, RecipeCategory category, ItemLike result, int count,
 	                            Ingredient requires, String group) {
 		ResourceLocation location = getLocation(getItemName(result));
@@ -1000,9 +957,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		}
 	}
 
-	/**
-	 * 创建楼梯配方
-	 */
 	protected void stairRecipe(RecipeOutput recipeOutput, ItemLike result,
 	                           Ingredient requires, String group) {
 		ShapedBuilder builder = buildingRecipeBuilder(result, 4);
@@ -1010,9 +964,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		requires(builder, Map.of('#', requires), group, recipeOutput);
 	}
 
-	/**
-	 * 创建栅栏配方
-	 */
 	protected void fenceRecipe(RecipeOutput recipeOutput, ItemLike result,
 	                           Ingredient requires, Ingredient secondaryRequires, String group) {
 		ShapedBuilder builder = buildingRecipeBuilder(result, 3);
@@ -1020,9 +971,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		requires(builder, Map.of('#', requires, 'O', secondaryRequires), group, recipeOutput);
 	}
 
-	/**
-	 * 创建栅栏门配方
-	 */
 	protected void fenceDoorRecipe(RecipeOutput recipeOutput, ItemLike result,
 	                               Ingredient requires, Ingredient secondaryRequires, String group) {
 		ShapedBuilder builder = buildingRecipeBuilder(result);
@@ -1030,9 +978,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		requires(builder, Map.of('#', requires, 'O', secondaryRequires), group, recipeOutput);
 	}
 
-	/**
-	 * 创建活板门配方
-	 */
 	protected void trapdoorRecipe(RecipeOutput recipeOutput, ItemLike result,
 	                              Ingredient requires, String group) {
 		ShapedBuilder builder = buildingRecipeBuilder(result, 2);
@@ -1040,9 +985,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		requires(builder, Map.of('#', requires), group, recipeOutput);
 	}
 
-	/**
-	 * 创建台阶配方
-	 */
 	protected void singlePlateRecipe(RecipeOutput recipeOutput, ItemLike result,
 	                                 Ingredient requires, String group) {
 		ShapedBuilder builder = buildingRecipeBuilder(result, 6);
@@ -1055,9 +997,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		return ShapedBuilder.shaped(location, RecipeCategory.BUILDING_BLOCKS, result, count);
 	}
 
-	/**
-	 * 创建门配方
-	 */
 	protected void doorRecipe(RecipeOutput recipeOutput, ItemLike result,
 	                          Ingredient requires, String group) {
 		ShapedBuilder builder = buildingRecipeBuilder(result, 3);
@@ -1065,9 +1004,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		requires(builder, Map.of('#', requires), group, recipeOutput);
 	}
 
-	/**
-	 * 创建压力板配方
-	 */
 	protected void pressurePlateRecipe(RecipeOutput recipeOutput, ItemLike result,
 	                                   Ingredient requires, String group) {
 		ShapedBuilder builder = buildingRecipeBuilder(result);

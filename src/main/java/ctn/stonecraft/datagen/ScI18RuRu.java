@@ -96,6 +96,8 @@ public class ScI18RuRu extends LanguageProvider {
         addBlocks(ScBlocks.COMPRESSED_TUFF_WALLS, "Прессованный туф, ограда");
         addBlocks(ScBlocks.COMPRESSED_DRIPSTONE_BLOCK, "Прессованный натёчный камень");
         add(ScBlocks.STONE_CONVERT_TABLE.get(), "Каменный преобразовательный стол");
+        add(ScBlocks.COMPRESSED_STONE_CHEST_LV0.get(), "Каменный сундук");
+        addBlocks(ScBlocks.COMPRESSED_STONE_CHEST, "Прессованный каменный сундук");
         add("container.stonecraft.stone_convert_table", "Камень-преобразователь");
         //endregion
 

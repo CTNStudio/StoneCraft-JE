@@ -15,7 +15,7 @@ public class ScBlockLootTable extends BlockLootSubProvider {
 	public ScBlockLootTable(HolderLookup.Provider lookupProvider) {
 		super(Set.of(), FeatureFlags.DEFAULT_FLAGS, lookupProvider);
 	}
-	
+
 	@Override
 	protected void generate() {
 		dropSelf(ScBlocks.COMPRESSED_COBBLESTONE);
@@ -74,8 +74,10 @@ public class ScBlockLootTable extends BlockLootSubProvider {
 		dropSlab(ScBlocks.COMPRESSED_TUFF_SLABS);
 		dropSelf(ScBlocks.COMPRESSED_TUFF_WALLS);
 		dropSelf(ScBlocks.STONE_CONVERT_TABLE.get());
+		dropSelf(ScBlocks.COMPRESSED_STONE_CHEST_LV0.get());
+		dropSelf(ScBlocks.COMPRESSED_STONE_CHEST);
 	}
-	
+
 	@Override
 	protected @NotNull Iterable<Block> getKnownBlocks() {
 		@SuppressWarnings("UnnecessaryLocalVariable")
@@ -85,10 +87,7 @@ public class ScBlockLootTable extends BlockLootSubProvider {
 				.toList());
 		return blocks;
 	}
-	
-	/**
-	 * 台阶：双层时掉落两个
-	 */
+
 	protected void dropSlab(List<DeferredBlock<Block>> blocks) {
 		for (DeferredBlock<Block> block : blocks) {
 			add(block.get(), createSlabItemTable(block.get()));

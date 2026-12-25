@@ -42,8 +42,8 @@
     [
       "has_the_recipe",
       "item.stonecraft.stone_shield_lv4",
-      "block.stonecraft.compressed_stone_lv4",
-      "item.minecraft.diamond"
+      "item.minecraft.diamond",
+      "block.stonecraft.compressed_stone_lv4"
     ]
   ],
   "rewards": {

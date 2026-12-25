@@ -86,6 +86,27 @@ public class ScBlockModel extends BlockStateProvider {
 
 		// 石头转换台
 		stoneConvertTable();
+
+		stoneChests();
+	}
+
+	private void stoneChests() {
+		stoneChest(ScBlocks.COMPRESSED_STONE_CHEST_LV0);
+		for (DeferredBlock<Block> deferred : ScBlocks.COMPRESSED_STONE_CHEST) {
+			stoneChest(deferred);
+		}
+	}
+
+	private void stoneChest(DeferredBlock<Block> deferred) {
+		Block block = deferred.get();
+		String name = name(block);
+		String level = name.substring(name.lastIndexOf("_lv") + 3);
+		ResourceLocation particle = "0".equals(level)
+				? ResourceLocation.withDefaultNamespace("block/stone")
+				: modLoc("block/compressed_stone/lv" + level);
+		ModelFile model = models().getBuilder(name)
+				.texture("particle", particle);
+		simpleBlock(block, model);
 	}
 
 	private void stoneConvertTable() {
@@ -93,13 +114,11 @@ public class ScBlockModel extends BlockStateProvider {
 		String name = name(block);
 		String base = "block/stone_convert_table/";
 
-
 		horizontalBlock(block,
 				modLoc(base + "side"),
 				modLoc(base + "front"),
 				modLoc(base + "top"));
 
-		// 方块物品模型
 		itemModels().withExistingParent(name, modLoc("block/" + name));
 	}
 
@@ -108,9 +127,6 @@ public class ScBlockModel extends BlockStateProvider {
 		simpleBlockWithItem(block, cubeAll(block));
 	}
 
-	/**
-	 * 楼梯：模型与方块状态
-	 */
 	private void stairsBlocks(List<DeferredBlock<Block>> blocks) {
 		for (DeferredBlock<Block> deferred : blocks) {
 			Block block = deferred.get();
@@ -120,9 +136,6 @@ public class ScBlockModel extends BlockStateProvider {
 		}
 	}
 
-	/**
-	 * 台阶：模型与方块状态
-	 */
 	private void slabBlocks(List<DeferredBlock<Block>> blocks) {
 		for (DeferredBlock<Block> deferred : blocks) {
 			Block block = deferred.get();
@@ -136,9 +149,6 @@ public class ScBlockModel extends BlockStateProvider {
 		}
 	}
 
-	/**
-	 * 墙：模型与方块状态
-	 */
 	private void wallBlocks(List<DeferredBlock<Block>> blocks) {
 		for (DeferredBlock<Block> deferred : blocks) {
 			Block block = deferred.get();
@@ -149,9 +159,6 @@ public class ScBlockModel extends BlockStateProvider {
 		}
 	}
 
-	/**
-	 * 建筑变种复用所属压缩方块的贴图：compressed_x_stairs_lv1 -> block/compressed_x/lv1
-	 */
 	private ResourceLocation variantTexture(String path) {
 		int levelIndex = path.lastIndexOf("_lv");
 		String base = path.substring(0, levelIndex);
